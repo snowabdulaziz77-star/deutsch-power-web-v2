@@ -1,6 +1,6 @@
 // DeutschPower — A1 mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
 import {S, addXp, bump} from './store.js';
-import {esc, hap, confetti, speak} from './ui.js';
+import {esc, hap, confetti} from './ui.js';
 
 const SETS = {
   grammar: {
@@ -16,7 +16,33 @@ const SETS = {
       ['Ich ___ einen Apfel.', ['esse','isst','essen'], 0, 'ich esse'],
       ['___ heißt du?', ['Wie','Wo','Was'], 0, 'Ism so‘rash: Wie heißt du?'],
       ['Ich fahre ___ Bus.', ['mit dem','mit den','mit der'], 0, 'der Bus → Dativ: dem Bus'],
-      ['Am Montag ___ ich keine Zeit.', ['habe','hat','haben'], 0, 'ich habe']
+      ['Am Montag ___ ich keine Zeit.', ['habe','hat','haben'], 0, 'ich habe'],
+
+      ['Sie ___ in Berlin.', ['wohne','wohnt','wohnen'], 2, 'sie (ular) bilan wohnen ishlatiladi.'],
+      ['Meine Mutter ___ Ärztin.', ['bin','ist','sind'], 1, 'meine Mutter = sie → ist'],
+      ['Ihr ___ sehr schnell.', ['laufe','lauft','laufen'], 1, 'ihr bilan fe’l oxiri -t: lauft'],
+      ['___ du Geschwister?', ['Hast','Hat','Haben'], 0, 'du + haben → hast'],
+      ['Wir ___ heute keine Schule.', ['habe','habt','haben'], 2, 'wir + haben → haben'],
+      ['Das ist ___ Vater.', ['mein','meine','meinen'], 0, 'der Vater → mein Vater'],
+      ['Ich sehe ___ Hund.', ['der','den','dem'], 1, 'Akkusativ: der Hund → den Hund'],
+      ['Sie kauft ___ Milch.', ['ein','eine','einen'], 1, 'die Milch → eine Milch'],
+      ['Der Tisch steht ___ Zimmer.', ['im','in den','ins'], 0, 'in dem = im; joylashuv uchun Dativ'],
+      ['Ich gehe ___ Schule.', ['zur','zum','im'], 0, 'die Schule → zu der = zur'],
+      ['Der Kurs beginnt ___ 9 Uhr.', ['um','am','im'], 0, 'Soat bilan um ishlatiladi.'],
+      ['___ Wochenende spiele ich Fußball.', ['Am','Um','Im'], 0, 'am Wochenende = dam olish kunlari'],
+      ['Heute ist ___ Montag.', ['ein','der','—'], 2, 'Hafta kuni oldidan artikl shart emas.'],
+      ['Ich ___ nicht rauchen.', ['kann','kannst','können'], 0, 'ich + können → kann'],
+      ['Du ___ hier nicht parken.', ['darf','darfst','dürfen'], 1, 'du + dürfen → darfst'],
+      ['Wir ___ morgen lernen.', ['muss','müssen','müsst'], 1, 'wir + müssen → müssen'],
+      ['Er ___ gern Musik.', ['hört','höre','hörst'], 0, 'er + hören → hört'],
+      ['Was ___ ihr am Abend?', ['machst','macht','machen'], 1, 'ihr + machen → macht'],
+      ['Ich stehe um 7 Uhr ___.', ['auf','an','ein'], 0, 'aufstehen ajraladigan fe’l: stehe ... auf'],
+      ['Sie ___ jeden Tag fern.', ['sieht','sehe','sehen'], 0, 'sie (u) + sehen → sieht'],
+      ['Es ist ___ heute.', ['kalt','kalte','kalten'], 0, 'sein fe’lidan keyin sifat o‘zgarmaydi: kalt'],
+      ['Ich trinke ___ Kaffee.', ['kein','keine','keinen'], 0, 'der Kaffee; inkor shakli: kein Kaffee'],
+      ['Das sind ___ Bücher.', ['ein','eine','—'], 2, 'Ko‘plikda noaniq artikl yo‘q.'],
+      ['___ kostet das Brot?', ['Wie viel','Wo','Wann'], 0, 'Narx so‘rash: Wie viel kostet ...?'],
+      ['Ich komme ___ Usbekistan.', ['aus','nach','bei'], 0, 'kelib chiqish: aus Usbekistan']
     ]
   },
   vocabulary: {
@@ -32,7 +58,33 @@ const SETS = {
       ['die Rechnung', ['Hisob','Chipta','Savol'], 0, 'die Rechnung = hisob'],
       ['langsam', ['Tez','Sekin','Chiroyli'], 1, 'langsam = sekin'],
       ['der Schlüssel', ['Kalit','Sumka','Daftar'], 0, 'der Schlüssel = kalit'],
-      ['Guten Appetit!', ['Xayrli tun!','Yoqimli ishtaha!','Xush kelibsiz!'], 1, 'Guten Appetit! = Yoqimli ishtaha!']
+      ['Guten Appetit!', ['Xayrli tun!','Yoqimli ishtaha!','Xush kelibsiz!'], 1, 'Guten Appetit! = Yoqimli ishtaha!'],
+
+      ['die Küche', ['Oshxona','Yotoqxona','Hammom'], 0, 'die Küche = oshxona'],
+      ['das Badezimmer', ['Mehmonxona','Hammom','Oshxona'], 1, 'das Badezimmer = hammom'],
+      ['der Kühlschrank', ['Muzlatkich','Pech','Stul'], 0, 'der Kühlschrank = muzlatkich'],
+      ['das Bett', ['Deraza','Karavot','Gilam'], 1, 'das Bett = karavot'],
+      ['die Kleidung', ['Kiyim-kechak','Oziq-ovqat','Transport'], 0, 'die Kleidung = kiyim-kechak'],
+      ['die Jacke', ['Shim','Ko‘ylak','Kurtka'], 2, 'die Jacke = kurtka'],
+      ['die Schuhe', ['Paypoqlar','Oyoq kiyimlar','Qo‘lqoplar'], 1, 'die Schuhe = oyoq kiyimlar'],
+      ['der Supermarkt', ['Maktab','Supermarket','Dorixona'], 1, 'der Supermarkt = supermarket'],
+      ['das Gemüse', ['Meva','Go‘sht','Sabzavot'], 2, 'das Gemüse = sabzavot'],
+      ['das Obst', ['Meva','Sabzavot','Non'], 0, 'das Obst = meva'],
+      ['das Fleisch', ['Baliq','Go‘sht','Sut'], 1, 'das Fleisch = go‘sht'],
+      ['die Milch', ['Suv','Sharbat','Sut'], 2, 'die Milch = sut'],
+      ['das Wasser', ['Suv','Choy','Qahva'], 0, 'das Wasser = suv'],
+      ['der Apfel', ['Banan','Olma','Nok'], 1, 'der Apfel = olma'],
+      ['die Straße', ['Ko‘cha','Bekat','Do‘kon'], 0, 'die Straße = ko‘cha'],
+      ['die Haltestelle', ['Bekat','Vokzal','Aeroport'], 0, 'die Haltestelle = bekat'],
+      ['der Arzt', ['O‘qituvchi','Shifokor','Haydovchi'], 1, 'der Arzt = shifokor'],
+      ['die Schule', ['Universitet','Maktab','Kutubxona'], 1, 'die Schule = maktab'],
+      ['das Krankenhaus', ['Shifoxona','Mehmonxona','Bank'], 0, 'das Krankenhaus = shifoxona'],
+      ['die Familie', ['Do‘stlar','Oila','Qo‘shnilar'], 1, 'die Familie = oila'],
+      ['der Geburtstag', ['Bayram','Tug‘ilgan kun','Ta’til'], 1, 'der Geburtstag = tug‘ilgan kun'],
+      ['morgen', ['Kecha','Bugun','Ertaga'], 2, 'morgen = ertaga'],
+      ['heute', ['Bugun','Ertaga','Indin'], 0, 'heute = bugun'],
+      ['oft', ['Hech qachon','Tez-tez','Kamdan-kam'], 1, 'oft = tez-tez'],
+      ['müde', ['Charchagan','Xursand','Och'], 0, 'müde = charchagan']
     ]
   },
   reading: {
@@ -44,9 +96,42 @@ const SETS = {
       ['Wann ist die Feier?', ['Am Freitag','Am Samstag','Am Sonntag'], 1, 'am Samstag = shanba kuni'],
       ['Um wie viel Uhr treffen sie sich?', ['Um 15 Uhr','Um 16 Uhr','Um 17 Uhr'], 1, 'Uchrashuv soat 16:00 da.'],
       ['Wo treffen sie sich?', ['Im Café','In der Schule','Bei Anna zu Hause'], 2, 'bei mir zu Hause = mening uyimda'],
-      ['Was soll Sara mitbringen?', ['Etwas zu trinken','Ein Buch','Einen Kuchen'], 0, 'etwas zu trinken = ichimlik']
+      ['Was soll Sara mitbringen?', ['Etwas zu trinken','Ein Buch','Einen Kuchen'], 0, 'etwas zu trinken = ichimlik'],
+
+      ['Wie alt ist Sara?', ['18 Jahre','20 Jahre','25 Jahre'], 1, 'Matnda Sara 20 yoshda ekani aytilgan.'],
+      ['Wo wohnt Sara?', ['In Hamburg','In Berlin','In München'], 0, 'Sara Hamburgda yashaydi.'],
+      ['Was macht Sara am Vormittag?', ['Sie arbeitet','Sie schläft','Sie spielt Tennis'], 0, 'U ertalab ishlaydi.'],
+      ['Wann hat Sara Deutschkurs?', ['Am Montag','Am Dienstag','Am Freitag'], 1, 'Nemis tili kursi seshanba kuni.'],
+      ['Wie fährt Sara zur Arbeit?', ['Mit dem Auto','Mit dem Bus','Mit dem Fahrrad'], 1, 'U ishga avtobusda boradi.'],
+      ['Was isst Sara gern?', ['Pizza','Fisch','Salat'], 2, 'U salatni yaxshi ko‘radi.'],
+      ['Wann besucht Sara ihre Eltern?', ['Am Wochenende','Jeden Morgen','Im Winter'], 0, 'U dam olish kunlari ota-onasinikiga boradi.'],
+      ['Was macht Sara am Sonntag?', ['Sie lernt Deutsch','Sie besucht ihre Eltern','Sie arbeitet'], 1, 'Yakshanba kuni ota-onasinikiga boradi.'],
+      ['Wo ist der Deutschkurs?', ['In der Schule','Im Sprachzentrum','Zu Hause'], 1, 'Kurs til markazida bo‘ladi.'],
+      ['Wie heißt die Freundin?', ['Anna','Mia','Lisa'], 2, 'Xabar matnida dugonasining ismi Lisa.']
     ]
-  }
+  },
+
+  everyday: {
+    title: 'Kundalik vaziyatlar', icon: '💬',
+    intro: 'Salomlashish, xarid, yo‘l so‘rash va oddiy suhbatlar.',
+    questions: [
+      ['Du triffst einen Freund am Morgen. Was sagst du?', ['Guten Morgen!','Gute Nacht!','Auf Wiedersehen!'], 0, 'Ertalab: Guten Morgen!'],
+      ['Wie fragst du nach dem Namen?', ['Wie alt bist du?','Wie heißt du?','Wo wohnst du?'], 1, 'Wie heißt du? = Isming nima?'],
+      ['Wie bittest du höflich um Wasser?', ['Ich bin Wasser.','Ein Wasser, bitte.','Wasser ist gut.'], 1, 'Xarid yoki buyurtmada: Ein Wasser, bitte.'],
+      ['Im Café: Wie bestellst du einen Tee?', ['Ich möchte einen Tee, bitte.','Ich heiße Tee.','Tee wohnt hier.'], 0, 'Ich möchte ... = Men ... xohlayman.'],
+      ['Wie fragst du nach dem Weg?', ['Wie spät ist es?','Wo ist der Bahnhof?','Was kostet das?'], 1, 'Wo ist ...? = ... qayerda?'],
+      ['Jemand sagt „Danke“. Was antwortest du?', ['Bitte!','Guten Morgen!','Entschuldigung!'], 0, 'Danke ga javob: Bitte!'],
+      ['Du verstehst etwas nicht. Was sagst du?', ['Noch einmal, bitte.','Gute Reise!','Bis morgen!'], 0, 'Takrorlashni so‘rash: Noch einmal, bitte.'],
+      ['Wie verabschiedest du dich?', ['Guten Appetit!','Auf Wiedersehen!','Willkommen!'], 1, 'Auf Wiedersehen! = Xayr!'],
+      ['Wie fragst du nach der Uhrzeit?', ['Wie spät ist es?','Wie viel kostet das?','Wer ist das?'], 0, 'Wie spät ist es? = Soat necha?'],
+      ['Du kommst zu spät. Was sagst du?', ['Es tut mir leid.','Guten Appetit.','Ich bin 16.'], 0, 'Kechikkaningda uzr so‘rash: Es tut mir leid.'],
+      ['Im Geschäft: Wie fragst du nach dem Preis?', ['Was kostet das?','Woher kommst du?','Wie heißt das?'], 0, 'Was kostet das? = Bu qancha turadi?'],
+      ['Wie sagst du „Men tushunmayapman“?', ['Ich verstehe nicht.','Ich weiß nicht wo.','Ich komme nicht.'], 0, 'Ich verstehe nicht = Men tushunmayapman.'],
+      ['Du möchtest zahlen. Was sagst du?', ['Die Rechnung, bitte.','Gute Nacht, bitte.','Ein Zimmer, bitte.'], 0, 'Hisobni so‘rash: Die Rechnung, bitte.'],
+      ['Wie stellst du eine Person vor?', ['Das ist mein Freund Ali.','Ich bin müde.','Bis später.'], 0, 'Das ist ... = Bu ...'],
+      ['Jemand fragt „Wie geht es dir?“. Welche Antwort passt?', ['Danke, gut. Und dir?','Ich heiße gut.','Um acht Uhr.'], 0, 'Wie geht es dir? ga: Danke, gut. Und dir?']
+    ]
+  },
 };
 
 let active = '';
@@ -88,6 +173,7 @@ function quiz(el) {
   </div>`;
   el.onclick = e => {
     if (e.target.closest('[data-back]')) { active=''; render(el); return; }
+    if (e.target.closest('[data-next]')) { index++; if(index>=set.questions.length) finished=true; quiz(el); return; }
     const b=e.target.closest('[data-answer]');
     if (!b || b.disabled) return;
     const selected=Number(b.dataset.answer), correct=selected===q[2];
@@ -98,13 +184,7 @@ function quiz(el) {
     hap(correct?'ok':'');
     const next=document.createElement('button'); next.className='btn'; next.style.marginTop='12px'; next.textContent=index===set.questions.length-1?'NATIJANI KO‘RISH':'KEYINGI SAVOL'; next.dataset.next='1'; feedback.append(next);
   };
-  el.addEventListener('click', function advance(e) {
-    if (!e.target.closest('[data-next]')) return;
-    el.removeEventListener('click',advance);
-    index++;
-    if(index>=set.questions.length) finished=true;
-    quiz(el);
-  });
+  
 }
 
 function result(el) {
