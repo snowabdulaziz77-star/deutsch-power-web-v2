@@ -276,7 +276,7 @@ function startExam(el, level = 'A1'){
     : [`${level.toLowerCase()}_grammar`,`${level.toLowerCase()}_vocabulary`,`${level.toLowerCase()}_reading`,`${level.toLowerCase()}_listening`];
   const pool = ids.flatMap(id => { const set=SETS[id]; return set.questions.map(q=>set.passage?[...q,set.passage,'reading']:q.slice()); });
   const duration=level==='A1'?15:12, count=level==='A1'?20:15;
-  SETS.exam={title:`${level} sinov imtihoni`,icon:'🧪',intro:`${count} ta aralash savol · `${duration} daqiqa`,questions:shuffle(pool).slice(0,count)};
+  SETS.exam={title:`${level} sinov imtihoni`,icon:'🧪',intro:`${count} ta aralash savol · ${duration} daqiqa`,questions:shuffle(pool).slice(0,count)};
   active='exam';index=0;answers=[];finished=false;delete result.awarded;
   examDeadline=Date.now()+duration*60*1000;
   examTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((examDeadline-Date.now())/1000));const label=el.querySelector('[data-exam-time]');if(label)label.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearExamTimer();finished=true;quiz(el);}},500);
@@ -293,19 +293,18 @@ export function render(el) {
   ];
   const total=Object.entries(SETS).filter(([id])=>id!=='exam').reduce((n,[,s])=>n+s.questions.length,0);
   el.innerHTML=`<div class="pop practice-page">
-    <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>Bilimingni sinab ko‘r</h1><p>Darajangni tanla, mashq qil va har kuni bir qadam oldinga yur.</p><div class="practice-total"><span>🧠</span><b>`${total}+</b><small>ta mashq savoli</small></div></div>
+    <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>Bilimingni sinab ko‘r</h1><p>Darajangni tanla, mashq qil va har kuni bir qadam oldinga yur.</p><div class="practice-total"><span>🧠</span><b>${total}+</b><small>ta mashq savoli</small></div></div>
     <div class="practice-levels">
-    `${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+s.questions.length,0);return `<section class="practice-level level-`${level.id.toLowerCase()}">
-      <div class="practice-level-top"><div><span class="practice-tag">`${level.tag}</span><h2>`${level.id} · `${level.name}</h2><p>`${level.desc}</p></div><div class="practice-level-icon">`${['🌱','🌿','🚀','👑'][i]}</div></div>
-      <div class="practice-level-meta"><b>`${count} ta savol</b><span>`${sets.length} yo‘nalish</span></div>
-      <div class="practice-set-grid">`${level.sets.map(id=>{const s=SETS[id];return s?`<button class="practice-set" data-set="`${id}"><span class="practice-set-icon">`${s.icon}</span><span><b>`${s.title.replace(level.id+' · ','')}</b><small>`${s.questions.length} ta savol</small></span><i>›</i></button>`:''}).join('')}</div>
-      <button class="practice-exam" data-exam="`${level.id}">🧪 `${level.id} sinov imtihoni <span>· `${level.exam} savol</span><b>→</b></button>
+    ${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+s.questions.length,0);return `<section class="practice-level level-${level.id.toLowerCase()}">
+      <div class="practice-level-top"><div><span class="practice-tag">${level.tag}</span><h2>${level.id} · ${level.name}</h2><p>${level.desc}</p></div><div class="practice-level-icon">${['🌱','🌿','🚀','👑'][i]}</div></div>
+      <div class="practice-level-meta"><b>${count} ta savol</b><span>${sets.length} yo‘nalish</span></div>
+      <div class="practice-set-grid">${level.sets.map(id=>{const item=SETS[id];return item?`<button class="practice-set" data-set="${id}"><span class="practice-set-icon">${item.icon}</span><span><b>${item.title.replace(level.id+' · ','')}</b><small>${item.questions.length} ta savol</small></span><i>›</i></button>`:''}).join('')}</div>
+      <button class="practice-exam" data-exam="${level.id}">🧪 ${level.id} sinov imtihoni <span>· ${level.exam} savol</span><b>→</b></button>
     </section>`}).join('')}
     </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
   </div>`;
-  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const b=e.target.closest('[data-set]');if(!b)return;active=b.dataset.set;index=0;answers=[];finished=false;quiz(el);};
+  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;answers=[];finished=false;quiz(el);};
 }
-
 function quiz(el) {
   const set = SETS[active];
   if (finished) return result(el);
