@@ -1,5 +1,5 @@
 // DeutschPower API (Cloudflare Worker + D1). Mijoz XP'ni o'zi belgilay olmaydi: faqat voqea yuboradi, server hisoblaydi.
-import {verifyInitData, tashkentDay, nextStreak, RULES, grant} from './core.js';
+import {verifyInitData, tashkentDay, nextStreak, RULES} from './core.js';
 
 const ORIGIN = 'https://snowabdulaziz77-star.github.io';   // faqat shu sayt brauzerdan murojaat qila oladi
 const CORS = {'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Bot-Key, X-Tg-Id, X-Tg-Name', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin'};
@@ -40,26 +40,61 @@ async function leaderboard(env, who) {
 }
 
 async function addEvent(env, who, body) {
-  const rule = RULES[body && body.kind]; if (!rule) throw new HttpError(400, 'bad_kind');
-  const ref = String((body && body.ref) || ''); if (!ref || ref.length > 80) throw new HttpError(400, 'bad_ref');
-  const today = tashkentDay(Date.now()), user = await getUser(env, who);
-  const levels = ['A1','A2','B1','B2','C1','C2'];
+  const rule = RULES[body && body.kind];
+  if (!rule) throw new HttpError(400, 'bad_kind');
+  const ref = String((body && body.ref) || '');
+  if (!ref || ref.length > 80) throw new HttpError(400, 'bad_ref');
+
+  const today = tashkentDay(Date.now());
+  const user = await getUser(env, who);
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   if (levels.includes(body.level) && body.level !== user.level) {
     await env.DB.prepare('UPDATE users SET level = ? WHERE tg_id = ?').bind(body.level, who.id).run();
     user.level = body.level;
   }
-  const spent = (await env.DB.prepare('SELECT COALESCE(SUM(xp), 0) AS s FROM xp_events WHERE tg_id = ? AND day = ? AND kind = ?').bind(who.id, today, body.kind).first()).s;
-  const xp = grant(rule, spent);
-  if (xp <= 0) return {gained: 0, reason: 'cap', user};
-  const st = nextStreak(user, today);
-  // Bitta tranzaksiya: voqea takror bo'lsa (changes()=0) keyingi ikki yozuv bajarilmaydi.
+  const streak = nextStreak(user, today);
+
+  // The cap is calculated inside the same atomic D1 batch as the insert.
+  // This prevents parallel requests from exceeding a daily XP limit.
   const r = await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO xp_events (tg_id, kind, ref, day, xp) VALUES (?, ?, ?, ?, ?)').bind(who.id, body.kind, ref, today, xp),
-    env.DB.prepare('UPDATE users SET xp = xp + ?, streak = ?, best = ?, freeze = ?, last_day = ? WHERE tg_id = ? AND changes() > 0').bind(xp, st.streak, st.best, st.freeze, st.last_day, who.id),
-    env.DB.prepare('INSERT INTO daily_activity (tg_id, day, xp) SELECT ?, ?, ? WHERE changes() > 0 ON CONFLICT (tg_id, day) DO UPDATE SET xp = xp + excluded.xp').bind(who.id, today, xp),
+    env.DB.prepare(`INSERT INTO xp_events (tg_id, kind, ref, day, xp)
+      SELECT ?, ?, ?, ?, MIN(?, MAX(0, ? - COALESCE(SUM(xp), 0)))
+      FROM xp_events
+      WHERE tg_id = ? AND day = ? AND kind = ?
+      HAVING MIN(?, MAX(0, ? - COALESCE(SUM(xp), 0))) > 0
+      ON CONFLICT(tg_id, kind, ref, day) DO NOTHING`)
+      .bind(who.id, body.kind, ref, today, rule.xp, rule.dailyCap,
+        who.id, today, body.kind, rule.xp, rule.dailyCap),
+    env.DB.prepare(`UPDATE users SET
+      xp = xp + COALESCE((SELECT xp FROM xp_events WHERE tg_id = ? AND kind = ? AND ref = ? AND day = ?), 0),
+      streak = ?, best = ?, freeze = ?, last_day = ?
+      WHERE tg_id = ? AND changes() > 0`)
+      .bind(who.id, body.kind, ref, today, streak.streak, streak.best,
+        streak.freeze, streak.last_day, who.id),
+    env.DB.prepare(`INSERT INTO daily_activity (tg_id, day, xp)
+      SELECT ?, ?, (SELECT xp FROM xp_events WHERE tg_id = ? AND kind = ? AND ref = ? AND day = ?)
+      WHERE changes() > 0
+      ON CONFLICT(tg_id, day) DO UPDATE SET xp = xp + excluded.xp`)
+      .bind(who.id, today, who.id, body.kind, ref, today),
+    env.DB.prepare('SELECT xp FROM xp_events WHERE tg_id = ? AND kind = ? AND ref = ? AND day = ?')
+      .bind(who.id, body.kind, ref, today)
   ]);
+
   const applied = r[0].meta.changes > 0;
-  return {gained: applied ? xp : 0, reason: applied ? 'ok' : 'duplicate', day: today, user: await getUser(env, who)};
+  if (!applied) {
+    const existing = await env.DB.prepare(
+      'SELECT 1 AS found FROM xp_events WHERE tg_id = ? AND kind = ? AND ref = ? AND day = ?'
+    ).bind(who.id, body.kind, ref, today).first();
+    return {
+      gained: 0,
+      reason: existing ? 'duplicate' : 'cap',
+      day: today,
+      user: await getUser(env, who)
+    };
+  }
+
+  const gained = Number(r[3].results?.[0]?.xp) || 0;
+  return {gained, reason: 'ok', day: today, user: await getUser(env, who)};
 }
 
 export default {
