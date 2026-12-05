@@ -63,7 +63,7 @@ function answer(el, ok) {
   if (ok) {
     if (c.tried === 0) M.first++;
     M.done++; const x = M.rev ? 5 : 3; M.xp += x;
-    if (addXp(x).first) M.streak = true;
+    if (addXp(x, M.rev ? 'review_word' : 'learn_word').first) M.streak = true;
     bump(M.rev ? 'rev' : 'words');
     if (M.rev) reviewAns(c.w[0], true);
   } else {
