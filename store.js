@@ -1,9 +1,9 @@
 // Holat va saqlash. XP mahalliy profilga yoziladi, Telegram ichida serverga ham yuboriladi.
 import {V} from './data.js';
-import {recordXp} from './api.js';
+import {recordXp, getMe} from './api.js';
 const KEY = 'dp6';
-const DEF = {xp:0, streak:0, last:'', freeze:1, level:'A1', goal:50, hist:{}, known:{}, mist:{}, quest:{day:'', p:{}, got:{}}, exam:'', theme:''};
-const dstr = (ago = 0) => new Date(Date.now() - ago * 864e5).toLocaleDateString('sv');
+const DEF = {xp:0, streak:0, best:0, last:'', freeze:1, level:'A1', goal:50, hist:{}, known:{}, mist:{}, quest:{day:'', p:{}, got:{}}, pending:[], exam:'', theme:''};
+const dstr = (ago = 0) => { const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now() - ago * 864e5)); const p = Object.fromEntries(parts.map(x => [x.type,x.value])); return `${p.year}-${p.month}-${p.day}`; };
 export const today = () => dstr(0);
 export const QUESTS = [
   {id:'words', ic:'📚', t:'5 ta so‘z o‘rgan', n:5},
@@ -29,18 +29,81 @@ export const due = () => Object.values(S.mist).filter(m => m.due <= today()).len
   if (S.quest.day !== t) S.quest = {day:t,p:{},got:{}};
   save();
 })();
-export function addXp(n) {
-  const t=today(), before=dxp(); S.xp+=n; S.hist[t]=before+n;
-  let first=false;
-  if(S.last!==t){S.last=t;S.streak++;S.best=Math.max(S.best||0,S.streak);first=true;if(S.streak%7===0)S.freeze++;}
-  save();
-  // Server qoidalari: XP miqdorini server belgilaydi, mijoz faqat voqea turini yuboradi.
-  const kind = n===3 ? 'learn_word' : n===5 ? 'review_word' : n===10 ? 'quiz_correct' : n===20 ? 'lesson_step' : 'game_finish';
-  const ref = `${kind}:${t}:${Date.now()}:${Math.random().toString(36).slice(2,9)}`;
-  recordXp(kind,ref,S.level).catch(()=>{});
-  return {first,goalHit:before<S.goal&&S.hist[t]>=S.goal};
+let syncPromise = null;
+function applyServerUser(user) {
+  if (!user) return;
+  S.xp = Math.max(0, Number(user.xp) || 0);
+  S.streak = Math.max(0, Number(user.streak) || 0);
+  S.best = Math.max(0, Number(user.best) || 0);
+  S.freeze = Math.max(0, Number(user.freeze) || 0);
+  S.last = user.last_day || '';
+  if (['A1','A2','B1','B2','C1','C2'].includes(user.level)) S.level = user.level;
 }
-export function bump(id,by=1){const q=QUESTS.find(x=>x.id===id),p=S.quest.p;p[id]=Math.min((p[id]||0)+by,q.n);let bonus=0;if(p[id]>=q.n&&!S.quest.got[id]){S.quest.got[id]=1;bonus=10;addXp(10);}save();return bonus;}
+function applyServerSnapshot(snapshot) {
+  applyServerUser(snapshot.user);
+  for (const item of snapshot.activity || []) {
+    if (item.day) S.hist[item.day] = Math.max(0, Number(item.xp) || 0);
+  }
+  save();
+}
+
+// Server D1 is authoritative when Telegram authentication is available.
+// Pending events survive offline periods and are replayed with the same idempotency ref.
+export function syncServer() {
+  if (syncPromise) return syncPromise;
+  syncPromise = (async () => {
+    try {
+      applyServerSnapshot(await getMe());
+      while (true) {
+        while (S.pending.length) {
+          const event = S.pending[0];
+          let result;
+          try { result = await recordXp(event.kind, event.ref, event.level); }
+          catch { return; }
+          S.pending.shift();
+          applyServerUser(result.user);
+          if (result.reason === 'ok' && result.day) {
+            S.hist[result.day] = (S.hist[result.day] || 0) + (Number(result.gained) || 0);
+          }
+          save();
+        }
+        applyServerSnapshot(await getMe());
+        if (!S.pending.length) break;
+      }
+    } catch {
+      // Offline/browser preview: local progress remains available; pending events retry next time.
+    }
+  })().finally(() => { syncPromise = null; });
+  return syncPromise;
+}
+
+export function addXp(n, kind = 'quiz_correct') {
+  n = Math.max(0, Math.floor(Number(n) || 0));
+  if (!n) return {first:false, goalHit:false};
+  const t = today(), before = dxp();
+  S.xp += n;
+  S.hist[t] = before + n;
+  let first = false;
+  if (S.last !== t) {
+    S.last = t;
+    S.streak++;
+    S.best = Math.max(S.best || 0, S.streak);
+    first = true;
+    if (S.streak % 7 === 0) S.freeze++;
+  }
+  const ref = `${kind}:${Date.now()}:${Math.random().toString(36).slice(2,12)}`;
+  S.pending.push({kind, ref, level:S.level, day:t, optimistic:n});
+  save();
+  syncServer();
+  return {first, goalHit:before < S.goal && S.hist[t] >= S.goal};
+}
+export function bump(id,by=1) {
+  const q=QUESTS.find(x=>x.id===id); if(!q) return 0;
+  const p=S.quest.p; p[id]=Math.min((p[id]||0)+by,q.n);
+  let bonus=0;
+  if(p[id]>=q.n&&!S.quest.got[id]){S.quest.got[id]=1;bonus=10;addXp(10,'quest_bonus');}
+  save(); return bonus;
+}
 export function week(){return [6,5,4,3,2,1,0].map(a=>{const k=dstr(a),d=new Date(Date.now()-a*864e5);return{k,l:['Ya','Du','Se','Ch','Pa','Ju','Sh'][d.getDay()],xp:S.hist[k]||0,today:a===0};});}
 export const dueList=()=>Object.entries(S.mist).filter(([,m])=>m.due<=today()).map(([de,m])=>({de,uz:m.uz,ex:m.ex}));
 export function mistake([de,uz,ex]){S.mist[de]={uz,ex,box:0,due:today()};save();}
