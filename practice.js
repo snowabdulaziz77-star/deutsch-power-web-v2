@@ -1,6 +1,6 @@
 // DeutschPower — A1 mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
 import {S, addXp, bump} from './store.js';
-import {esc, hap, confetti} from './ui.js';
+import {esc, hap, confetti, speak} from './ui.js';
 
 const SETS = {
   grammar: {
@@ -110,6 +110,22 @@ const SETS = {
     ]
   },
 
+  listening: {
+    title: 'Hören', icon: '🎧',
+    intro: 'Nemischa gaplarni tinglang va tushunganingizni tekshiring. Brauzer ovozidan foydalaniladi.',
+    questions: [
+      ['Wie spät ist es?', ['Es ist sieben Uhr.','Es ist acht Uhr.','Es ist neun Uhr.'], 0, 'Ovozda: Es ist sieben Uhr.', 'Es ist sieben Uhr.', 'audio'],
+      ['Wo wohnt Tim?', ['In Berlin','In Hamburg','In Wien'], 1, 'Tim Hamburgda yashaydi.', 'Tim wohnt in Hamburg.', 'audio'],
+      ['Was trinkt Anna?', ['Einen Kaffee','Einen Tee','Wasser'], 1, 'Anna choy ichadi.', 'Anna trinkt einen Tee.', 'audio'],
+      ['Wann kommt der Bus?', ['Um neun Uhr','Um zehn Uhr','Um elf Uhr'], 1, 'Avtobus soat o‘nda keladi.', 'Der Bus kommt um zehn Uhr.', 'audio'],
+      ['Wie viele Geschwister hat Paul?', ['Ein Geschwister','Zwei Geschwister','Drei Geschwister'], 1, 'Paulning ikkita aka-uka yoki opa-singlisi bor.', 'Paul hat zwei Geschwister.', 'audio'],
+      ['Was kauft Maria?', ['Drei Äpfel','Zwei Bananen','Ein Brot'], 0, 'Maria uchta olma sotib oladi.', 'Maria kauft drei Äpfel.', 'audio'],
+      ['Welcher Tag ist heute?', ['Montag','Mittwoch','Freitag'], 1, 'Bugun chorshanba.', 'Heute ist Mittwoch.', 'audio'],
+      ['Wo arbeitet Herr Klein?', ['Im Hotel','In einer Schule','Im Krankenhaus'], 0, 'Herr Klein mehmonxonada ishlaydi.', 'Herr Klein arbeitet im Hotel.', 'audio'],
+      ['Wie fährt Lea zur Schule?', ['Mit dem Bus','Mit dem Fahrrad','Zu Fuß'], 1, 'Lea maktabga velosipedda boradi.', 'Lea fährt mit dem Fahrrad zur Schule.', 'audio'],
+      ['Was macht die Familie am Sonntag?', ['Sie kocht zusammen.','Sie spielt Fußball im Park.','Sie besucht ein Museum.'], 1, 'Oila yakshanba kuni parkda futbol o‘ynaydi.', 'Am Sonntag spielt die Familie im Park Fußball.', 'audio']
+    ]
+  },
   everyday: {
     title: 'Kundalik vaziyatlar', icon: '💬',
     intro: 'Salomlashish, xarid, yo‘l so‘rash va oddiy suhbatlar.',
@@ -137,19 +153,34 @@ let active = '';
 let index = 0;
 let answers = [];
 let finished = false;
+let examTimer = null;
+let examDeadline = 0;
+const shuffle = list => { const copy=list.slice(); for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];} return copy; };
+function clearExamTimer(){if(examTimer)clearInterval(examTimer);examTimer=null;examDeadline=0;}
+function startExam(el){
+  clearExamTimer();
+  const pool=[...SETS.grammar.questions.map(q=>q.slice()),...SETS.vocabulary.questions.map(q=>q.slice()),...SETS.reading.questions.map(q=>[...q,SETS.reading.passage,'reading']),...SETS.listening.questions.map(q=>q.slice()),...SETS.everyday.questions.map(q=>q.slice())];
+  SETS.exam={title:'A1 sinov imtihoni',icon:'🧪',intro:'20 ta aralash savol · 15 daqiqa',questions:shuffle(pool).slice(0,20)};
+  active='exam';index=0;answers=[];finished=false;delete result.awarded;
+  examDeadline=Date.now()+15*60*1000;
+  examTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((examDeadline-Date.now())/1000));const label=el.querySelector('[data-exam-time]');if(label)label.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearExamTimer();finished=true;quiz(el);}},500);
+  quiz(el);
+}
 
 export function render(el) {
   if (active) return quiz(el);
   el.innerHTML = `<div class="pop">
     <div class="top"><h1 class="grow" style="font-size:24px">📝 A1 mashqlar markazi</h1><span class="pill">A1</span></div>
     <p class="mute">Telc imtihoniga tayyorgarlik uchun A1 uslubidagi mashqlar. Bu hozircha rasmiy telc imtihoni emas.</p>
-    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 Jami 100 ta mashq</div>
+    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 Jami 110 ta mashq</div>
+    <button class="btn" data-exam style="margin-bottom:12px">🧪 A1 SINOV IMTIHONI · 20 SAVOL · 15 DAQIQA</button>
     ${Object.entries(SETS).map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
       <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
       <div class="mute" style="margin-top:8px">${s.questions.length} ta savol</div></button>`).join('')}
     <div class="card"><b>Keyingi bosqichlar</b><p class="mute">Hören, Schreiben, Sprechen va to‘liq vaqtli sinovlar keyingi yangilanishlarda qo‘shiladi.</p></div>
   </div>`;
   el.onclick = e => {
+    if (e.target.closest('[data-exam]')) { startExam(el); return; }
     const b = e.target.closest('[data-set]');
     if (!b) return;
     active = b.dataset.set; index = 0; answers = []; finished = false; quiz(el);
@@ -161,18 +192,22 @@ function quiz(el) {
   if (finished) return result(el);
   const q = set.questions[index];
   const progress = Math.round(index / set.questions.length * 100);
+  const passage = active === 'reading' ? set.passage : q[5] === 'reading' ? q[4] : '';
+  const audioText = active === 'listening' ? q[4] : q[5] === 'audio' ? q[4] : '';
   el.innerHTML = `<div class="pop">
     <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">A1 · ${set.title}</span></div>
-    ${active === 'reading' ? `<div class="card" style="white-space:pre-line;line-height:1.6;margin-bottom:14px"><b>Matn</b><p>${esc(set.passage)}</p></div>` : ''}
-    <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${progress}%</span></div>
+    ${passage ? `<div class="card" style="white-space:pre-line;line-height:1.6;margin-bottom:14px"><b>Matn</b><p>${esc(passage)}</p></div>` : ''}
+    <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${active === 'exam' ? '<b data-exam-time>15:00</b> · ' : ''}${progress}%</span></div>
     <div class="bar" style="margin:8px 0 18px"><i style="width:${progress}%"></i></div>
     <div class="card"><h2 style="font-size:21px;line-height:1.4">${esc(q[0])}</h2>
+      ${audioText ? '<button class="btn" data-speak style="margin:8px 0 12px">🔊 TINGLASH</button>' : ''}
       ${q[1].map((option,i)=>`<button class="opt" data-answer="${i}">${String.fromCharCode(65+i)}. ${esc(option)}</button>`).join('')}
       <div id="feedback" class="mute" style="margin-top:10px"></div>
     </div>
   </div>`;
   el.onclick = e => {
-    if (e.target.closest('[data-back]')) { active=''; render(el); return; }
+    if (e.target.closest('[data-back]')) { clearExamTimer(); active=''; render(el); return; }
+    if (e.target.closest('[data-speak]')) { speak(audioText); return; }
     if (e.target.closest('[data-next]')) { index++; if(index>=set.questions.length) finished=true; quiz(el); return; }
     const b=e.target.closest('[data-answer]');
     if (!b || b.disabled) return;
@@ -188,9 +223,10 @@ function quiz(el) {
 }
 
 function result(el) {
+  clearExamTimer();
   const set=SETS[active], correct=answers.filter(a=>a.correct).length, total=set.questions.length, pct=Math.round(correct/total*100);
   if(!result.awarded){ result.awarded=true; if(pct>=60){addXp(20, 'lesson_step');bump('quiz');} if(pct===100)confetti(); }
   el.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:48px">${pct>=80?'🏆':pct>=60?'👏':'💪'}</div><h2>${set.title} tugadi!</h2><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px 0">${correct}/${total}</div><b>${pct}% natija</b><p class="mute">${pct>=60?'Yaxshi natija! 20 XP qo‘shildi.':'Yana mashq qiling. 60% dan boshlab XP beriladi.'}</p></div>
   <button class="btn" data-retry>QAYTA ISHLASH</button><button class="btn" data-home style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">MASHQLAR MENYUSI</button></div>`;
-  el.onclick=e=>{if(e.target.closest('[data-retry]')){index=0;answers=[];finished=false;delete result.awarded;quiz(el);} if(e.target.closest('[data-home]')){active='';delete result.awarded;render(el);}};
+  el.onclick=e=>{if(e.target.closest('[data-retry]')){delete result.awarded;if(active==='exam'){startExam(el);return;}index=0;answers=[];finished=false;quiz(el);} if(e.target.closest('[data-home]')){clearExamTimer();active='';delete result.awarded;render(el);}};
 }
