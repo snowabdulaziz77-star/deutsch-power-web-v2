@@ -25,6 +25,10 @@ jobs:
         run: node --check game.js
       - name: Syntax learn.js
         run: node --check learn.js
+      - name: Syntax home.js
+        run: node --check home.js
+      - name: Syntax vocab.js
+        run: node --check vocab.js
       - name: Syntax practice.js
         run: node --check practice.js
       - name: Syntax profile.js
