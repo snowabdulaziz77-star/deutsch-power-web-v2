@@ -1,0 +1,9 @@
+{
+  "name": "deutschpower-webapp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:core": "node --test tests/core.test.mjs",
+    "check": "node --check app.js && node --check worker.js && node --check core.js"
+  }
+}
