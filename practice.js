@@ -144,6 +144,7 @@ export function render(el) {
   el.innerHTML = `<div class="pop">
     <div class="top"><h1 class="grow" style="font-size:24px">📝 A1 mashqlar markazi</h1><span class="pill">A1</span></div>
     <p class="mute">Telc imtihoniga tayyorgarlik uchun A1 uslubidagi mashqlar. Bu hozircha rasmiy telc imtihoni emas.</p>
+    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 Jami 100 ta mashq</div>
     ${Object.entries(SETS).map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
       <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
       <div class="mute" style="margin-top:8px">${s.questions.length} ta savol</div></button>`).join('')}
