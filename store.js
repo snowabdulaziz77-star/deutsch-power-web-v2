@@ -15,6 +15,8 @@ export const rank = x => RANKS.filter(r => x >= r[0]).pop()[1];
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
 export {S};
+if (!Array.isArray(S.pending)) S.pending = [];
+if (!S.hist || typeof S.hist !== 'object') S.hist = {};
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 export const words = () => V[S.level] || V.A1;
 export const dxp = () => S.hist[today()] || 0;
@@ -29,6 +31,8 @@ export const due = () => Object.values(S.mist).filter(m => m.due <= today()).len
   if (S.quest.day !== t) S.quest = {day:t,p:{},got:{}};
   save();
 })();
+// Turn on only after the existing SQLite XP has been migrated into D1 and Worker is deployed.
+const SERVER_SYNC_ENABLED = false;
 let syncPromise = null;
 function applyServerUser(user) {
   if (!user) return;
@@ -91,10 +95,12 @@ export function addXp(n, kind = 'quiz_correct') {
     first = true;
     if (S.streak % 7 === 0) S.freeze++;
   }
-  const ref = `${kind}:${Date.now()}:${Math.random().toString(36).slice(2,12)}`;
-  S.pending.push({kind, ref, level:S.level, day:t, optimistic:n});
+  if (SERVER_SYNC_ENABLED) {
+    const ref = `${kind}:${Date.now()}:${Math.random().toString(36).slice(2,12)}`;
+    S.pending.push({kind, ref, level:S.level, day:t, optimistic:n});
+    syncServer();
+  }
   save();
-  syncServer();
   return {first, goalHit:before < S.goal && S.hist[t] >= S.goal};
 }
 export function bump(id,by=1) {
