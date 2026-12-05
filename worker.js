@@ -2,9 +2,9 @@
 import {verifyInitData, tashkentDay, nextStreak, RULES, grant} from './core.js';
 
 const ORIGIN = 'https://snowabdulaziz77-star.github.io';   // faqat shu sayt brauzerdan murojaat qila oladi
-const CORS = {'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Bot-Key, X-Tg-Id, X-Tg-Name', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Vary': 'Origin'};
+const CORS = {'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Bot-Key, X-Tg-Id, X-Tg-Name', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin'};
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
-const json = (obj, status = 200) => new Response(JSON.stringify(obj), {status, headers: {'Content-Type': 'application/json', ...CORS}});
+const json = (obj, status = 200) => new Response(JSON.stringify(obj), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS}});
 
 async function identify(req, env) {
   const bk = req.headers.get('X-Bot-Key');                       // bot (serverdan) umumiy sir bilan kiradi
@@ -15,7 +15,8 @@ async function identify(req, env) {
   catch (e) { throw new HttpError(401, e.message); }
 }
 async function getUser(env, who) {
-  await env.DB.prepare('INSERT OR IGNORE INTO users (tg_id, name) VALUES (?, ?)').bind(who.id, who.name).run();
+  const name = String(who.name || '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80);
+  await env.DB.prepare("INSERT INTO users (tg_id, name) VALUES (?, ?) ON CONFLICT(tg_id) DO UPDATE SET name = CASE WHEN excluded.name <> '' THEN excluded.name ELSE users.name END").bind(who.id, name).run();
   return env.DB.prepare('SELECT * FROM users WHERE tg_id = ?').bind(who.id).first();
 }
 async function me(env, who) {
@@ -58,14 +59,19 @@ async function addEvent(env, who, body) {
     env.DB.prepare('INSERT INTO daily_activity (tg_id, day, xp) SELECT ?, ?, ? WHERE changes() > 0 ON CONFLICT (tg_id, day) DO UPDATE SET xp = xp + excluded.xp').bind(who.id, today, xp),
   ]);
   const applied = r[0].meta.changes > 0;
-  return {gained: applied ? xp : 0, reason: applied ? 'ok' : 'duplicate', user: await getUser(env, who)};
+  return {gained: applied ? xp : 0, reason: applied ? 'ok' : 'duplicate', day: today, user: await getUser(env, who)};
 }
 
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
     try {
-      const who = await identify(req, env), path = new URL(req.url).pathname;
+      const path = new URL(req.url).pathname;
+      if (path === '/health' && req.method === 'GET') {
+        await env.DB.prepare('SELECT 1 AS ok').first();
+        return json({ok: true, service: 'DeutschPower API', timestamp: new Date().toISOString()});
+      }
+      const who = await identify(req, env);
       if (path === '/api/leaderboard' && req.method === 'GET') return json(await leaderboard(env, who));
       if (path === '/api/me' && req.method === 'GET') return json(await me(env, who));
       if (path === '/api/event' && req.method === 'POST') return json(await addEvent(env, who, await req.json().catch(() => null)));
