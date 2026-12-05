@@ -3,7 +3,7 @@ import {createHmac} from 'node:crypto';
 import {test} from 'node:test';
 import {verifyInitData, tashkentDay, nextStreak, RULES, grant} from '../core.js';
 
-const TOKEN = '123456:TEST-TOKEN';
+const TOKEN = '123456:TEST-TOKEN-FAKE-1234567890';
 function sign(fields, token = TOKEN) {
   const data = Object.entries(fields).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
     .map(([key, value]) => `${key}=${value}`).join('\n');
