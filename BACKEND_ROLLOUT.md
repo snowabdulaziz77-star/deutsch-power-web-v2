@@ -4,6 +4,8 @@ This repository contains the GitHub Pages WebApp and the Cloudflare Worker entry
 
 ## Implemented in this branch
 
+- Continuous integration checks all changed app/backend JavaScript modules and the automated test suites.
+
 - Shared `core.js` for Telegram Mini App initData verification, Uzbekistan day boundaries, streak rules and server XP rules.
 - A 1-hour initData freshness window, duplicate-parameter rejection and positive Telegram user ID validation.
 - Worker health endpoint, safer response headers and refreshed Telegram display names.
