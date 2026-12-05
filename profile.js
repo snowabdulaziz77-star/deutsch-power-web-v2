@@ -1,5 +1,5 @@
 // Profil: avatar (Brezel kiyimlari), statistika, faollik xaritasi, yutuqlar, sozlamalar, zaxira nusxa
-import {S, save, RANKS, rank, due} from './store.js';
+import {S, save, RANKS, rank, due, dateAt} from './store.js';
 import {V} from './data.js';
 import {esc, mascot, hap, toast, confetti} from './ui.js';
 
@@ -23,7 +23,7 @@ export function render(el) {
   if (up) { confetti(); save(); }
   const lo = [...RANKS].reverse().find(r => S.xp >= r[0]), hi = RANKS.find(r => r[0] > S.xp), p = hi ? (S.xp - lo[0]) / (hi[0] - lo[0]) : 1;
   const dark = document.documentElement.dataset.theme || '';
-  const cells = []; for (let a = 29; a >= 0; a--) { const k = new Date(Date.now() - a * 864e5).toLocaleDateString('sv'), x = S.hist[k] || 0, g = S.goal;
+  const cells = []; for (let a = 29; a >= 0; a--) { const k = dateAt(a), x = S.hist[k] || 0, g = S.goal;
     cells.push(`<i class="hm l${x === 0 ? 0 : x < g * .4 ? 1 : x < g * .8 ? 2 : x < g ? 3 : 4}" title="${k}: ${x} XP"></i>`); }
   const stats = [['⭐', S.xp, 'XP'], ['🔥', Math.max(S.best || 0, S.streak), 'eng uzun streak'], ['📚', Object.keys(S.known).length, 'bilgan so‘z'], ['🎮', S.games || 0, 'o‘yinlar'], ['🏆', S.wins || 0, 'g‘alabalar'], ['🧊', S.freeze, 'freeze']];
   el.innerHTML = `<div class="pop"><div class="card hero" style="text-align:center"><div data-a="out" style="cursor:pointer">${mascot('happy', 110, S.outfit)}</div>
