@@ -26,7 +26,7 @@ export function render(el) {
   const cells = []; for (let a = 29; a >= 0; a--) { const k = dateAt(a), x = S.hist[k] || 0, g = S.goal;
     cells.push(`<i class="hm l${x === 0 ? 0 : x < g * .4 ? 1 : x < g * .8 ? 2 : x < g ? 3 : 4}" title="${k}: ${x} XP"></i>`); }
   const stats = [['⭐', S.xp, 'XP'], ['🔥', Math.max(S.best || 0, S.streak), 'eng uzun streak'], ['📚', Object.keys(S.known).length, 'bilgan so‘z'], ['🎮', S.games || 0, 'o‘yinlar'], ['🏆', S.wins || 0, 'g‘alabalar'], ['🧊', S.freeze, 'freeze']];
-  el.innerHTML = `<div class="pop"><div class="card hero" style="text-align:center"><div data-a="out" style="cursor:pointer">${mascot('happy', 110, S.outfit)}</div>
+  el.innerHTML = `<div class="pop profile-page"><div class="card hero" style="text-align:center"><div data-a="out" style="cursor:pointer">${mascot('happy', 110, S.outfit)}</div>
     <h1 style="font-size:24px;margin:4px 0">${esc(name)}</h1><div style="font-weight:800">${rank(S.xp)} · 🎓 ${S.level}</div>
     <div class="bar" style="margin:10px 0 4px;background:rgba(255,255,255,.25)"><i style="width:${p * 100}%;background:#fff"></i></div><div class="mute">${hi ? `Keyingi daraja: ${hi[0]} XP` : 'Eng yuqori daraja!'}</div></div>
   <div class="chips"><button class="chip ${tab === 'main' ? 'on' : ''}" data-tab="main">📊 Natijalar</button><button class="chip ${tab === 'set' ? 'on' : ''}" data-tab="set">⚙️ Sozlamalar</button><button class="chip ${tab === 'data' ? 'on' : ''}" data-tab="data">💾 Ma‘lumotlar</button></div>
