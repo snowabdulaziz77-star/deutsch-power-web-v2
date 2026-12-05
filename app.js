@@ -1,6 +1,6 @@
 import {S} from './store.js';
 import {ready} from './data.js';
-import {render as home} from './home.js';
+import {render as home} from './home.js?v=2';
 import {render as learn} from './learn.js';
 import {render as game} from './game.js';
 import {render as vocab} from './vocab.js';
