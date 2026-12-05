@@ -111,7 +111,8 @@ function submitChain() {
 function soloResult() {
   const g=soloGame; if(!g) return hub();
   root.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:52px">🏆</div><h2>Zo‘r bajardingiz!</h2><div class="mute">${g.id==='chain' ? `${g.used.length} ta so‘z` : `${g.qs.length} ta savol`}</div><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px">+${g.score} XP</div><p class="mute">Natijangiz profilingizga saqlandi.</p></div><button class="btn" data-solo-again>YANA O‘YNASH</button><button class="btn" data-solo-back style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">O‘YINLAR MENYUSI</button></div>`;
-  if(!g.completed){g.completed=true; bump('quiz'); S.games=(S.games||0)+1; if(g.score>=50)S.wins=(S.wins||0)+1; save();}\n  if(!g.celebrated){g.celebrated=true; if(g.score>=50) confetti();}
+  if(!g.completed){g.completed=true; bump('quiz'); S.games=(S.games||0)+1; if(g.score>=50)S.wins=(S.wins||0)+1; save();}
+  if(!g.celebrated){g.celebrated=true; if(g.score>=50) confetti();}
   root.onclick=e=>{if(e.target.closest('[data-solo-again]')){const id=g.id;soloGame=null;startSolo(id);} if(e.target.closest('[data-solo-back]')){soloGame=null;hub();}};
 }
 
