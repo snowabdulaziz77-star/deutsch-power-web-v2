@@ -1,82 +1,134 @@
-import {S, today, dxp, due, rank, week, words, save, QUESTS} from './store.js';
-import {esc, mascot, speak, hap} from './ui.js';
+import {S, today, dxp, due, rank, week, words, save, RANKS} from './store.js';
+import {esc, mascot, speak, hap, confetti, toast} from './ui.js';
 
 const ROUTE = [
-  {id:'words', title:'5 ta yangi so‘z', detail:'Lug‘atni boyit', icon:'📚', tab:'vocab', target:5},
-  {id:'quiz', title:'1 ta bilim sinovi', detail:'Bilimingni tekshir', icon:'🧠', tab:'practice', target:1},
-  {id:'rev', title:'3 ta so‘zni takrorla', detail:'Esdan chiqarmaslik uchun', icon:'🔁', tab:'learn', target:3}
+  {id:'words', title:'5 ta yangi so‘z', detail:'Lug‘atingni kengaytir', icon:'📚', tab:'vocab', target:5, color:'violet'},
+  {id:'quiz', title:'1 ta bilim sinovi', detail:'Bilimingni tekshir', icon:'🧠', tab:'practice', target:1, color:'blue'},
+  {id:'rev', title:'3 ta so‘zni takrorla', detail:'Bilimingni mustahkamla', icon:'🔁', tab:'learn', target:3, color:'orange'}
 ];
 
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const go=tab=>dispatchEvent(new CustomEvent('go',{detail:tab}));
+
 export function render(el) {
-  const d = dxp(), goal = Math.max(1, Number(S.goal) || 50), p = Math.min(d / goal, 1), w = words();
-  const dw = w.length ? w[+today().replace(/-/g, '') % w.length] : ['Guten Tag','Xayrli kun','Guten Tag!'];
-  const wk = week(), max = Math.max(goal, ...wk.map(x => x.xp));
-  const left = S.exam ? Math.ceil((Date.parse(S.exam) - Date.parse(today())) / 864e5) : null;
-  const mood = p >= 1 ? 'cheer' : d === 0 ? 'sleep' : 'happy';
-  const msg = p >= 1 ? 'Bugungi maqsad bajarildi! 🎉' : d === 0 ? 'Bugun yangi bilimlar uchun ajoyib kun!' : `Yana ${Math.max(0, goal - d)} XP qoldi. Davom etamiz!`;
-  const name = (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name) || 'Do‘st';
-  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
-  const routeDone = ROUTE.filter(x => (S.quest?.p?.[x.id] || 0) >= x.target).length;
-  const routePct = Math.round(routeDone / ROUTE.length * 100);
-  const next = ROUTE.find(x => (S.quest?.p?.[x.id] || 0) < x.target) || ROUTE[0];
-  const streak = Number(S.streak) || 0;
+  const xp=Math.max(0,Number(S.xp)||0);
+  const goal=Math.max(1,Number(S.goal)||50);
+  const todayXp=dxp();
+  const goalPct=clamp(todayXp/goal*100,0,100);
+  const wk=week();
+  const maxWeek=Math.max(1,...wk.map(x=>x.xp));
+  const streak=Math.max(0,Number(S.streak)||0);
+  const progress=ROUTE.map(x=>({...x,value:Math.min(x.target,Number(S.quest?.p?.[x.id])||0)}));
+  const done=progress.filter(x=>x.value>=x.target).length;
+  const percent=Math.round(done/ROUTE.length*100);
+  const next=progress.find(x=>x.value<x.target);
+  const user=window.Telegram?.WebApp?.initDataUnsafe?.user||{};
+  const name=user.first_name||'Til o‘rganuvchi';
+  const fullName=[user.first_name,user.last_name].filter(Boolean).join(' ');
+  const photo=user.photo_url||'';
+  const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  const greeting=hour<11?'Xayrli tong':hour<17?'Xayrli kun':'Xayrli kech';
+  const current=[...RANKS].reverse().find(x=>xp>=x[0])||RANKS[0];
+  const nextRank=RANKS.find(x=>x[0]>xp);
+  const rankPct=nextRank?clamp((xp-current[0])/(nextRank[0]-current[0])*100,0,100):100;
+  const left=S.exam?Math.ceil((Date.parse(S.exam+'T00:00:00')-Date.parse(today()+'T00:00:00'))/864e5):null;
+  const list=words();
+  const wordIndex=list.length?(Number(today().replace(/-/g,''))%list.length):0;
+  const word=list[wordIndex]||['Guten Tag','Xayrli kun','Guten Tag!'];
+  const dailyMessage=goalPct>=100?'Bugungi maqsad bajarildi. Sen zo‘rsan! 🎉':todayXp>0?'Ajoyib start! Yana ozgina harakat qil.':'Bugun yangi bilimlar uchun ajoyib kun!';
+  const avatar=photo?'<img src="'+esc(photo)+'" alt="Profil rasmi">':mascot(goalPct>=100?'cheer':'happy',94,S.outfit);
+  const activeDays=wk.filter(x=>x.xp>0).length;
 
-  el.innerHTML = `<div class="pop home-page">
-  <div class="top home-top"><div class="grow"><div class="mute">Xush kelibsiz 👋</div><h1 style="font-size:23px">${esc(name)}</h1><div class="mute">${esc(S.level || 'A1')} · ${esc(rank(S.xp))}</div></div>
-    <div class="pill" title="Kunlik seriya">🔥 ${streak}</div><div class="pill" title="Jami XP">⭐ ${S.xp}</div>
-    <button class="icon" data-a="theme" aria-label="Rejim">${dark ? '☀️' : '🌙'}</button></div>
+  el.innerHTML=`<div class="pop home-page home-premium">
+    <header class="home-welcome">
+      <div class="home-welcome-copy">
+        <span class="home-overline">DEUTSCHPOWER · DEIN LERNPLATZ</span>
+        <p class="home-greeting">${greeting} 👋</p>
+        <h1>${esc(name)}<span>!</span></h1>
+        <p class="home-welcome-sub">Bugun ham nemis tilida bir qadam oldinga.</p>
+      </div>
+      <button class="home-avatar-button" data-a="profile" aria-label="Profilni ochish">
+        <span class="home-avatar">${avatar}</span><i></i>
+      </button>
+    </header>
 
-  <div class="hello home-hello">${mascot(mood, 88, S.outfit)}<div class="bubble">${msg}</div></div>
+    <section class="home-main-hero">
+      <div class="home-hero-orbit home-orbit-one"></div><div class="home-hero-orbit home-orbit-two"></div>
+      <div class="home-hero-spark home-spark-one">✦</div><div class="home-hero-spark home-spark-two">✧</div>
+      <div class="home-hero-topline"><span><i></i> BUGUNGI MISSIYA</span><span class="home-hero-date">${new Intl.DateTimeFormat('uz-UZ',{day:'numeric',month:'long'}).format(new Date())}</span></div>
+      <div class="home-hero-content">
+        <div class="home-hero-copy">
+          <span class="home-hero-tag">KLEINE SCHRITTE, GROSSE ZIELE</span>
+          <h2>${goalPct>=100?'Fantastik natija!':'Bugun o‘zingni rivojlantir!'}</h2>
+          <p>${esc(dailyMessage)}</p>
+          <button class="home-hero-cta" data-a="go" data-t="${next?next.tab:'practice'}">${next?'Darsni boshlash':'Yana mashq qilish'} <span>↗</span></button>
+        </div>
+        <div class="home-mascot-stage"><div class="home-mascot-halo"></div><span class="home-float-star">⭐</span><span class="home-float-book">📖</span>${mascot(goalPct>=100?'cheer':'happy',142,S.outfit)}</div>
+      </div>
+      <div class="home-hero-bottom"><span>🎓 ${esc(S.level||'A1')} · ${esc(rank(xp))}</span><span>⚡ ${xp.toLocaleString()} XP</span></div>
+    </section>
 
-  <section class="card hero home-hero">
-    <div class="home-hero-kicker">BUGUNGI O‘QUV REJANG</div>
-    <div class="row home-hero-row"><div class="grow"><h2 style="margin:4px 0 6px">Har kuni oz-ozdan — katta natija!</h2><p class="mute">3 ta kichik vazifa bilan nemis tilingni rivojlantir.</p></div><div class="home-hero-icon">🎯</div></div>
-    <div class="home-progress"><div class="row"><b>${routeDone}/3 vazifa</b><b>${routePct}%</b></div><div class="bar"><i style="width:${routePct}%"></i></div></div>
-    <button class="btn" data-a="go" data-t="${next.tab}">${routeDone === 3 ? 'YANA MASHQ QILISH' : 'DAVOM ETISH'} →</button>
-  </section>
+    <section class="home-progress-card">
+      <div class="home-progress-heading"><div><span class="home-label">BUGUNGI NATIJA</span><h3>Kunlik maqsading</h3></div><span class="home-progress-percent">${Math.round(goalPct)}%</span></div>
+      <div class="home-progress-line"><i style="width:${goalPct}%"></i></div>
+      <div class="home-progress-foot"><span>${todayXp} / ${goal} XP</span><b>${goalPct>=100?'Maqsad bajarildi ✓':(goal-todayXp)+' XP qoldi'}</b></div>
+    </section>
 
-  <div class="home-stats">
-    <div class="card home-stat"><span>⭐</span><b>${S.xp}</b><small>Jami XP</small></div>
-    <div class="card home-stat"><span>🔥</span><b>${streak}</b><small>Kunlik seriya</small></div>
-    <div class="card home-stat"><span>🔁</span><b>${due()}</b><small>Takrorlash</small></div>
-  </div>
+    <section class="home-metric-grid">
+      <article class="home-metric home-metric-streak"><span class="home-metric-icon">🔥</span><div><b>${streak}</b><small>Kunlik streak</small></div><span class="home-metric-glow"></span></article>
+      <article class="home-metric home-metric-xp"><span class="home-metric-icon">⚡</span><div><b>${xp.toLocaleString()}</b><small>Jami XP</small></div><span class="home-metric-glow"></span></article>
+      <article class="home-metric home-metric-review"><span class="home-metric-icon">🔁</span><div><b>${due()}</b><small>Takrorlash</small></div><span class="home-metric-glow"></span></article>
+    </section>
 
-  <div class="row home-section-head"><h2>Bugungi o‘quv yo‘li</h2><span class="mute">${routeDone}/3</span></div>
-  <div class="card home-route">
-    ${ROUTE.map((x,i) => { const v = Math.min(x.target, S.quest?.p?.[x.id] || 0), done = v >= x.target; return `<button class="home-route-item" data-a="go" data-t="${x.tab}">
-      <span class="home-route-icon ${done ? 'complete' : ''}">${done ? '✓' : x.icon}</span>
-      <span class="grow home-route-copy"><b>${x.title}</b><small>${done ? 'Bajarildi — ajoyib!' : x.detail}</small><span class="home-mini-bar"><i style="width:${v/x.target*100}%"></i></span></span>
-      <span class="home-route-count">${v}/${x.target}</span><span class="home-route-arrow">›</span>
-    </button>`; }).join('')}
-  </div>
+    <div class="home-section-heading"><div><span class="home-label">DEIN TAGESPLAN</span><h2>Bugungi o‘quv yo‘li</h2></div><span class="home-task-counter">${done}/3</span></div>
+    <section class="home-quest-card">
+      <div class="home-quest-head"><div><b>3 ta kichik vazifa</b><p>Har bir bajarilgan vazifa seni maqsadingga yaqinlashtiradi.</p></div><div class="home-quest-ring" style="--quest:${percent}%"><b>${percent}%</b></div></div>
+      <div class="home-quest-list">${progress.map((x,i)=>{const complete=x.value>=x.target;return `<button class="home-quest-item ${complete?'is-done':''}" data-a="go" data-t="${x.tab}"><span class="home-quest-number">${complete?'✓':String(i+1).padStart(2,'0')}</span><span class="home-quest-symbol">${x.icon}</span><span class="home-quest-copy"><b>${x.title}</b><small>${complete?'Bajarildi — barakalla!':x.detail}</small><i><em style="width:${x.value/x.target*100}%"></em></i></span><span class="home-quest-value">${x.value}/${x.target}</span><span class="home-quest-arrow">›</span></button>`;}).join('')}</div>
+      <div class="home-quest-footer"><span>🏅 Barcha vazifalarni bajarsang — bonus XP!</span><span>${done===3?'🎉':'✨'}</span></div>
+    </section>
 
-  <h2>Tezkor kirish</h2>
-  <div class="home-shortcuts">
-    <button class="card home-shortcut" data-a="go" data-t="learn"><span>🗺️</span><b>Dars yo‘li</b><small>Yangi mavzular</small></button>
-    <button class="card home-shortcut" data-a="go" data-t="practice"><span>📝</span><b>Mashqlar</b><small>Bilimingni sinab ko‘r</small></button>
-    <button class="card home-shortcut" data-a="go" data-t="game"><span>🎮</span><b>O‘yinlar</b><small>O‘ynab o‘rgan</small></button>
-    <button class="card home-shortcut" data-a="go" data-t="vocab"><span>🔤</span><b>Lug‘at</b><small>So‘zlarni yodla</small></button>
-  </div>
+    <div class="home-section-heading"><div><span class="home-label">LOS GEHT'S</span><h2>Nimani o‘rganamiz?</h2></div><span class="home-heading-note">Tezkor kirish</span></div>
+    <section class="home-launch-grid">
+      <button class="home-launch home-launch-learn" data-a="go" data-t="learn"><span class="home-launch-icon">🗺️</span><span class="home-launch-arrow">↗</span><b>Dars yo‘li</b><small>Yangi mavzularni o‘rgan</small></button>
+      <button class="home-launch home-launch-practice" data-a="go" data-t="practice"><span class="home-launch-icon">📝</span><span class="home-launch-arrow">↗</span><b>Imtihon mashqi</b><small>Bilimingni sinab ko‘r</small></button>
+      <button class="home-launch home-launch-game" data-a="go" data-t="game"><span class="home-launch-icon">🎮</span><span class="home-launch-arrow">↗</span><b>O‘yin markazi</b><small>O‘ynab, oson o‘rgan</small></button>
+      <button class="home-launch home-launch-vocab" data-a="go" data-t="vocab"><span class="home-launch-icon">🔤</span><span class="home-launch-arrow">↗</span><b>So‘z xazinasi</b><small>Yangi so‘zlarni yodla</small></button>
+    </section>
 
-  <div class="row home-section-head"><h2>Kun so‘zi</h2><span class="mute">Wort des Tages</span></div>
-  <div class="card row home-word"><div class="grow"><div class="home-word-de">${esc(dw[0])}</div><div class="home-word-uz">${esc(dw[1])}</div><div class="mute"><i>${esc(dw[2] || '')}</i></div></div><button class="icon" data-a="say" data-w="${esc(dw[0])}" aria-label="Talaffuz">🔊</button></div>
+    <section class="home-word-card">
+      <div class="home-word-decoration">Ä</div>
+      <div class="home-word-top"><span class="home-label">WORT DES TAGES</span><span class="home-word-chip">🇩🇪 Kun so‘zi</span></div>
+      <div class="home-word-main"><div><h3>${esc(word[0])}</h3><b>${esc(word[1])}</b><p>${esc(word[2]||'Bugun ushbu so‘zni yodlab ol!')}</p></div><button class="home-speak-button" data-a="say" data-w="${esc(word[0])}" aria-label="So‘zni talaffuz qilish">🔊</button></div>
+      <div class="home-word-footer"><span>Har kuni bitta yangi so‘z — katta lug‘at!</span><button data-a="go" data-t="vocab">Lug‘atga o‘tish →</button></div>
+    </section>
 
-  <div class="row home-section-head"><h2>Haftalik faollik</h2><span class="mute">🔥 ${streak} kun</span></div>
-  <div class="card"><div class="week">${wk.map(x => `<div class="day ${x.xp > 0 ? 'on' : ''} ${x.today ? 'today' : ''}"><i>${x.xp > 0 ? '✓' : ''}</i>${x.l}</div>`).join('')}</div>
-    <div class="chart home-chart">${wk.map(x => `<div><b style="height:${x.xp / max * 100}%"></b>${x.xp}</div>`).join('')}</div></div>
+    <section class="home-week-card">
+      <div class="home-section-heading home-week-heading"><div><span class="home-label">DEINE KONTINUITÄT</span><h2>Haftalik faollik</h2></div><span class="home-week-total">⚡ ${wk.reduce((a,x)=>a+x.xp,0)} XP</span></div>
+      <div class="home-week-bars">${wk.map(x=>`<div class="home-week-day"><b>${x.xp?x.xp:''}</b><i class="${x.today?'is-today':''} ${x.xp?'has-xp':''}" style="height:${Math.max(7,x.xp/maxWeek*68)}px"></i><small>${x.l}</small></div>`).join('')}</div>
+      <div class="home-week-foot"><span>🔥 ${streak} kunlik streak</span><span>${activeDays}/7 faol kun</span></div>
+    </section>
 
-  <div class="card home-goal"><div class="row"><b class="grow">Kunlik XP maqsadi</b><b>${Math.min(d, goal)} / ${goal}</b></div><div class="bar acc" style="margin:10px 0"><i style="width:${p * 100}%"></i></div>
-    <div class="row">${[20,50,100].map(g => `<button class="chip ${g === goal ? 'on' : ''}" data-a="goal" data-g="${g}">${g} XP</button>`).join('')}</div></div>
+    <section class="home-rank-card">
+      <div class="home-rank-icon">🏆</div><div class="home-rank-copy"><span class="home-label">KEYINGI BOSQICH</span><b>${nextRank?esc(nextRank[1]):'Sen Meister darajasidasan!'}</b><small>${nextRank?(nextRank[0]-xp)+' XP qoldi':'Barcha darajalarni zabt etding!'}</small><i><em style="width:${rankPct}%"></em></i></div><span class="home-rank-arrow">✦</span>
+    </section>
 
-  <div class="card home-exam"><div class="row"><div class="home-exam-icon">🎓</div><div class="grow"><b>Imtihon rejang</b><div class="mute">${left === null ? 'Imtihon sanasini belgilab qo‘y' : left > 0 ? `${left} kun qoldi` : left === 0 ? 'Bugun imtihon! Omad!' : 'Imtihon sanasi o‘tgan'}</div></div></div>
-    ${left === null ? '<input class="date" type="date" data-a="exam" aria-label="Imtihon sanasi" style="margin-top:12px">' : ''}</div>
+    <section class="home-exam-card">
+      <div class="home-exam-symbol">🎓</div><div class="home-exam-copy"><span class="home-label">DEIN ZIEL</span><b>Imtihon rejang</b><small>${left===null?'Maqsadingni sana bilan belgilab qo‘y':left>0?left+' kun qoldi':left===0?'Bugun imtihon! Omad!':Math.abs(left)+' kun oldin o‘tgan'}</small></div>
+      ${left===null?'<input type="date" data-a="exam" aria-label="Imtihon sanasi">':'<span class="home-exam-check">✓</span>'}
+    </section>
+    <div class="home-bottom-note">🥨 <b>Brezel eslatadi:</b> Kichik qadamlar katta natijalarga olib boradi!</div>
   </div>`;
 
-  el.onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; hap(); const a = b.dataset.a;
-    if (a === 'go') dispatchEvent(new CustomEvent('go', {detail: b.dataset.t}));
-    if (a === 'say') speak(b.dataset.w);
-    if (a === 'goal') { S.goal = +b.dataset.g; save(); render(el); }
-    if (a === 'theme') { document.documentElement.dataset.theme = dark ? 'light' : 'dark'; S.theme = document.documentElement.dataset.theme; save(); render(el); }
+  el.onclick=e=>{
+    const b=e.target.closest('[data-a]');if(!b)return;
+    const a=b.dataset.a;hap();
+    if(a==='go')go(b.dataset.t);
+    if(a==='profile')go('me');
+    if(a==='say')speak(b.dataset.w);
   };
-  el.onchange = e => { if (e.target.dataset.a === 'exam' && e.target.value) { S.exam = e.target.value; save(); render(el); } };
+  el.onchange=e=>{
+    if(e.target.dataset.a==='exam'&&e.target.value){
+      S.exam=e.target.value;save();toast('Imtihon sanasi saqlandi ✓');render(el);
+    }
+  };
 }
