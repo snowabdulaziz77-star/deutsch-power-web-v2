@@ -89,25 +89,24 @@ const SETS = {
   },
   reading: {
     title: 'Lesen', icon: '📖',
-    intro: 'Qisqa e’lon va xabarlarni o‘qib tushunishni mashq qiling.',
-    passage: 'Hallo Sara,\nam Samstag mache ich eine kleine Geburtstagsfeier. Wir treffen uns um 16 Uhr bei mir zu Hause. Bitte bring etwas zu trinken mit. Viele Grüße, Anna',
+    intro: 'Taklifnoma va shaxsiy xabarlarni o‘qib tushunishni mashq qiling.',
+    passage: 'Hallo Sara,\\nam Samstag mache ich eine kleine Geburtstagsfeier. Wir treffen uns um 16 Uhr bei mir zu Hause. Bitte bring etwas zu trinken mit. Viele Grüße, Anna\\n\\nHallo! Ich heiße Sara und bin 20 Jahre alt. Ich wohne in Hamburg und arbeite am Vormittag. Zur Arbeit fahre ich mit dem Bus.\\n\\nAm Dienstag habe ich Deutschkurs im Sprachzentrum. Ich esse gern Salat. Am Wochenende besuche ich meine Eltern. Am Sonntag fahre ich auch zu ihnen. Meine Freundin heißt Lisa.',
     questions: [
-      ['Wer schreibt die Nachricht?', ['Sara','Anna','Tom'], 1, 'Xabar oxirida Anna deb yozilgan.'],
-      ['Wann ist die Feier?', ['Am Freitag','Am Samstag','Am Sonntag'], 1, 'am Samstag = shanba kuni'],
+      ['Wer schreibt die Einladung?', ['Sara','Anna','Tom'], 1, 'Xabar oxirida Anna deb yozilgan.'],
+      ['Wann ist die Geburtstagsfeier?', ['Am Freitag','Am Samstag','Am Sonntag'], 1, 'am Samstag = shanba kuni.'],
       ['Um wie viel Uhr treffen sie sich?', ['Um 15 Uhr','Um 16 Uhr','Um 17 Uhr'], 1, 'Uchrashuv soat 16:00 da.'],
-      ['Wo treffen sie sich?', ['Im Café','In der Schule','Bei Anna zu Hause'], 2, 'bei mir zu Hause = mening uyimda'],
-      ['Was soll Sara mitbringen?', ['Etwas zu trinken','Ein Buch','Einen Kuchen'], 0, 'etwas zu trinken = ichimlik'],
-
-      ['Was für eine Feier macht Anna?', ['Eine Hochzeitsfeier','Eine Geburtstagsfeier','Eine Abschiedsfeier'], 1, 'Geburtstagsfeier = tug‘ilgan kun bazmi.'],
-      ['Wer ist eingeladen?', ['Sara','Tom','Anna'], 0, 'Xabar Sara ga yozilgan, demak Sara taklif qilingan.'],
-      ['Ist die Feier groß?', ['Nein, sie ist klein.','Ja, sie ist sehr groß.','Das steht nicht im Text.'], 0, 'eine kleine Feier = kichik bazm.'],
-      ['Was bedeutet „bei mir zu Hause“?', ['Bei Sara zu Hause','Bei Anna zu Hause','In der Schule'], 1, 'Anna yozgan: bei mir zu Hause = Anna ning uyida.'],
-      ['Was bedeutet „mitbringen“?', ['Olib kelmoq','Olib ketmoq','Sotib yubormoq'], 0, 'mitbringen = o‘zi bilan olib kelmoq.'],
-      ['An welchem Wochentag ist die Feier?', ['Am Samstag','Am Montag','Am Mittwoch'], 0, 'Matnda am Samstag deb yozilgan.'],
-      ['Was soll Sara mitbringen?', ['Etwas zu essen','Etwas zu trinken','Ein Geschenk'], 1, 'Anna ichimlik olib kelishni so‘raydi.'],
-      ['Wer schreibt „Viele Grüße“?', ['Sara','Anna','Tom'], 1, 'Xabarni Anna yozgan.'],
-      ['Ist die Einladung für den Vormittag?', ['Ja, um 10 Uhr.','Nein, um 16 Uhr.','Nein, um 20 Uhr.'], 1, 'Uchrashuv 16:00 da, ya’ni tushdan keyin.'],
-      ['Welche Information steht NICHT in der Nachricht?', ['Der Tag','Die Uhrzeit','Die Adresse'], 2, 'Aniq manzil berilmagan.']
+      ['Wo treffen sie sich?', ['Im Café','In der Schule','Bei Anna zu Hause'], 2, '„Bei mir zu Hause“ — Anna ning uyida.'],
+      ['Was soll Sara mitbringen?', ['Etwas zu trinken','Ein Buch','Einen Kuchen'], 0, 'Anna ichimlik olib kelishni so‘raydi.'],
+      ['Wie alt ist Sara?', ['18 Jahre','20 Jahre','25 Jahre'], 1, 'Sara 20 yoshda.'],
+      ['Wo wohnt Sara?', ['In Hamburg','In Berlin','In München'], 0, 'Sara Hamburgda yashaydi.'],
+      ['Was macht Sara am Vormittag?', ['Sie arbeitet','Sie schläft','Sie spielt Tennis'], 0, 'U ertalab ishlaydi.'],
+      ['Wann hat Sara Deutschkurs?', ['Am Montag','Am Dienstag','Am Freitag'], 1, 'Nemis tili kursi seshanba kuni.'],
+      ['Wie fährt Sara zur Arbeit?', ['Mit dem Auto','Mit dem Bus','Mit dem Fahrrad'], 1, 'U ishga avtobusda boradi.'],
+      ['Was isst Sara gern?', ['Pizza','Fisch','Salat'], 2, 'U salatni yaxshi ko‘radi.'],
+      ['Wann besucht Sara ihre Eltern?', ['Am Wochenende','Jeden Morgen','Im Winter'], 0, 'U dam olish kunlari ota-onasinikiga boradi.'],
+      ['Was macht Sara am Sonntag?', ['Sie lernt Deutsch','Sie besucht ihre Eltern','Sie arbeitet'], 1, 'Yakshanba kuni ota-onasinikiga boradi.'],
+      ['Wo ist der Deutschkurs?', ['In der Schule','Im Sprachzentrum','Zu Hause'], 1, 'Kurs til markazida bo‘ladi.'],
+      ['Wie heißt Saras Freundin?', ['Anna','Mia','Lisa'], 2, 'Saras dugonasining ismi Lisa.']
     ]
   },
 
