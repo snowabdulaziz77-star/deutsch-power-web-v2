@@ -190,7 +190,7 @@ function quiz(el) {
 
 function result(el) {
   const set=SETS[active], correct=answers.filter(a=>a.correct).length, total=set.questions.length, pct=Math.round(correct/total*100);
-  if(!result.awarded){ result.awarded=true; if(pct>=60){addXp(20);bump('quiz');} if(pct===100)confetti(); }
+  if(!result.awarded){ result.awarded=true; if(pct>=60){addXp(20, 'lesson_step');bump('quiz');} if(pct===100)confetti(); }
   el.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:48px">${pct>=80?'🏆':pct>=60?'👏':'💪'}</div><h2>${set.title} tugadi!</h2><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px 0">${correct}/${total}</div><b>${pct}% natija</b><p class="mute">${pct>=60?'Yaxshi natija! 20 XP qo‘shildi.':'Yana mashq qiling. 60% dan boshlab XP beriladi.'}</p></div>
   <button class="btn" data-retry>QAYTA ISHLASH</button><button class="btn" data-home style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">MASHQLAR MENYUSI</button></div>`;
   el.onclick=e=>{if(e.target.closest('[data-retry]')){index=0;answers=[];finished=false;delete result.awarded;quiz(el);} if(e.target.closest('[data-home]')){active='';delete result.awarded;render(el);}};
