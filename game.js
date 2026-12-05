@@ -1,5 +1,5 @@
 // DeutschPower — O'yin markazi: multiplayer duel + 6 ta solo mini-o'yin.
-import {S, addXp, bump, mistake} from './store.js';
+import {S, save, addXp, bump, mistake} from './store.js';
 import {V} from './data.js';
 import * as net from './net.js';
 import {duel} from './duel.js';
@@ -92,7 +92,7 @@ function answerSolo(value) {
   const correct = g.id==='wortjagd' ? typed===q.answer.toLocaleLowerCase('de-DE') : g.id==='scramble' ? clean(typed)===clean(q.answer) : typed===q.answer.toLocaleLowerCase('de-DE');
   g.answered=true;
   const feedback=document.getElementById('solo-feedback');
-  if (correct) { g.score+=10; addXp(10); bump('quiz'); hap('ok'); if(feedback) feedback.textContent='✅ To‘g‘ri! +10 XP'; }
+  if (correct) { g.score+=10; addXp(10, 'quiz_correct'); hap('ok'); if(feedback) feedback.textContent='✅ To‘g‘ri! +10 XP'; }
   else { mistake(q.w); hap(); if(feedback) feedback.textContent=`❌ To‘g‘ri javob: ${q.answer}`; }
   const buttons=root.querySelectorAll('[data-answer], [data-text-submit]'); buttons.forEach(b=>b.disabled=true);
   setTimeout(()=>{ if(!soloGame || soloGame!==g) return; g.index++; g.answered=false; if(g.index>=g.qs.length) g.finished=true; drawSolo(); },900);
@@ -105,12 +105,13 @@ function submitChain() {
   if(!entry) return toast('Bu so‘z lug‘atda topilmadi.');
   if(g.used.includes(word)) return toast('Bu so‘zni oldin ishlatgansiz.');
   if(word[0]!==g.current.toLocaleLowerCase('de-DE')) return toast(`So‘z “${g.current.toUpperCase()}” harfi bilan boshlanishi kerak.`);
-  g.used.push(word); g.score+=10; addXp(10); bump('quiz'); hap('ok');
+  g.used.push(word); g.score+=10; addXp(10, 'quiz_correct'); hap('ok');
   const last=[...word].pop(); g.current=last; if(g.used.length>=g.total) g.finished=true; drawSolo();
 }
 function soloResult() {
   const g=soloGame; if(!g) return hub();
   root.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:52px">🏆</div><h2>Zo‘r bajardingiz!</h2><div class="mute">${g.id==='chain' ? `${g.used.length} ta so‘z` : `${g.qs.length} ta savol`}</div><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px">+${g.score} XP</div><p class="mute">Natijangiz profilingizga saqlandi.</p></div><button class="btn" data-solo-again>YANA O‘YNASH</button><button class="btn" data-solo-back style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">O‘YINLAR MENYUSI</button></div>`;
+  if(!g.completed){g.completed=true; bump('quiz'); S.games=(S.games||0)+1; if(g.score>=50)S.wins=(S.wins||0)+1; save();}
   if(!g.celebrated){g.celebrated=true; if(g.score>=50) confetti();}
   root.onclick=e=>{if(e.target.closest('[data-solo-again]')){const id=g.id;soloGame=null;startSolo(id);} if(e.target.closest('[data-solo-back]')){soloGame=null;hub();}};
 }

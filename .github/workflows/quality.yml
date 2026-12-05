@@ -1,0 +1,43 @@
+name: DeutschPower checks
+on:
+  push:
+    branches: [main, feature/**]
+  pull_request:
+    branches: [main]
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax app.js
+        run: node --check app.js
+      - name: Syntax api.js
+        run: node --check api.js
+      - name: Syntax core.js
+        run: node --check core.js
+      - name: Syntax game.js
+        run: node --check game.js
+      - name: Syntax learn.js
+        run: node --check learn.js
+      - name: Syntax home.js
+        run: node --check home.js
+      - name: Syntax vocab.js
+        run: node --check vocab.js
+      - name: Syntax practice.js
+        run: node --check practice.js
+      - name: Syntax profile.js
+        run: node --check profile.js
+      - name: Syntax store.js
+        run: node --check store.js
+      - name: Syntax worker.js
+        run: node --check worker.js
+      - name: Test backend core
+        run: npm run test:core
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
