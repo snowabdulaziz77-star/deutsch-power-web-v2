@@ -147,6 +147,71 @@ const SETS = {
       ['Jemand fragt „Wie geht es dir?“. Welche Antwort passt?', ['Danke, gut. Und dir?','Ich heiße gut.','Um acht Uhr.'], 0, 'Wie geht es dir? ga: Danke, gut. Und dir?']
     ]
   },
+
+  a2_grammar: { title:'A2 · Grammatik',icon:'🧩',intro:'Perfekt, Dativ, taqqoslash va ergash gaplar.',questions:[
+    ['Gestern ___ ich meine Hausaufgaben gemacht.',['habe','bin','hat'],0,'Perfekt: haben + Partizip II.'],
+    ['Ich bleibe zu Hause, ___ ich krank bin.',['weil','aber','oder'],0,'weil sababni bildiradi; fe’l gap oxirida turadi.'],
+    ['Kannst du mir bitte ___ Buch geben?',['das','dem','den'],0,'geben + Akkusativ: das Buch.'],
+    ['Mein Bruder ist ___ als ich.',['groß','größer','am größten'],1,'Taqqoslash: groß → größer.'],
+    ['Wir freuen uns ___ den Urlaub.',['auf','an','mit'],0,'sich freuen auf + Akkusativ.'],
+    ['Sie ___ um 6 Uhr aufgestanden.',['hat','ist','haben'],1,'aufstehen Perfektda sein bilan ishlatiladi.']
+  ]},
+  a2_vocabulary: { title:'A2 · Wortschatz',icon:'🔤',intro:'Sayohat, ish, sog‘liq va kundalik hayot.',questions:[
+    ['die Verspätung',['Kechikish','Uchrashuv','Safar'],0,'die Verspätung = kechikish.'],
+    ['einen Termin vereinbaren',['Uchrashuv vaqtini belgilamoq','Uchrashuvni unutmoq','Ishdan ketmoq'],0,'einen Termin vereinbaren = uchrashuv belgilamoq.'],
+    ['die Unterkunft',['Turar joy','Chipta','Chegara'],0,'die Unterkunft = turar joy.'],
+    ['umtauschen',['Almashtirmoq','Sotib olmoq','Tozalamoq'],0,'umtauschen = xarid qilingan narsani almashtirmoq.'],
+    ['sich erkälten',['Shamollab qolmoq','Dam olmoq','Mashq qilmoq'],0,'sich erkälten = shamollab qolmoq.'],
+    ['der Arbeitgeber',['Ish beruvchi','Hamkasb','Mijoz'],0,'der Arbeitgeber = ish beruvchi.']
+  ]},
+  a2_reading: { title:'A2 · Lesen',icon:'📖',intro:'Qisqa xabar va kundalik matnlarni tushunish.',passage:'Liebe Kursteilnehmer, am Freitag fällt der Deutschkurs aus. Unsere Lehrerin ist krank. Der Ersatzunterricht findet am Montag um 17 Uhr in Raum 204 statt. Bitte bringt das Arbeitsbuch mit. Viele Grüße, das Sprachzentrum.',questions:[
+    ['Warum fällt der Kurs am Freitag aus?',['Die Lehrerin ist krank.','Der Raum ist geschlossen.','Die Schüler haben Urlaub.'],0,'O‘qituvchi kasal bo‘lgani uchun dars bekor qilingan.'],
+    ['Wann findet der Ersatzunterricht statt?',['Am Freitag','Am Montag','Am Dienstag'],1,'O‘rnini bosuvchi dars dushanba kuni.'],
+    ['Um wie viel Uhr beginnt der Unterricht?',['Um 15 Uhr','Um 16 Uhr','Um 17 Uhr'],2,'Matnda soat 17:00 deb yozilgan.'],
+    ['In welchem Raum findet der Kurs statt?',['Raum 104','Raum 204','Raum 240'],1,'Dars 204-xonada bo‘ladi.'],
+    ['Was sollen die Teilnehmer mitbringen?',['Das Arbeitsbuch','Einen Pass','Ein Wörterbuch'],0,'Arbeitsbuch = ish daftari.'],
+    ['Wer schreibt die Nachricht?',['Die Lehrerin','Das Sprachzentrum','Ein Schüler'],1,'Xabar til markazi nomidan yozilgan.']
+  ]},
+  a2_listening: { title:'A2 · Hören',icon:'🎧',intro:'Nemischa e’lonlarni tinglab asosiy ma’lumotni toping.',questions:[
+    ['Wann fährt der Zug ab?',['Um 8:15 Uhr','Um 8:30 Uhr','Um 8:45 Uhr'],1,'Ovozda: Der Zug fährt um halb neun ab.','Der Zug fährt um halb neun ab.','audio'],
+    ['Wo treffen sich die Freunde?',['Vor dem Kino','Im Park','Am Bahnhof'],0,'Ovoz: Wir treffen uns vor dem Kino.','Wir treffen uns vor dem Kino.','audio'],
+    ['Was soll Lea kaufen?',['Brot und Milch','Äpfel und Käse','Wasser und Saft'],1,'Ovoz: Lea soll Äpfel und Käse kaufen.','Lea soll Äpfel und Käse kaufen.','audio'],
+    ['Wie ist das Wetter morgen?',['Sonnig','Regnerisch','Schneereich'],1,'Ovoz: Morgen wird es regnerisch.','Morgen wird es regnerisch.','audio'],
+    ['Wann beginnt die Besprechung?',['Um 10 Uhr','Um 11 Uhr','Um 12 Uhr'],2,'Ovoz: Die Besprechung beginnt um zwölf Uhr.','Die Besprechung beginnt um zwölf Uhr.','audio'],
+    ['Wie kommt Paul zur Arbeit?',['Mit dem Fahrrad','Mit dem Bus','Zu Fuß'],0,'Ovoz: Paul fährt mit dem Fahrrad zur Arbeit.','Paul fährt mit dem Fahrrad zur Arbeit.','audio']
+  ]},
+  b1_grammar: { title:'B1 · Grammatik',icon:'🧠',intro:'Passiv, Konjunktiv II, Relativsätze va bog‘lovchilar.',questions:[
+    ['Wenn ich mehr Zeit hätte, ___ ich öfter lesen.',['würde','werde','wurde'],0,'Konjunktiv II: würde + Infinitiv.'],
+    ['Das ist der Mann, ___ neben mir wohnt.',['der','den','dem'],0,'Relativsatz: der — Nominativ, chunki u gapning egasi.'],
+    ['Die E-Mail ___ gestern geschrieben.',['wurde','wird','hat'],0,'Passiv Präteritum: wurde + Partizip II.'],
+    ['Ich lerne Deutsch, ___ ich in Deutschland arbeiten möchte.',['weil','obwohl','damit'],0,'weil sababni bildiradi; fe’l oxirga boradi.'],
+    ['Er interessiert sich ___ moderne Technik.',['für','an','mit'],0,'sich interessieren für + Akkusativ.'],
+    ['Obwohl es regnete, ___ wir spazieren.',['gingen','gehen','gegangen'],0,'obwohl bilan ergash gap, bosh gapda Präteritum: gingen.']
+  ]},
+  b1_vocabulary: { title:'B1 · Wortschatz',icon:'📘',intro:'Ta’lim, ish va jamiyatga oid muhim iboralar.',questions:[
+    ['eine Entscheidung treffen',['Qaror qabul qilmoq','Savol bermoq','Yordam taklif qilmoq'],0,'eine Entscheidung treffen = qaror qabul qilmoq.'],
+    ['die Voraussetzung',['Zarur shart','Natija','Muammo'],0,'die Voraussetzung = oldindan bajarilishi kerak bo‘lgan shart.'],
+    ['zuverlässig',['Ishonchli','Shoshilinch','Qimmat'],0,'zuverlässig = ishonchli, mas’uliyatli.'],
+    ['sich bewerben um + Akk.',['... uchun ariza bermoq','... dan voz kechmoq','... bilan bahslashmoq'],0,'sich bewerben um = ish yoki o‘qish uchun ariza bermoq.'],
+    ['die Herausforderung',['Murakkab vazifa','Bayram','Imkoniyat'],0,'die Herausforderung = qiyin vazifa yoki sinov.'],
+    ['Rücksicht nehmen auf + Akk.',['... ni hisobga olmoq','... ni unutmoq','... ni sotib olmoq'],0,'Rücksicht nehmen auf = boshqalarni yoki vaziyatni hisobga olmoq.']
+  ]},
+  b1_reading: { title:'B1 · Lesen',icon:'📖',intro:'Kasb va ta’lim mavzusidagi matnlarni tushunish.',passage:'Viele junge Menschen machen nach der Schule ein Praktikum. So können sie verschiedene Berufe kennenlernen und herausfinden, welche Arbeit zu ihnen passt. Ein Praktikum dauert oft nur einige Wochen. Trotzdem kann man in dieser Zeit viel lernen: Man arbeitet im Team, übernimmt kleine Aufgaben und sammelt erste Erfahrungen. Wer pünktlich und zuverlässig ist, hinterlässt einen guten Eindruck.',questions:[
+    ['Warum machen viele junge Menschen ein Praktikum?',['Um Berufe kennenzulernen','Um eine Reise zu machen','Um eine Prüfung zu vermeiden'],0,'Amaliyot turli kasblarni tanib olishga yordam beradi.'],
+    ['Wie lange dauert ein Praktikum oft?',['Einige Tage','Einige Wochen','Ein Jahr'],1,'Matnda bir necha hafta deb yozilgan.'],
+    ['Was lernt man während des Praktikums?',['Im Team zu arbeiten','Ein Unternehmen zu kaufen','Eine Sprache zu unterrichten'],0,'Jamoada ishlash va vazifalarni bajarish o‘rganiladi.'],
+    ['Was bedeutet „Erfahrungen sammeln“?',['Tajriba orttirmoq','Pul sarflamoq','Savol bermoq'],0,'Erfahrungen sammeln = tajriba orttirmoq.'],
+    ['Wie macht man einen guten Eindruck?',['Pünktlich und zuverlässig sein','Immer allein arbeiten','Keine Fragen stellen'],0,'Vaqtida kelish va ishonchli bo‘lish yaxshi taassurot qoldiradi.'],
+    ['Was kann man durch ein Praktikum herausfinden?',['Welche Arbeit zu einem passt','Wie man Urlaub bekommt','Wo man wohnen soll'],0,'Amaliyot qaysi kasb mos kelishini aniqlashga yordam beradi.']
+  ]},
+  b1_listening: { title:'B1 · Hören',icon:'🎧',intro:'E’lon va suhbatlardan kerakli ma’lumotni ajrating.',questions:[
+    ['Warum ruft Frau Meier an?',['Sie möchte einen Termin verschieben.','Sie sucht eine Wohnung.','Sie bestellt ein Taxi.'],0,'Ovoz: Ich muss unseren Termin leider verschieben.','Ich muss unseren Termin leider verschieben.','audio'],
+    ['Wann soll Tom zurückrufen?',['Heute Vormittag','Nach 15 Uhr','Morgen früh'],1,'Ovoz: Bitte ruf mich nach fünfzehn Uhr zurück.','Bitte ruf mich nach fünfzehn Uhr zurück.','audio'],
+    ['Was ist im Büro passiert?',['Der Computer funktioniert nicht.','Das Fenster ist kaputt.','Der Bus ist ausgefallen.'],0,'Ovoz: Mein Computer funktioniert seit heute Morgen nicht.','Mein Computer funktioniert seit heute Morgen nicht.','audio'],
+    ['Worüber sprechen die Personen?',['Über eine Weiterbildung','Über einen Urlaub','Über ein Fußballspiel'],0,'Ovoz: Ich möchte an einer Weiterbildung teilnehmen.','Ich möchte an einer Weiterbildung teilnehmen.','audio'],
+    ['Was soll man zum Treffen mitbringen?',['Die Unterlagen','Einen Kuchen','Sportkleidung'],0,'Ovoz: Bitte bringen Sie alle Unterlagen mit.','Bitte bringen Sie alle Unterlagen mit.','audio'],
+    ['Warum kommt der Bus später?',['Wegen einer Baustelle','Wegen des Wetters','Wegen eines Unfalls'],0,'Ovoz: Wegen einer Baustelle kommt der Bus später.','Wegen einer Baustelle kommt der Bus später.','audio']
+  ]},
   b2_grammar: {
     title: 'B2 · Grammatik', icon: '🧠',
     intro: 'Passiv, Konjunktiv II, Nebensätze und anspruchsvolle Satzstrukturen.',
@@ -204,34 +269,41 @@ let examTimer = null;
 let examDeadline = 0;
 const shuffle = list => { const copy=list.slice(); for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];} return copy; };
 function clearExamTimer(){if(examTimer)clearInterval(examTimer);examTimer=null;examDeadline=0;}
-function startExam(el){
+function startExam(el, level = 'A1'){
   clearExamTimer();
-  const pool=[...SETS.grammar.questions.map(q=>q.slice()),...SETS.vocabulary.questions.map(q=>q.slice()),...SETS.reading.questions.map(q=>[...q,SETS.reading.passage,'reading']),...SETS.listening.questions.map(q=>q.slice()),...SETS.everyday.questions.map(q=>q.slice())];
-  SETS.exam={title:'A1 sinov imtihoni',icon:'🧪',intro:'20 ta aralash savol · 15 daqiqa',questions:shuffle(pool).slice(0,20)};
+  const ids = level === 'A1' ? ['grammar','vocabulary','reading','listening','everyday']
+    : level === 'B2' ? ['b2_grammar','b2_vocabulary','b2_reading']
+    : [`${level.toLowerCase()}_grammar`,`${level.toLowerCase()}_vocabulary`,`${level.toLowerCase()}_reading`,`${level.toLowerCase()}_listening`];
+  const pool = ids.flatMap(id => { const set=SETS[id]; return set.questions.map(q=>set.passage?[...q,set.passage,'reading']:q.slice()); });
+  const duration=level==='A1'?15:12, count=level==='A1'?20:15;
+  SETS.exam={title:`${level} sinov imtihoni`,icon:'🧪',intro:`${count} ta aralash savol · `${duration} daqiqa`,questions:shuffle(pool).slice(0,count)};
   active='exam';index=0;answers=[];finished=false;delete result.awarded;
-  examDeadline=Date.now()+15*60*1000;
+  examDeadline=Date.now()+duration*60*1000;
   examTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((examDeadline-Date.now())/1000));const label=el.querySelector('[data-exam-time]');if(label)label.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearExamTimer();finished=true;quiz(el);}},500);
   quiz(el);
 }
 
 export function render(el) {
-  if (active) return quiz(el);
-  el.innerHTML = `<div class="pop">
-    <div class="top"><h1 class="grow" style="font-size:24px">📝 Mashqlar markazi</h1><span class="pill">A1 · B2</span></div>
-    <p class="mute">A1 va B2 darajalariga mos mustaqil mashqlar. A1 sinovi rasmiy telc imtihoni emas.</p>
-    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 A1: 110 ta · B2: 28 ta</div>
-    <button class="btn" data-exam style="margin-bottom:12px">🧪 A1 SINOV IMTIHONI · 20 SAVOL · 15 DAQIQA</button>
-    ${Object.entries(SETS).filter(([id]) => id !== 'exam').map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
-      <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
-      <div class="mute" style="margin-top:8px">${s.questions.length} ta savol</div></button>`).join('')}
-    <div class="card"><b>Keyingi bosqichlar</b><p class="mute">Keyingi yangilanishlarda A2, B1, B2.2, C1 va C2 uchun kengaytirilgan kurslar qo‘shiladi.</p></div>
+  if(active)return quiz(el);
+  const levels=[
+    {id:'A1',name:'Boshlang‘ich',tag:'STARTER',desc:'Kundalik so‘zlar va sodda gaplar',sets:['grammar','vocabulary','reading','listening','everyday'],exam:20},
+    {id:'A2',name:'Asosiy',tag:'ELEMENTARY',desc:'O‘tgan zamon, sayohat va kundalik vaziyatlar',sets:['a2_grammar','a2_vocabulary','a2_reading','a2_listening'],exam:15},
+    {id:'B1',name:'O‘rta',tag:'INTERMEDIATE',desc:'Fikr bildirish, ish va ta’lim mavzulari',sets:['b1_grammar','b1_vocabulary','b1_reading','b1_listening'],exam:15},
+    {id:'B2',name:'Yuqori',tag:'UPPER-INTERMEDIATE',desc:'Murakkab grammatika va akademik matnlar',sets:['b2_grammar','b2_vocabulary','b2_reading'],exam:15}
+  ];
+  const total=Object.entries(SETS).filter(([id])=>id!=='exam').reduce((n,[,s])=>n+s.questions.length,0);
+  el.innerHTML=`<div class="pop practice-page">
+    <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>Bilimingni sinab ko‘r</h1><p>Darajangni tanla, mashq qil va har kuni bir qadam oldinga yur.</p><div class="practice-total"><span>🧠</span><b>`${total}+</b><small>ta mashq savoli</small></div></div>
+    <div class="practice-levels">
+    `${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+s.questions.length,0);return `<section class="practice-level level-`${level.id.toLowerCase()}">
+      <div class="practice-level-top"><div><span class="practice-tag">`${level.tag}</span><h2>`${level.id} · `${level.name}</h2><p>`${level.desc}</p></div><div class="practice-level-icon">`${['🌱','🌿','🚀','👑'][i]}</div></div>
+      <div class="practice-level-meta"><b>`${count} ta savol</b><span>`${sets.length} yo‘nalish</span></div>
+      <div class="practice-set-grid">`${level.sets.map(id=>{const s=SETS[id];return s?`<button class="practice-set" data-set="`${id}"><span class="practice-set-icon">`${s.icon}</span><span><b>`${s.title.replace(level.id+' · ','')}</b><small>`${s.questions.length} ta savol</small></span><i>›</i></button>`:''}).join('')}</div>
+      <button class="practice-exam" data-exam="`${level.id}">🧪 `${level.id} sinov imtihoni <span>· `${level.exam} savol</span><b>→</b></button>
+    </section>`}).join('')}
+    </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
   </div>`;
-  el.onclick = e => {
-    if (e.target.closest('[data-exam]')) { startExam(el); return; }
-    const b = e.target.closest('[data-set]');
-    if (!b) return;
-    active = b.dataset.set; index = 0; answers = []; finished = false; quiz(el);
-  };
+  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const b=e.target.closest('[data-set]');if(!b)return;active=b.dataset.set;index=0;answers=[];finished=false;quiz(el);};
 }
 
 function quiz(el) {
