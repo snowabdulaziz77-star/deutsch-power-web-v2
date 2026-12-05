@@ -174,7 +174,7 @@ export function render(el) {
     <p class="mute">Telc imtihoniga tayyorgarlik uchun A1 uslubidagi mashqlar. Bu hozircha rasmiy telc imtihoni emas.</p>
     <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 Jami 110 ta mashq</div>
     <button class="btn" data-exam style="margin-bottom:12px">🧪 A1 SINOV IMTIHONI · 20 SAVOL · 15 DAQIQA</button>
-    ${Object.entries(SETS).map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
+    ${Object.entries(SETS).filter(([id]) => id !== 'exam').map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
       <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
       <div class="mute" style="margin-top:8px">${s.questions.length} ta savol</div></button>`).join('')}
     <div class="card"><b>Keyingi bosqichlar</b><p class="mute">Hören, Schreiben, Sprechen va to‘liq vaqtli sinovlar keyingi yangilanishlarda qo‘shiladi.</p></div>
@@ -194,10 +194,12 @@ function quiz(el) {
   const progress = Math.round(index / set.questions.length * 100);
   const passage = active === 'reading' ? set.passage : q[5] === 'reading' ? q[4] : '';
   const audioText = active === 'listening' ? q[4] : q[5] === 'audio' ? q[4] : '';
+  const secondsLeft = active === 'exam' ? Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000)) : 900;
+  const timeText = String(Math.floor(secondsLeft / 60)).padStart(2, '0') + ':' + String(secondsLeft % 60).padStart(2, '0');
   el.innerHTML = `<div class="pop">
     <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">A1 · ${set.title}</span></div>
     ${passage ? `<div class="card" style="white-space:pre-line;line-height:1.6;margin-bottom:14px"><b>Matn</b><p>${esc(passage)}</p></div>` : ''}
-    <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${active === 'exam' ? '<b data-exam-time>15:00</b> · ' : ''}${progress}%</span></div>
+    <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${active === 'exam' ? '<b data-exam-time>${timeText}</b> · ' : ''}${progress}%</span></div>
     <div class="bar" style="margin:8px 0 18px"><i style="width:${progress}%"></i></div>
     <div class="card"><h2 style="font-size:21px;line-height:1.4">${esc(q[0])}</h2>
       ${audioText ? '<button class="btn" data-speak style="margin:8px 0 12px">🔊 TINGLASH</button>' : ''}
