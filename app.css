@@ -97,3 +97,52 @@ textarea.date{resize:vertical;font-family:inherit}
 
 /* ---- Esda qol ishorasi ---- */
 .hint{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;text-align:left}
+
+
+/* ---- Home: daily learning dashboard ---- */
+.home-page{padding-bottom:4px}
+.home-top{gap:7px}
+.home-hero{padding:19px;overflow:hidden;position:relative}
+.home-hero-kicker{font-size:10px;letter-spacing:1.5px;font-weight:900;opacity:.78}
+.home-hero-row{align-items:center}
+.home-hero-row h2{font-size:20px;line-height:1.2;max-width:290px}
+.home-hero-icon{font-size:46px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.16))}
+.home-progress{margin:15px 0}
+.home-progress .row{justify-content:space-between;font-size:13px;margin-bottom:7px}
+.home-progress .bar{background:rgba(255,255,255,.25)}
+.home-progress .bar>i{background:linear-gradient(90deg,#fff,#ffe08a)}
+.home-hero .btn{background:#fff;color:var(--pri-d)}
+.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.home-stat{margin:0;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.home-stat span{font-size:21px}
+.home-stat b{font-size:20px}
+.home-stat small{font-size:11px;color:var(--mute);font-weight:700}
+.home-section-head{justify-content:space-between;align-items:center;margin-top:4px}
+.home-section-head h2{margin:18px 0 9px}
+.home-route{padding:5px 14px}
+.home-route-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.home-route-item:last-child{border-bottom:0}
+.home-route-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--pri) 13%,var(--card));font-size:21px}
+.home-route-icon.complete{background:var(--ok);color:#fff;font-weight:900}
+.home-route-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.home-route-copy b{font-size:14px}
+.home-route-copy small{font-size:12px;color:var(--mute)}
+.home-mini-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:3px}
+.home-mini-bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.home-route-count{font-size:12px;color:var(--mute);font-weight:800}
+.home-route-arrow{font-size:24px;color:var(--mute)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-shortcut{margin:0;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:112px}
+.home-shortcut span{font-size:26px;margin-bottom:3px}
+.home-shortcut b{font-size:14px}
+.home-shortcut small{font-size:12px;color:var(--mute)}
+.home-word-de{font-size:22px;font-weight:900}
+.home-word-uz{font-size:15px;color:var(--pri);font-weight:800}
+.home-chart{height:75px;margin-top:14px}
+.home-chart div{font-size:10px}
+.home-chart b{min-height:3px}
+.home-goal .row{justify-content:space-between;flex-wrap:wrap}
+.home-exam-icon{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--acc) 20%,var(--card));display:grid;place-items:center;font-size:23px}
+.home-hello{margin-bottom:12px}
+.home-route-item:active,.home-shortcut:active{transform:scale(.985)}
+@media(max-width:380px){.home-top .pill{padding:5px 8px;font-size:13px}.home-stat{padding:10px 4px}.home-stat b{font-size:18px}}
