@@ -149,6 +149,55 @@ const SETS = {
   },
 };
 
+
+  b2_grammar: {
+    title: 'B2 · Grammatik', icon: '🧠',
+    intro: 'Passiv, Konjunktiv II, Nebensätze und anspruchsvolle Satzstrukturen.',
+    questions: [
+      ['Obwohl er krank war, ___ er zur Arbeit.', ['ging','geht','gegangen'], 0, 'Obwohl bilan ergash gapda fe’l oxirga boradi; bosh gapda Präteritum: ging.'],
+      ['Je mehr man übt, ___ sicherer spricht man.', ['desto','obwohl','damit'], 0, 'Je ..., desto ... = Qanchalik ..., shunchalik ...'],
+      ['Der Antrag ___ gestern eingereicht.', ['wurde','wird','worden'], 0, 'Passiv Präteritum: wurde + Partizip II.'],
+      ['Wenn ich mehr Zeit hätte, ___ ich einen Sprachkurs besuchen.', ['würde','werde','wurde'], 0, 'Konjunktiv II: würde + Infinitiv.'],
+      ['Das ist die Kollegin, ___ ich gestern gesprochen habe.', ['mit der','deren','die'], 0, 'sprechen mit + Dativ; Relativpronomen: mit der.'],
+      ['Wegen ___ starken Regens fiel das Spiel aus.', ['des','dem','den'], 0, 'Wegen + Genitiv: des starken Regens.'],
+      ['Er lernt intensiv, ___ die Prüfung zu bestehen.', ['um','damit','obwohl'], 0, 'Bir xil ega bo‘lsa: um ... zu + Infinitiv.'],
+      ['Nachdem sie die E-Mail ___ hatte, rief sie mich an.', ['geschrieben','schreibt','schreiben'], 0, 'Plusquamperfekt: hatte + Partizip II.'],
+      ['Es ist wichtig, dass alle pünktlich ___.', ['kommen','kommt','gekommen'], 0, 'dass-ergash gapida fe’l oxirda; alle = ko‘plik.'],
+      ['Die Ergebnisse müssen bis Freitag ___ werden.', ['veröffentlicht','veröffentlichen','veröffentlichte'], 0, 'Passiv Präsens: müssen + Partizip II + werden.'],
+      ['Er behauptete, er ___ davon nichts gewusst.', ['habe','hat','ist'], 0, 'Bilvosita nutqda Konjunktiv I: er habe gewusst.'],
+      ['Anstatt lange zu diskutieren, ___ wir eine Lösung finden.', ['sollten','soll','solltest'], 0, 'wir bilan sollten; anstatt ... zu + Infinitiv.']
+    ]
+  },
+  b2_vocabulary: {
+    title: 'B2 · Wortschatz', icon: '📘',
+    intro: 'Ta’lim, ish, jamiyat va kundalik munozaralardagi muhim iboralar.',
+    questions: [
+      ['Was bedeutet „eine Entscheidung treffen“?', ['Qaror qabul qilmoq','Uchrashuvni bekor qilmoq','Maslahat so‘ramoq'], 0, 'eine Entscheidung treffen = qaror qabul qilmoq.'],
+      ['Was ist eine „Voraussetzung“?', ['Shart / zarur talab','Natija','Tasodif'], 0, 'Voraussetzung = biror ish uchun oldindan zarur bo‘lgan shart.'],
+      ['„nachhaltig“ bedeutet ...', ['uzoq muddat foydali va tabiatga mos','juda tez','faqat vaqtinchalik'], 0, 'nachhaltig = barqaror, uzoq muddatli.'],
+      ['Was bedeutet „etwas berücksichtigen“?', ['Biror narsani hisobga olmoq','Biror narsani unutmoq','Biror narsani rad etmoq'], 0, 'berücksichtigen = hisobga olmoq.'],
+      ['„eine Herausforderung“ ist ...', ['qiyin vazifa yoki sinov','oson javob','aniq qoida'], 0, 'Herausforderung = murakkab vazifa, chaqiriq.'],
+      ['Was bedeutet „zur Verfügung stehen“?', ['foydalanish uchun mavjud bo‘lmoq','yo‘qolib qolmoq','qarshi chiqmoq'], 0, 'zur Verfügung stehen = ixtiyorda / foydalanish uchun mavjud bo‘lmoq.'],
+      ['„sich mit einem Thema auseinandersetzen“ bedeutet ...', ['mavzuni chuqur o‘rganib, tahlil qilmoq','mavzudan qochmoq','mavzuni tarjima qilmoq'], 0, 'sich auseinandersetzen mit + Dativ = chuqur shug‘ullanmoq, tahlil qilmoq.'],
+      ['Was bedeutet „zuverlässig“?', ['ishonchli','shovqinli','shoshilinch'], 0, 'zuverlässig = ishonchli, va’dasida turadigan.'],
+      ['„eine Maßnahme ergreifen“ bedeutet ...', ['chora ko‘rmoq','ta’tilga chiqmoq','fikrni o‘zgartirmoq'], 0, 'eine Maßnahme ergreifen = chora ko‘rmoq.'],
+      ['Was bedeutet „etwas in Anspruch nehmen“?', ['biror xizmat yoki imkoniyatdan foydalanmoq','biror narsani rad etmoq','biror narsani taqdim etmoq'], 0, 'in Anspruch nehmen = foydalanmoq, murojaat qilmoq.']
+    ]
+  },
+  b2_reading: {
+    title: 'B2 · Lesen', icon: '📖',
+    intro: 'Ish va kasbiy rivojlanish haqidagi matnni tushunish.',
+    passage: 'Berufliche Weiterbildung gewinnt zunehmend an Bedeutung. Viele Unternehmen bieten ihren Beschäftigten inzwischen Online-Kurse an, damit sie neue Kenntnisse erwerben können. Allerdings reicht es nicht aus, lediglich an einem Kurs teilzunehmen. Entscheidend ist, das Gelernte regelmäßig im Berufsalltag anzuwenden.\n\nAuch die Eigeninitiative der Mitarbeitenden spielt eine wichtige Rolle. Wer seine beruflichen Ziele kennt und sich realistische Etappen setzt, kann passende Angebote gezielter auswählen. Gleichzeitig sollten Arbeitgeber genügend Zeit zur Verfügung stellen, denn Weiterbildung neben einer vollen Arbeitswoche kann eine große Herausforderung sein.',
+    questions: [
+      ['Worum geht es hauptsächlich im Text?', ['Um berufliche Weiterbildung','Um Urlaubsplanung','Um die Gründung eines Unternehmens'], 0, 'Matn kasbiy malaka oshirishning ahamiyati haqida.'],
+      ['Was reicht laut Text nicht aus?', ['Nur an einem Kurs teilzunehmen','Das Gelernte anzuwenden','Ziele zu formulieren'], 0, 'Kursda qatnashishning o‘zi yetarli emas.'],
+      ['Was sollte man mit neuen Kenntnissen machen?', ['Sie regelmäßig im Alltag anwenden','Sie sofort vergessen','Sie nur sammeln'], 0, 'O‘rganilgan bilimni ish jarayonida qo‘llash kerak.'],
+      ['Welche Rolle spielt Eigeninitiative?', ['Sie hilft, passende Angebote auszuwählen','Sie ist unwichtig','Sie ersetzt jede Weiterbildung'], 0, 'Maqsadlarni bilish va tashabbus mos kursni tanlashga yordam beradi.'],
+      ['Was sollten Arbeitgeber ermöglichen?', ['Genügend Zeit für Weiterbildung','Weniger Urlaub','Nur Präsenzunterricht'], 0, 'Ish beruvchilar malaka oshirish uchun yetarli vaqt ajratishi kerak.'],
+      ['Was kann neben einer vollen Arbeitswoche schwierig sein?', ['Weiterbildung','Eine kurze Pause','Ein Gespräch'], 0, 'To‘liq ish haftasi bilan birga o‘qish qiyin bo‘lishi mumkin.']
+    ]
+  },
+
 let active = '';
 let index = 0;
 let answers = [];
@@ -170,14 +219,14 @@ function startExam(el){
 export function render(el) {
   if (active) return quiz(el);
   el.innerHTML = `<div class="pop">
-    <div class="top"><h1 class="grow" style="font-size:24px">📝 A1 mashqlar markazi</h1><span class="pill">A1</span></div>
-    <p class="mute">Telc imtihoniga tayyorgarlik uchun A1 uslubidagi mashqlar. Bu hozircha rasmiy telc imtihoni emas.</p>
-    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 Jami 110 ta mashq</div>
+    <div class="top"><h1 class="grow" style="font-size:24px">📝 Mashqlar markazi</h1><span class="pill">A1</span></div>
+    <p class="mute">A1 va B2 darajalariga mos mustaqil mashqlar. A1 sinovi rasmiy telc imtihoni emas.</p>
+    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 A1: 110 · B2: 28 ta mashq</div>
     <button class="btn" data-exam style="margin-bottom:12px">🧪 A1 SINOV IMTIHONI · 20 SAVOL · 15 DAQIQA</button>
     ${Object.entries(SETS).filter(([id]) => id !== 'exam').map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
       <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
       <div class="mute" style="margin-top:8px">${s.questions.length} ta savol</div></button>`).join('')}
-    <div class="card"><b>Keyingi bosqichlar</b><p class="mute">Hören, Schreiben, Sprechen va to‘liq vaqtli sinovlar keyingi yangilanishlarda qo‘shiladi.</p></div>
+    <div class="card"><b>Keyingi bosqichlar</b><p class="mute">Keyingi yangilanishlarda A2, B1, B2.2, C1 va C2 uchun kengaytirilgan kurslar qo‘shiladi.</p></div>
   </div>`;
   el.onclick = e => {
     if (e.target.closest('[data-exam]')) { startExam(el); return; }
@@ -192,12 +241,12 @@ function quiz(el) {
   if (finished) return result(el);
   const q = set.questions[index];
   const progress = Math.round(index / set.questions.length * 100);
-  const passage = active === 'reading' ? set.passage : q[5] === 'reading' ? q[4] : '';
+  const passage = set.passage || (q[5] === 'reading' ? q[4] : '');
   const audioText = active === 'listening' ? q[4] : q[5] === 'audio' ? q[4] : '';
   const secondsLeft = active === 'exam' ? Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000)) : 900;
   const timeText = String(Math.floor(secondsLeft / 60)).padStart(2, '0') + ':' + String(secondsLeft % 60).padStart(2, '0');
   el.innerHTML = `<div class="pop">
-    <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">A1 · ${set.title}</span></div>
+    <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">${active.startsWith('b2_') ? 'B2' : 'A1'} · ${set.title}</span></div>
     ${passage ? `<div class="card" style="white-space:pre-line;line-height:1.6;margin-bottom:14px"><b>Matn</b><p>${esc(passage)}</p></div>` : ''}
     <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${active === 'exam' ? '<b data-exam-time>${timeText}</b> · ' : ''}${progress}%</span></div>
     <div class="bar" style="margin:8px 0 18px"><i style="width:${progress}%"></i></div>
