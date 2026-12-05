@@ -1,4 +1,4 @@
-// DeutschPower — A1 mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
+// DeutschPower — ko‘p darajali mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
 import {S, addXp, bump} from './store.js';
 import {esc, hap, confetti, speak} from './ui.js';
 
@@ -147,9 +147,6 @@ const SETS = {
       ['Jemand fragt „Wie geht es dir?“. Welche Antwort passt?', ['Danke, gut. Und dir?','Ich heiße gut.','Um acht Uhr.'], 0, 'Wie geht es dir? ga: Danke, gut. Und dir?']
     ]
   },
-};
-
-
   b2_grammar: {
     title: 'B2 · Grammatik', icon: '🧠',
     intro: 'Passiv, Konjunktiv II, Nebensätze und anspruchsvolle Satzstrukturen.',
@@ -197,6 +194,7 @@ const SETS = {
       ['Was kann neben einer vollen Arbeitswoche schwierig sein?', ['Weiterbildung','Eine kurze Pause','Ein Gespräch'], 0, 'To‘liq ish haftasi bilan birga o‘qish qiyin bo‘lishi mumkin.']
     ]
   },
+};
 
 let active = '';
 let index = 0;
@@ -219,9 +217,9 @@ function startExam(el){
 export function render(el) {
   if (active) return quiz(el);
   el.innerHTML = `<div class="pop">
-    <div class="top"><h1 class="grow" style="font-size:24px">📝 Mashqlar markazi</h1><span class="pill">A1</span></div>
+    <div class="top"><h1 class="grow" style="font-size:24px">📝 Mashqlar markazi</h1><span class="pill">A1 · B2</span></div>
     <p class="mute">A1 va B2 darajalariga mos mustaqil mashqlar. A1 sinovi rasmiy telc imtihoni emas.</p>
-    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 A1: 110 · B2: 28 ta mashq</div>
+    <div class="pill" style="display:inline-block;margin:4px 0 14px">🎯 A1: 110 ta · B2: 28 ta</div>
     <button class="btn" data-exam style="margin-bottom:12px">🧪 A1 SINOV IMTIHONI · 20 SAVOL · 15 DAQIQA</button>
     ${Object.entries(SETS).filter(([id]) => id !== 'exam').map(([id,s]) => `<button class="card" data-set="${id}" style="width:100%;text-align:left;color:var(--ink);border:1px solid var(--line);cursor:pointer;margin-bottom:10px">
       <div class="row"><div style="font-size:28px">${s.icon}</div><div class="grow"><b>${s.title}</b><div class="mute">${s.intro}</div></div><span>›</span></div>
