@@ -96,7 +96,8 @@ export const RULES = Object.freeze({
   review_word:  Object.freeze({xp: 5, dailyCap: 150}),
   quiz_correct: Object.freeze({xp: 10, dailyCap: 200}),
   game_finish:  Object.freeze({xp: 15, dailyCap: 90}),
-  lesson_step:  Object.freeze({xp: 20, dailyCap: 200})
+  lesson_step:  Object.freeze({xp: 20, dailyCap: 200}),
+  quest_bonus:  Object.freeze({xp: 10, dailyCap: 50})
 });
 
 export const grant = (rule, spentToday) =>
