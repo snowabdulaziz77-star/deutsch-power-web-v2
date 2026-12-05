@@ -4,7 +4,8 @@ import {recordXp, getMe} from './api.js';
 const KEY = 'dp6';
 const DEF = {xp:0, streak:0, best:0, last:'', freeze:1, level:'A1', goal:50, hist:{}, known:{}, mist:{}, quest:{day:'', p:{}, got:{}}, pending:[], exam:'', theme:''};
 const dstr = (ago = 0) => { const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now() - ago * 864e5)); const p = Object.fromEntries(parts.map(x => [x.type,x.value])); return `${p.year}-${p.month}-${p.day}`; };
-export const today = () => dstr(0);
+export const dateAt = (ago = 0) => dstr(ago);
+export const today = () => dateAt(0);
 export const QUESTS = [
   {id:'words', ic:'📚', t:'5 ta so‘z o‘rgan', n:5},
   {id:'quiz', ic:'🎮', t:'1 ta quiz yech', n:1},
@@ -110,7 +111,7 @@ export function bump(id,by=1) {
   if(p[id]>=q.n&&!S.quest.got[id]){S.quest.got[id]=1;bonus=10;addXp(10,'quest_bonus');}
   save(); return bonus;
 }
-export function week(){return [6,5,4,3,2,1,0].map(a=>{const k=dstr(a),d=new Date(Date.now()-a*864e5);return{k,l:['Ya','Du','Se','Ch','Pa','Ju','Sh'][d.getDay()],xp:S.hist[k]||0,today:a===0};});}
+export function week(){const labels={Sun:'Ya',Mon:'Du',Tue:'Se',Wed:'Ch',Thu:'Pa',Fri:'Ju',Sat:'Sh'};return [6,5,4,3,2,1,0].map(a=>{const k=dstr(a),wd=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',weekday:'short'}).format(new Date(Date.now()-a*864e5));return{k,l:labels[wd],xp:S.hist[k]||0,today:a===0};});}
 export const dueList=()=>Object.entries(S.mist).filter(([,m])=>m.due<=today()).map(([de,m])=>({de,uz:m.uz,ex:m.ex}));
 export function mistake([de,uz,ex]){S.mist[de]={uz,ex,box:0,due:today()};save();}
 export function reviewAns(de,ok){const m=S.mist[de];if(!m)return;if(!ok){m.box=0;m.due=today();}else if(++m.box>=3)delete S.mist[de];else m.due=dstr(-[1,3][m.box-1]);save();}
