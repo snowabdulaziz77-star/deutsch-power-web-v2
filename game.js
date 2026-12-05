@@ -92,7 +92,7 @@ function answerSolo(value) {
   const correct = g.id==='wortjagd' ? typed===q.answer.toLocaleLowerCase('de-DE') : g.id==='scramble' ? clean(typed)===clean(q.answer) : typed===q.answer.toLocaleLowerCase('de-DE');
   g.answered=true;
   const feedback=document.getElementById('solo-feedback');
-  if (correct) { g.score+=10; addXp(10); bump('quiz'); hap('ok'); if(feedback) feedback.textContent='✅ To‘g‘ri! +10 XP'; }
+  if (correct) { g.score+=10; addXp(10, 'quiz_correct'); bump('quiz'); hap('ok'); if(feedback) feedback.textContent='✅ To‘g‘ri! +10 XP'; }
   else { mistake(q.w); hap(); if(feedback) feedback.textContent=`❌ To‘g‘ri javob: ${q.answer}`; }
   const buttons=root.querySelectorAll('[data-answer], [data-text-submit]'); buttons.forEach(b=>b.disabled=true);
   setTimeout(()=>{ if(!soloGame || soloGame!==g) return; g.index++; g.answered=false; if(g.index>=g.qs.length) g.finished=true; drawSolo(); },900);
@@ -105,7 +105,7 @@ function submitChain() {
   if(!entry) return toast('Bu so‘z lug‘atda topilmadi.');
   if(g.used.includes(word)) return toast('Bu so‘zni oldin ishlatgansiz.');
   if(word[0]!==g.current.toLocaleLowerCase('de-DE')) return toast(`So‘z “${g.current.toUpperCase()}” harfi bilan boshlanishi kerak.`);
-  g.used.push(word); g.score+=10; addXp(10); bump('quiz'); hap('ok');
+  g.used.push(word); g.score+=10; addXp(10, 'quiz_correct'); bump('quiz'); hap('ok');
   const last=[...word].pop(); g.current=last; if(g.used.length>=g.total) g.finished=true; drawSolo();
 }
 function soloResult() {
