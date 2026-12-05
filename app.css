@@ -478,3 +478,10 @@ textarea.date{resize:vertical;font-family:inherit}
   .home-quest-card{padding:11px}.home-quest-item{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.home-mascot-stage>svg,.home-float-star,.home-float-book{animation:none!important}}
+
+.home-header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.home-theme-button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;box-shadow:0 4px 12px rgba(40,30,100,.06);cursor:pointer}
+.home-goal-choices{display:flex;gap:6px;margin-top:10px}
+.home-goal-choices button{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--mute);font:800 8px inherit;font-family:inherit;cursor:pointer}
+.home-goal-choices button.chosen{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(max-width:370px){.home-header-actions{gap:5px}.home-theme-button{width:31px;height:31px}}
