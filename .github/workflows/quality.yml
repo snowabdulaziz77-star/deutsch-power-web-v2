@@ -15,9 +15,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check JavaScript syntax
-        run: |
-          for file in app.js api.js core.js game.js learn.js practice.js profile.js store.js worker.js; do node --check "$file"; done
+      - name: Syntax app.js
+        run: node --check app.js
+      - name: Syntax api.js
+        run: node --check api.js
+      - name: Syntax core.js
+        run: node --check core.js
+      - name: Syntax game.js
+        run: node --check game.js
+      - name: Syntax learn.js
+        run: node --check learn.js
+      - name: Syntax practice.js
+        run: node --check practice.js
+      - name: Syntax profile.js
+        run: node --check profile.js
+      - name: Syntax store.js
+        run: node --check store.js
+      - name: Syntax worker.js
+        run: node --check worker.js
       - name: Test backend core
         run: npm run test:core
       - name: Run Python unit tests
