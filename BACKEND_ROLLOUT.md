@@ -34,6 +34,8 @@ The Python Telegram bot still writes to SQLite. Bot → Worker XP integration, c
 
 ## Current boundaries
 
+All changes remain isolated on a feature branch until the review and deployment gates are complete.
+
 - A green CI run proves automated checks pass; it does not prove the Worker is deployed or Telegram end-to-end integration works.
 - The migration exporter preserves aggregate XP and the last-day activity available in SQLite. It cannot reconstruct historical XP events that were never stored.
 - The A1 practice bank is independent learning content inspired by telc-style preparation, not official telc exam material.
