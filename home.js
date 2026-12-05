@@ -1,5 +1,5 @@
 import {S, today, dxp, due, rank, week, words, save, RANKS} from './store.js';
-import {esc, mascot, speak, hap, confetti, toast} from './ui.js';
+import {esc, mascot, speak, hap, toast} from './ui.js';
 
 const ROUTE = [
   {id:'words', title:'5 ta yangi so‘z', detail:'Lug‘atingni kengaytir', icon:'📚', tab:'vocab', target:5, color:'violet'},
@@ -26,6 +26,7 @@ export function render(el) {
   const name=user.first_name||'Til o‘rganuvchi';
   const fullName=[user.first_name,user.last_name].filter(Boolean).join(' ');
   const photo=user.photo_url||'';
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
   const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
   const greeting=hour<11?'Xayrli tong':hour<17?'Xayrli kun':'Xayrli kech';
   const current=[...RANKS].reverse().find(x=>xp>=x[0])||RANKS[0];
@@ -47,9 +48,10 @@ export function render(el) {
         <h1>${esc(name)}<span>!</span></h1>
         <p class="home-welcome-sub">Bugun ham nemis tilida bir qadam oldinga.</p>
       </div>
+      <div class="home-header-actions"><button class="home-theme-button" data-a="theme" aria-label="Rang rejimini almashtirish">${dark ? "☀️" : "🌙"}</button>
       <button class="home-avatar-button" data-a="profile" aria-label="Profilni ochish">
         <span class="home-avatar">${avatar}</span><i></i>
-      </button>
+      </button></div>
     </header>
 
     <section class="home-main-hero">
@@ -72,6 +74,7 @@ export function render(el) {
       <div class="home-progress-heading"><div><span class="home-label">BUGUNGI NATIJA</span><h3>Kunlik maqsading</h3></div><span class="home-progress-percent">${Math.round(goalPct)}%</span></div>
       <div class="home-progress-line"><i style="width:${goalPct}%"></i></div>
       <div class="home-progress-foot"><span>${todayXp} / ${goal} XP</span><b>${goalPct>=100?'Maqsad bajarildi ✓':(goal-todayXp)+' XP qoldi'}</b></div>
+      <div class="home-goal-choices">${[20,50,100].map(g=>`<button class="${g===goal?'chosen':''}" data-a="goal" data-g="${g}">${g} XP</button>`).join('')}</div>
     </section>
 
     <section class="home-metric-grid">
@@ -125,6 +128,8 @@ export function render(el) {
     if(a==='go')go(b.dataset.t);
     if(a==='profile')go('me');
     if(a==='say')speak(b.dataset.w);
+    if(a==='goal'){S.goal=Number(b.dataset.g);save();render(el);}
+    if(a==='theme'){S.theme=dark?'light':'dark';document.documentElement.dataset.theme=S.theme;save();render(el);}
   };
   el.onchange=e=>{
     if(e.target.dataset.a==='exam'&&e.target.value){
