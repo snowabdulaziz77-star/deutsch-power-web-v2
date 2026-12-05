@@ -17,9 +17,7 @@ jobs:
           python-version: '3.12'
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
-          node --check worker.js
-          node --check core.js
+          for file in *.js; do node --check "$file"; done
       - name: Test backend core
         run: npm run test:core
       - name: Run Python unit tests
