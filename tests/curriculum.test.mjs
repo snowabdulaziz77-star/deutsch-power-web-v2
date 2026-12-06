@@ -9,7 +9,7 @@ for (const level of levels) {
     for (const skill of ['speaking', 'writing']) {
       const set = COURSE[`${level}_${skill}`];
       assert.ok(set, `Missing ${level}_${skill}`);
-      assert.ok(Array.isArray(set.tasks) && set.tasks.length >= 4, `${level}_${skill} needs at least four tasks`);
+      assert.ok(Array.isArray(set.tasks) && set.tasks.length >= 6, `${level}_${skill} needs at least six tasks`);
       for (const [index, task] of set.tasks.entries()) {
         assert.ok(task.title?.trim(), `${level}_${skill} task ${index + 1}: title missing`);
         assert.ok(task.prompt?.trim(), `${level}_${skill} task ${index + 1}: prompt missing`);
