@@ -14,7 +14,15 @@ export const QUESTS = [
 export const RANKS = [[0,'🌱 Anfänger'],[100,'🔍 Entdecker'],[500,'⚡ Profi'],[1500,'👑 Meister']];
 export const rank = x => RANKS.filter(r => x >= r[0]).pop()[1];
 let S;
-try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+try {
+  const current = localStorage.getItem(KEY);
+  const legacy = current === null ? localStorage.getItem('dp5') : null;
+  S = Object.assign({}, DEF, JSON.parse(current ?? legacy ?? '{}'));
+  // Keep existing dp5 progress and create dp6 only when no newer state exists.
+  if (current === null && legacy !== null) localStorage.setItem(KEY, JSON.stringify(S));
+} catch (e) {
+  S = Object.assign({}, DEF);
+}
 export {S};
 if (!Array.isArray(S.pending)) S.pending = [];
 if (!S.hist || typeof S.hist !== 'object') S.hist = {};
