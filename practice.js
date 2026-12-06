@@ -319,14 +319,14 @@ export function render(el) {
     <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>A1 dan C1 gacha o‘rgan</h1><p>Har bir darajada grammatika, lug‘at, Lesen, Hören, Sprechen va Schreiben mashqlari.</p><div class="practice-total"><span>🧠</span><b>${total}+</b><small>ta savol va topshiriq</small></div></div>
     <div class="practice-levels">
     ${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+(s.questions?.length||0)+(s.tasks?.length||0),0);return `<section class="practice-level level-${level.id.toLowerCase()}">
-      <div class="practice-level-top"><div><span class="practice-tag">${level.tag}</span><h2>${level.id} · ${level.name}</h2><p>${level.desc}</p></div><div class="practice-level-icon">${['🌱','🌿','🚀','👑'][i]}</div></div>
-      <div class="practice-level-meta"><b>${count} ta savol</b><span>${sets.length} yo‘nalish</span></div>
+      <div class="practice-level-top"><div><span class="practice-tag">${level.tag}</span><h2>${level.id} · ${level.name}</h2><p>${level.desc}</p></div><div class="practice-level-icon">${['🌱','🌿','🚀','👑','🎓'][i]}</div></div>
+      <div class="practice-level-meta"><b>${count} ta mashq va topshiriq</b><span>${sets.length} yo‘nalish</span></div>
       <div class="practice-set-grid">${level.sets.map(id=>{const item=SETS[id];return item?`<button class="practice-set" data-set="${id}"><span class="practice-set-icon">${item.icon}</span><span><b>${item.title.replace(level.id+' · ','')}</b><small>${item.questions?.length||item.tasks?.length||0} ta ${item.tasks?'topshiriq':'savol'}</small></span><i>›</i></button>`:''}).join('')}</div>
       <button class="practice-exam" data-exam="${level.id}">🧪 ${level.id} sinov imtihoni <span>· ${level.exam} savol</span><b>→</b></button>
     </section>`}).join('')}
     </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
   </div>`;
-  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;answers=[];finished=false;quiz(el);};
+  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;taskIndex=0;modelShown=false;answers=[];finished=false;quiz(el);};
 }
 function quiz(el) {
   const set = SETS[active];
