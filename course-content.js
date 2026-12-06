@@ -99,7 +99,10 @@ q('Wann gibt es einen Imbiss?',['Um 9 Uhr','Um 12 Uhr','Ab 13 Uhr'],2,'Yengil ov
 q('Bis wann soll man sich anmelden?',['Bis Donnerstag','Bis Samstag','Bis nächste Woche'],0,'Ro‘yxatga payshanbagacha yozilish kerak.'),
 q('Was passiert bei schlechtem Wetter?',['Die Aktion fällt ganz aus.','Sie wird um eine Woche verschoben.','Sie findet drinnen statt.'],1,'Yomon ob-havoda tadbir bir haftaga suriladi.'),
 q('Wer hat die Nachricht geschrieben?',['Die Hausverwaltung','Ein Nachbar','Die Polizei'],0,'Xabar uy boshqaruvi nomidan yozilgan.'),
-q('Worum geht es hauptsächlich?',['Um eine gemeinsame Aufräumaktion','Um eine Wohnungsbesichtigung','Um einen Umzug'],0,'Matn umumiy tozalash kuni haqida.') ]},
+q('Worum geht es hauptsächlich?',['Um eine gemeinsame Aufräumaktion','Um eine Wohnungsbesichtigung','Um einen Umzug'],0,'Matn umumiy tozalash kuni haqida.') ,
+q('Welche Information steht im Eingangsbereich?',['Eine Liste zur Anmeldung','Der Speiseplan','Die Wettervorhersage'],0,'Im Eingangsbereich liegt die Liste, in die man sich eintragen soll.'),
+q('Was ist bei der Teilnahme besonders zu beachten?',['Man soll sich rechtzeitig anmelden.','Man muss Essen für alle kochen.','Man darf nur bei Regen kommen.'],0,'Die Anmeldung soll bis Donnerstag erfolgen.')
+]},
 a2_listening:{title:'A2 · Hören',icon:'🎧',intro:'Qisqa e’lon va telefon xabarlarini tinglang.',questions:[
 q('Wann beginnt der Elternabend?',['Um 17:30 Uhr','Um 18:30 Uhr','Um 19:30 Uhr'],1,'Ovoz: Der Elternabend beginnt um halb sieben.','Der Elternabend beginnt um halb sieben.','audio'),
 q('Warum kann Nina heute nicht kommen?',['Sie ist krank.','Sie muss arbeiten.','Der Zug fällt aus.'],0,'Ovozda Nina o‘zini yaxshi his qilmayotganini aytadi.','Ich kann heute leider nicht kommen, weil ich Fieber habe.','audio'),
@@ -109,6 +112,9 @@ q('Was soll Amir zum Kurs mitbringen?',['Sein Wörterbuch','Seinen Laptop','Sein
 q('Wann schließt die Bibliothek heute?',['Um 16 Uhr','Um 18 Uhr','Um 20 Uhr'],1,'Ovoz: Heute schließen wir um achtzehn Uhr.','Heute schließen wir um achtzehn Uhr.','audio'),
 q('Wohin fährt der Bus 24?',['Zum Flughafen','Zum Stadtzentrum','Zum Bahnhof'],2,'Ovoz: Der Bus 24 fährt zum Bahnhof.','Der Bus 24 fährt heute direkt zum Bahnhof.','audio'),
 q('Was hat die Kundin bestellt?',['Eine Suppe und Tee','Salat und Kaffee','Kuchen und Wasser'],0,'Ovozda sho‘rva va choy buyurtma qilinadi.','Ich nehme eine Suppe und einen Tee, bitte.','audio')
+,
+q('Was soll Mehmet nach dem Unterricht machen?',['Seine Schwester abholen.','Zum Arzt gehen.','Im Supermarkt arbeiten.'],0,'Ovozda Mehmet singlisini maktabdan olib ketishi kerakligi aytiladi.','Ich hole nach dem Deutschkurs meine Schwester von der Schule ab.','audio'),
+q('Warum ruft die Frau im Restaurant an?',['Sie möchte einen Tisch reservieren.','Sie hat ihre Tasche verloren.','Sie möchte eine Rechnung bezahlen.'],0,'Ovozda stolni oldindan band qilish so‘raladi.','Guten Tag, ich möchte bitte einen Tisch für drei Personen um 19 Uhr reservieren.','audio')
 ]},
 
 b1_grammar:{title:'B1 · Grammatik',icon:'🧠',intro:'Passiv, Konjunktiv II, Relativsätze va murakkab bog‘lovchilar.',questions:[
@@ -137,6 +143,9 @@ q('Was ist laut Text entscheidend?',['Dass Aufgaben und Zusammenarbeit funktioni
 q('Was bedeutet „Flexibilität“ im Text?',['Arbeitszeit und Ort besser organisieren können','Immer erreichbar sein müssen','Weniger Verantwortung haben'],0,'Bu yerda moslashuvchanlik ishni qulay tashkil qilishdir.'),
 q('Welche Aussage passt zum Text?',['Homeoffice hat Vorteile und Herausforderungen.','Homeoffice ist für alle ungeeignet.','Büroarbeit ist nicht mehr nötig.'],0,'Matn ikki tomonni ham ko‘rsatadi.'),
 q('Worum geht es hauptsächlich?',['Um Chancen und Grenzen von Homeoffice','Um eine neue Software','Um die Gehälter im Büro'],0,'Maqola masofadan ishlashning afzalliklari va qiyinchiliklari haqida.')
+,
+q('Welche Arbeitsform wird im Text beschrieben?',['Eine Mischung aus Büro und Homeoffice','Ausschließlich Nachtarbeit','Arbeit ohne feste Aufgaben'],0,'Der Text beschreibt teilweise Arbeit von zu Hause und teilweise im Büro.'),
+q('Welche Schlussfolgerung passt zum Text?',['Die Arbeitsorganisation sollte zum Team passen.','Alle Beschäftigten müssen dauerhaft zu Hause bleiben.','Der Arbeitsort ist wichtiger als die Ergebnisse.'],0,'Der Text betont funktionierende Aufgaben und Zusammenarbeit statt eines bestimmten Arbeitsortes.')
 ]},
 b1_listening:{title:'B1 · Hören',icon:'🎧',intro:'Suhbat va e’lonlarning asosiy mazmunini ilg‘ang.',questions:[
 q('Warum wird der Termin verschoben?',['Die Ärztin ist verhindert.','Der Patient ist im Urlaub.','Die Praxis ist umgezogen.'],0,'Ovoz: Die Ärztin muss heute länger operieren.','Die Ärztin muss heute länger operieren.','audio'),
@@ -147,6 +156,9 @@ q('Warum lernt Jonas online?',['Der Kurs passt besser zu seinem Zeitplan.','Die 
 q('Was ist das Problem der Wohnung?',['Die Heizung funktioniert nicht.','Das Fenster ist zu klein.','Die Miete wurde erhöht.'],0,'Ovoz: Seit gestern funktioniert die Heizung nicht.','Seit gestern funktioniert die Heizung nicht.','audio'),
 q('Wann soll die Präsentation abgegeben werden?',['Am Mittwoch','Am Donnerstag','Am Freitag'],1,'Ovoz: Bitte geben Sie die Präsentation bis Donnerstag ab.','Bitte geben Sie die Präsentation bis Donnerstag ab.','audio'),
 q('Was empfiehlt die Sprecherin?',['Frühzeitig einen Platz zu reservieren','Mit dem Auto zu kommen','Ein anderes Restaurant zu wählen'],0,'Ovoz: Reservieren Sie am besten frühzeitig.','Reservieren Sie am besten frühzeitig einen Platz.','audio')
+,
+q('Was sollen die Teilnehmenden zur Besprechung vorbereiten?',['Drei kurze Ideen zum Projekt','Eine vollständige Rechnung','Ihre Urlaubsanträge'],0,'Ovozda loyiha uchun uchta qisqa fikr tayyorlash so‘raladi.','Bitte bringen Sie zur Besprechung am Donnerstag drei kurze Ideen für das neue Projekt mit.','audio'),
+q('Was ändert sich ab nächstem Monat?',['Die Öffnungszeiten der Beratungsstelle','Der Preis des Mittagessens','Der Standort des Bahnhofs'],0,'Ovozda maslahat markazining ish vaqti o‘zgarishi aytiladi.','Ab dem ersten des nächsten Monats ist die Beratungsstelle dienstags und donnerstags bis 19 Uhr geöffnet.','audio')
 ]},
 
 b2_grammar:{title:'B2 · Grammatik',icon:'🧠',intro:'Anspruchsvolle Satzstrukturen, Nominalisierung und Konjunktiv.',questions:[
@@ -175,6 +187,9 @@ q('Was bedeutet „Teilhabe“ in diesem Zusammenhang?',['Angebote nutzen und am
 q('Welche Aussage fasst die Position des Textes zusammen?',['Digitalisierung muss inklusiv gestaltet werden.','Digitale Dienste lösen jedes Problem.','Analoge Angebote sollten sofort verschwinden.'],0,'Der Text fordert digitale und alternative Zugänge.'),
 q('Welche Funktion hat „Dennoch“ im Text?',['Es leitet einen Gegensatz ein.','Es nennt eine Folge.','Es führt ein Beispiel ein.'],0,'Dennoch zeigt den Gegensatz zur vorherigen positiven Möglichkeit.'),
 q('Was könnte passieren, wenn Zugänge fehlen?',['Bestehende Unterschiede könnten größer werden.','Alle Verfahren würden schneller.','Niemand würde digitale Dienste nutzen.'],0,'Der letzte Satz warnt vor verstärkten Unterschieden.')
+,
+q('Welche zusätzliche Voraussetzung nennt der Text für echte Teilhabe?',['Barrierearme Gestaltung und persönliche Unterstützung','Ausschließlich schnellere Computer','Die Abschaffung aller Anträge'],0,'Der Text nennt verständliche Informationen, barrierearme Gestaltung und persönliche Unterstützung.'),
+q('Welche Entwicklung könnte laut Text ohne alternative Zugänge entstehen?',['Bestehende Unterschiede könnten größer werden.','Alle Menschen hätten dieselben digitalen Fähigkeiten.','Behördliche Aufgaben würden verschwinden.'],0,'Ohne Zugänglichkeit kann Digitalisierung bestehende Unterschiede verstärken.')
 ]},
 b2_listening:{title:'B2 · Hören',icon:'🎧',intro:'Intervyu va taqdimotlardan nuqtayi nazar va sabablarni aniqlang.',questions:[
 q('Was kritisiert der Experte an der Studie?',['Die Stichprobe ist zu klein.','Die Ergebnisse sind zu aktuell.','Die Fragen sind zu einfach.'],0,'Ovoz: Die Stichprobe ist nicht repräsentativ genug.','Die Stichprobe ist nicht repräsentativ genug.','audio'),
@@ -185,6 +200,9 @@ q('Was ist das zentrale Ergebnis der Befragung?',['Viele wünschen sich flexible
 q('Worauf weist die Forscherin besonders hin?',['Auf die Grenzen der Daten','Auf die Kosten der Reise','Auf die Länge des Berichts'],0,'Ovoz: Die Daten erlauben keine eindeutigen Kausalaussagen.','Die Daten erlauben keine eindeutigen Kausalaussagen.','audio'),
 q('Was empfiehlt der Moderator?',['Die unterschiedlichen Perspektiven einzubeziehen','Die Diskussion sofort zu beenden','Nur eine Quelle zu verwenden'],0,'Ovoz: Wir sollten unterschiedliche Perspektiven berücksichtigen.','Wir sollten unterschiedliche Perspektiven berücksichtigen.','audio'),
 q('Warum ist die Maßnahme umstritten?',['Nutzen und Kosten werden unterschiedlich bewertet.','Sie wurde noch nicht angekündigt.','Sie betrifft nur eine Person.'],0,'Ovozda foyda va xarajatlar bahosi turlicha ekani aytiladi.','Die Maßnahme ist umstritten, weil Nutzen und Kosten unterschiedlich bewertet werden.','audio')
+,
+q('Welche Maßnahme schlägt die Expertin vor?',['Die Ergebnisse über einen längeren Zeitraum zu prüfen.','Das Projekt sofort landesweit einzuführen.','Auf Rückmeldungen vollständig zu verzichten.'],0,'Ovozda loyihani uzoq muddat davomida baholash tavsiya qilinadi.','Wir sollten die Ergebnisse zunächst über einen längeren Zeitraum beobachten, bevor wir das Projekt ausweiten.','audio'),
+q('Was ist laut Diskussion ein Risiko der neuen Regelung?',['Kleine Betriebe könnten stärker belastet werden.','Alle Beschäftigten verlieren ihren Arbeitsplatz.','Die Nachfrage steigt automatisch.'],0,'Ovozda kichik korxonalar uchun qo‘shimcha yuk xavfi aytiladi.','Für kleinere Betriebe könnte die neue Regelung mit unverhältnismäßig hohen Kosten verbunden sein.','audio')
 ]},
 
 c1_grammar:{title:'C1 · Grammatik & Stil',icon:'🎓',intro:'Murakkab sintaksis, nominal uslub, Konjunktiv va bog‘lanish vositalari.',questions:[
@@ -213,6 +231,9 @@ q('Welcher Fehler wird ausdrücklich genannt?',['Korrelation als Kausalität dar
 q('Welche Haltung vertritt der Text gegenüber Unsicherheit?',['Sie soll transparent gemacht werden.','Sie soll verschwiegen werden.','Sie macht Forschung wertlos.'],0,'Noaniqlikni ochiq ko‘rsatish kerak.'),
 q('Was bedeutet „relativieren“ im letzten Satz?',['Die Bedeutung abschwächen oder in Relation setzen','Eine Aussage beweisen','Eine Methode wiederholen'],0,'Bu yerda ishonchli natijalarni ortiqcha zaiflashtirmaslik nazarda tutiladi.'),
 q('Welche Überschrift passt am besten?',['Wissenschaftliche Erkenntnisse differenziert einordnen','Warum Daten immer falsch sind','Forschung ohne Methoden'],0,'Matn ilmiy dalillarni ehtiyotkor va aniq talqin qilish haqida.')
+,
+q('Welche methodische Fehlinterpretation wird kritisiert?',['Korrelationen als eindeutige Ursachen darzustellen','Daten nach festen Verfahren auszuwerten','Die Reichweite einer Studie zu benennen'],0,'Der Text warnt davor, vorläufige Korrelationen als eindeutige Kausalzusammenhänge darzustellen.'),
+q('Welche Haltung zu wissenschaftlichen Ergebnissen vertritt der Text?',['Ihre Aussagekraft und Grenzen sollen zugleich berücksichtigt werden.','Nur endgültige Gewissheit ist wissenschaftlich wertvoll.','Methodische Grenzen machen alle Ergebnisse beliebig.'],0,'Eine angemessene Einordnung berücksichtigt sowohl Aussagekraft als auch Reichweite.')
 ]},
 c1_listening:{title:'C1 · Hören',icon:'🎧',intro:'Murakkab intervyu va ma’ruzalardagi nozik ma’nolarni ilg‘ang.',questions:[
 q('Welche Einschränkung nennt die Forscherin?',['Die Ergebnisse lassen sich nicht ohne Weiteres verallgemeinern.','Die Untersuchung wurde nicht veröffentlicht.','Es gab überhaupt keine Daten.'],0,'Ovoz: Die Stichprobe erlaubt nur begrenzte Verallgemeinerungen.','Die Stichprobe erlaubt nur begrenzte Verallgemeinerungen.','audio'),
@@ -223,6 +244,9 @@ q('Wie bewertet die Sprecherin den Kompromiss?',['Er ist pragmatisch, aber nicht
 q('Worauf legt der Professor besonderen Wert?',['Auf die begriffliche Präzision','Auf möglichst viele Fremdwörter','Auf eine kürzere Präsentation'],0,'Ovoz: Ohne begriffliche Präzision bleibt die Debatte unklar.','Ohne begriffliche Präzision bleibt die Debatte unklar.','audio'),
 q('Was wird als unbeabsichtigte Folge beschrieben?',['Eine ursprünglich hilfreiche Regel erschwert den Zugang.','Die Kosten sinken unerwartet.','Die Nachfrage verschwindet.'],0,'Ovoz qoidaning kutilmagan salbiy oqibatini tasvirlaydi.','Eine ursprünglich hilfreiche Regel hat unbeabsichtigt neue Zugangshürden geschaffen.','audio'),
 q('Welche Schlussfolgerung zieht die Moderatorin?',['Die Debatte sollte mit weiteren Daten fortgesetzt werden.','Die Frage ist endgültig geklärt.','Weitere Perspektiven sind überflüssig.'],0,'Ovoz: Wir brauchen zusätzliche Daten und weitere Perspektiven.','Wir brauchen zusätzliche Daten und weitere Perspektiven, bevor wir urteilen.','audio')
+,
+q('Welche Unterscheidung betont der Vortrag?',['Zwischen statistischem Zusammenhang und nachgewiesener Ursache','Zwischen schriftlicher und mündlicher Prüfung','Zwischen kurzfristigen und langfristigen Preisen'],0,'Ovozda korrelyatsiya sabab-oqibatni o‘z-o‘zidan isbotlamasligi aytiladi.','Ein statistischer Zusammenhang belegt noch keinen ursächlichen Zusammenhang.','audio'),
+q('Welche Empfehlung gibt der Professor für öffentliche Debatten?',['Begriffe präzise definieren und Unsicherheiten offenlegen.','Komplexe Fragen auf eine einzige Ursache reduzieren.','Vorläufige Ergebnisse als endgültig darstellen.'],0,'Ovozda atamalarni aniq belgilash va noaniqlikni ochiq ko‘rsatish tavsiya qilinadi.','In öffentlichen Debatten sollten Begriffe präzise definiert und Unsicherheiten transparent gemacht werden.','audio')
 ]}
 };
 
