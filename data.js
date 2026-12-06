@@ -18,4 +18,4 @@ function merge() {
     });
   }
 }
-export const ready = fetch('vocab.json').then(r => r.json()).then(j => { V = j; }).catch(() => {}).then(merge);
+export const ready = fetch('vocab.json?v=3', {cache: 'no-store'}).then(r => r.json()).then(j => { V = j; }).catch(() => {}).then(merge);
