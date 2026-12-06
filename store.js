@@ -1,5 +1,5 @@
 // Holat va saqlash. XP mahalliy profilga yoziladi, Telegram ichida serverga ham yuboriladi.
-import {V} from './data.js';
+import {V} from './data.js?v=2';
 import {recordXp, getMe} from './api.js';
 const KEY = 'dp6';
 const DEF = {xp:0, streak:0, best:0, last:'', freeze:1, level:'A1', goal:50, hist:{}, known:{}, mist:{}, quest:{day:'', p:{}, got:{}}, pending:[], exam:'', theme:''};

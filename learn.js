@@ -1,5 +1,5 @@
 import {S, save, words, addXp, bump, due, dueList, mistake, reviewAns, markStep, stepDone} from './store.js';
-import {V} from './data.js';
+import {V} from './data.js?v=2';
 import {esc, mascot, speak, hap, confetti} from './ui.js';
 
 const LS=50, ST=10;
