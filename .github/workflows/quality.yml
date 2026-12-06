@@ -31,6 +31,14 @@ jobs:
         run: node --check vocab.js
       - name: Syntax practice.js
         run: node --check practice.js
+      - name: Syntax course-content.js
+        run: node --check course-content.js
+      - name: Syntax data.js
+        run: node --check data.js
+      - name: Syntax words-extra.js
+        run: node --check words-extra.js
+      - name: Validate vocabulary JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('vocab.json','utf8'))"
       - name: Syntax profile.js
         run: node --check profile.js
       - name: Syntax store.js
