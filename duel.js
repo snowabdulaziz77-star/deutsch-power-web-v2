@@ -47,12 +47,12 @@ export const duel = {
   },
   result(el, qs, pl, room, ctx) {
     const me = ctx.me.id, mp = pl.find(p => p.id === me) || {ans: {}, s: 0}, key = 'res' + pl.map(p => p.s).join(',');
-    if (!done) { done = true; S.games = (S.games || 0) + 1; if (pl.length > 1 && pl[0].id === me) S.wins = (S.wins || 0) + 1; save(); qs.forEach((q, i) => { const a = (mp.ans || {})[i]; if (!a || a.o !== q.right) mistake(q.w); }); addXp(Math.max(5, Math.round(mp.s / 10))); bump('quiz'); if (pl[0] && pl[0].id === me) confetti(); }
+    if (!done) { done = true; S.games = (S.games || 0) + 1; if (pl.length > 1 && pl[0].id === me) S.wins = (S.wins || 0) + 1; save(); qs.forEach((q, i) => { const a = (mp.ans || {})[i]; if (!a || a.o !== q.right) mistake(q.w); }); addXp(15, 'game_finish'); bump('quiz'); if (pl[0] && pl[0].id === me) confetti(); }
     if (key === last) return; last = key;
     const miss = qs.filter((q, i) => !((mp.ans || {})[i] && mp.ans[i].o === q.right)), okN = N - miss.length;
     el.innerHTML = `<div class="pop"><div class="card" style="text-align:center"><div style="font-size:44px">${pl[0] && pl[0].id === me ? '🏆' : '🥨'}</div><h2 style="margin:4px 0 10px">Natijalar</h2>
     ${pl.map((p, i) => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><b style="width:30px">${['🥇', '🥈', '🥉'][i] || i + 1}</b><span class="grow" style="text-align:left;font-weight:${p.id === me ? 800 : 600}">${esc(p.name)}</span><b>${p.s}</b></div>`).join('')}
-    <p class="mute" style="margin-top:10px">Siz: ${okN}/${N} to‘g‘ri · +${Math.max(5, Math.round(mp.s / 10))} XP</p></div>
+    <p class="mute" style="margin-top:10px">Siz: ${okN}/${N} to‘g‘ri · +15 XP</p></div>
     ${miss.length ? `<div class="card"><b>🧠 Esda qol (Takrorlashga qo‘shildi)</b>${miss.map(q => `<div class="q"><div class="grow"><div style="font-weight:800">${art(q.w[0])}</div><div class="mute">${esc(q.w[1])} · <i>${esc(q.w[2])}</i></div></div></div>`).join('')}</div>` : '<div class="card" style="text-align:center">🎉 Xatosiz o‘ynadingiz!</div>'}
     <button class="btn" data-exit="1">MENYUGA QAYTISH</button></div>`;
   }

@@ -61,4 +61,6 @@ test('enforces XP daily caps', () => {
   assert.equal(grant(RULES.learn_word, 149), 1);
   assert.equal(grant(RULES.learn_word, 150), 0);
   assert.equal(grant(RULES.game_finish, -5), 15);
+  assert.equal(grant(RULES.game_finish, 89), 1);
+  assert.equal(grant(RULES.game_finish, 90), 0);
 });
