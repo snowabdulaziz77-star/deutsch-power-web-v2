@@ -1,5 +1,5 @@
 // Lug'at: qidiruv, mavzu va holat filtrlari, saqlash (⭐), talaffuz, takrorlashga qo'shish
-import {S, save, mistake} from './store.js';
+import {S, save, mistake} from './store.js?v=2';
 import {V} from './data.js?v=3';
 import {esc, speak, hap, toast} from './ui.js';
 
