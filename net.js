@@ -22,10 +22,22 @@ export async function create(room) {
 }
 export async function join(c, me) {
   if (local) return;
-  const {D, db} = await init(), s = await D.get(D.ref(db, 'rooms/' + c));
-  if (!s.exists()) throw new Error('Bunday xona topilmadi');
-  if (s.val().status !== 'lobby') throw new Error('O‘yin allaqachon boshlangan');
-  await D.update(D.ref(db, 'rooms/' + c), {['players/' + me.id]: me});
+  const {D, db} = await init(), roomRef = D.ref(db, 'rooms/' + c);
+  const result = await D.runTransaction(roomRef, room => {
+    if (!room || room.status !== 'lobby') return;
+    room.players = room.players || {};
+    if (room.players[me.id]) return room;
+    if (Object.keys(room.players).length >= 8) return;
+    room.players[me.id] = me;
+    return room;
+  });
+  if (!result.committed) {
+    const latest = await D.get(roomRef), room = latest.val();
+    if (!room) throw new Error('Bunday xona topilmadi.');
+    if (room.status !== 'lobby') throw new Error('O‘yin allaqachon boshlangan.');
+    if (Object.keys(room.players || {}).length >= 8) throw new Error('Xona to‘la (8/8).');
+    throw new Error('Xonaga qo‘shilib bo‘lmadi. Qayta urinib ko‘ring.');
+  }
 }
 export function watch(c, cb) {
   if (local) { subs[c] = cb; cb(L[c]); return () => { delete subs[c]; }; }

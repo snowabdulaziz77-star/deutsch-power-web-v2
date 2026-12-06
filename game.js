@@ -28,16 +28,39 @@ export function render(el) { root = el; if (urlRoom) { const c = urlRoom; urlRoo
 
 function hub() {
   clearInterval(tmr); root.onclick = null;
-  root.innerHTML = `<div class="pop"><div class="top"><h1 class="grow" style="font-size:24px">O‘yin markazi</h1><div class="pill">🎓 ${esc(S.level)}</div></div>
-  <div class="card hero"><h2 style="margin:0 0 4px">${duel.ic} ${duel.name}</h2><p class="mute" style="margin-bottom:12px">${duel.desc} 1–8 o‘yinchi</p>
-  <button class="btn" data-a="create">➕ XONA YARATISH</button>
-  <div class="row" style="margin-top:10px"><input class="date" id="rc" maxlength="4" placeholder="Xona kodi" style="text-transform:uppercase;text-align:center;letter-spacing:4px;font-weight:800"><button class="btn" style="width:auto;background:#fff;color:var(--pri-d)" data-a="join">KIRISH</button></div>
-  <button class="btn" style="margin-top:10px;background:rgba(255,255,255,.2);box-shadow:none" data-a="solo-duel">🤖 Brezel bilan mashq</button></div>
-  ${net.online ? '' : '<div class="card mute">ℹ️ Do‘stlar bilan o‘ynash uchun Firebase sozlanishi kerak (firebase-config.js). Yolg‘iz mashqlar ishlaydi.</div>'}
-  <h2>Yolg‘iz mini-o‘yinlar</h2><div class="soon">${SOLO.map(s => `<button class="sg" data-solo="${s[0]}" style="border:0;text-align:left;color:inherit;cursor:pointer"><span>${s[1]}</span><b>${s[2]}</b><small>${s[3]}</small></button>`).join('')}</div></div>`;
-  root.onclick = async e => { const solo = e.target.closest('[data-solo]'); if (solo) { hap(); startSolo(solo.dataset.solo); return; } const b = e.target.closest('[data-a]'); if (!b) return; hap();
-    try { if (b.dataset.a === 'create') await createRoom(false); else if (b.dataset.a === 'solo-duel') await createRoom(true);
-      else { const c = document.getElementById('rc').value.trim().toUpperCase(); if (c.length === 4) await joinRoom(c); else toast('4 harfli kodni yozing'); } } catch (er) { toast(er.message); } };
+  root.innerHTML = `<div class="game-page">
+    <section class="game-hero">
+      <div class="game-hero-orbit"></div><div class="game-kicker">DEUTSCHPOWER ARCADE</div>
+      <div class="game-hero-title"><div><h1>O‘yin markazi</h1><p>O‘yna, o‘rgan va do‘stlaring bilan bellash!</p></div><div class="game-mascot">🥨</div></div>
+      <div class="game-hero-stats"><span>🎓 ${esc(S.level)}</span><span>🎮 6 mini-o‘yin</span><span>⚡ XP yig‘</span></div>
+    </section>
+    <section class="game-section">
+      <div class="game-section-head"><div><span class="game-kicker">MULTIPLAYER</span><h2>Do‘stlar bilan o‘yna</h2></div><span class="game-live-pill ${net.online?'is-live':''}"><i></i>${net.online?'ONLINE':'SOZLASH KERAK'}</span></div>
+      <div class="game-online-card">
+        <div class="game-online-icon">⚔️</div><div class="game-online-copy"><b>So‘z dueli</b><p>1–8 o‘yinchi · Bir xil savollar · Jonli reyting</p></div>
+        ${net.online ? '<div class="game-online-check">● Tayyor</div>' : ''}
+        <button class="btn game-create-btn" data-a="create" ${net.online?'':'disabled'}>➕ XONA YARATISH</button>
+        <div class="game-join-row"><input class="date" id="rc" maxlength="4" placeholder="4 HARFLI XONA KODI" aria-label="Xona kodi" ${net.online?'':'disabled'}><button class="btn game-join-btn" data-a="join" ${net.online?'':'disabled'}>KIRISH</button></div>
+        ${net.online ? '<p class="game-hint">Xona yarating va havolani do‘stingizga yuboring. U kirgach, o‘yinni boshlang.</p>' : '<div class="game-config-note"><b>🌐 Do‘stlar rejimi hali ulanmagan</b><p>Firebase loyihasi sozlamalari `firebase-config.js` faylida bo‘sh. Ulangandan keyin xona yaratish, kod orqali qo‘shilish va jonli o‘yin ishlaydi.</p></div>'}
+      </div>
+      <button class="game-bot-card" data-a="solo-duel"><span class="game-bot-avatar">🥨</span><span><b>Brezel bilan mashq</b><small>Internet talab qilmaydi · 10 savolli duel</small></span><span class="game-arrow">›</span></button>
+    </section>
+    <section class="game-section">
+      <div class="game-section-head"><div><span class="game-kicker">SOLO ARCADE</span><h2>Mini-o‘yinlar</h2></div><span class="game-count">06 MODE</span></div>
+      <div class="game-mode-grid">${SOLO.map((s,i) => `<button class="game-mode-card game-mode-${i+1}" data-solo="${s[0]}"><span class="game-mode-icon">${s[1]}</span><b>${s[2]}</b><small>${s[3]}</small><span class="game-mode-arrow">↗</span></button>`).join('')}</div>
+    </section>
+    <div class="game-footer-note">Har bir mashq — yangi so‘zlar, yangi tajriba va XP! ✨</div>
+  </div>`;
+  root.onclick = async e => {
+    const solo = e.target.closest('[data-solo]');
+    if (solo) { hap(); startSolo(solo.dataset.solo); return; }
+    const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; hap();
+    try {
+      if (b.dataset.a === 'create') await createRoom(false);
+      else if (b.dataset.a === 'solo-duel') await createRoom(true);
+      else { const c = document.getElementById('rc').value.trim().toUpperCase(); if (c.length === 4) await joinRoom(c); else toast('4 harfli kodni yozing'); }
+    } catch (er) { toast(er.message || 'Xatolik yuz berdi'); }
+  };
 }
 
 function startSolo(id) {
@@ -117,32 +140,46 @@ function soloResult() {
 }
 
 async function createRoom(solo) {
+  if (!solo && !net.online) throw new Error('Do‘stlar rejimi uchun Firebase sozlamasini ulash kerak.');
   net.setLocal(solo); duel.reset();
   const room = {game: 'duel', level: S.level, status: 'lobby', host: me.id, ...duel.init(), players: {[me.id]: me}};
   if (solo) room.players.bot = {id: 'bot', name: 'Brezel 🥨'};
   const code = await net.create(room); enter(code, solo);
 }
-async function joinRoom(code) { net.setLocal(false); if (!net.online) return toast('Do‘stlar rejimi sozlanmagan'); duel.reset(); await net.join(code, me); enter(code, false); }
+async function joinRoom(code) { if (!net.online) throw new Error('Do‘stlar rejimi hali sozlanmagan.'); net.setLocal(false); duel.reset(); await net.join(code, me); enter(code, false); }
 function enter(code, local) {
   R = {code, local, room: null};
   R.un = net.watch(code, r => { R.room = r; if (!r) { leave(); toast('Xona yopildi'); } else view(); });
   clearInterval(tmr); tmr = setInterval(() => { if (R && R.room && R.room.status === 'play') duel.draw(root, R.room, ctx()); }, 200);
 }
 const ctx = () => ({me, code: R.code, local: R.local});
-function leave() { if (!R) return; try { R.un(); } catch (e) {} if (!R.local && R.room && R.room.status === 'lobby') net.patch(R.code, {['players/' + me.id]: null}); R = null; clearInterval(tmr); hub(); }
+function leave() { if (!R) return; const old=R; try { old.un(); } catch (e) {} if (!old.local && old.room && old.room.status === 'lobby') { const players=Object.values(old.room.players||{}).filter(p=>p.id!==me.id); const patch={['players/'+me.id]:null}; if(old.room.host===me.id && players.length) patch.host=players[0].id; net.patch(old.code,patch).catch(()=>{}); } R = null; clearInterval(tmr); hub(); }
 function view() {
-  const r = R.room; if (!r) return;
-  if (r.status === 'play') { duel.draw(root, r, ctx()); root.onclick = root.onclick || null; return wireExit(); }
-  const pl = Object.values(r.players || {}), host = r.host === me.id;
-  root.innerHTML = `<div class="pop"><div class="card" style="text-align:center"><div class="mute">Xona kodi</div><div class="code">${esc(R.code)}</div>${R.local ? '' : '<button class="btn sm" data-a="share">📨 Do‘stlarni taklif qilish</button>'}</div>
-  <div class="card"><b>O‘yinchilar (${pl.length})</b>${pl.map(p => `<div class="q"><div class="ic" style="background:var(--pri);color:#fff;font-weight:800">${esc(p.name[0] || '?')}</div><div class="grow" style="font-weight:800">${esc(p.name)}${p.id === r.host ? ' 👑' : ''}</div></div>`).join('')}</div>
-  ${host ? '<button class="btn ok" data-a="start">⚔️ BOSHLASH</button>' : '<p class="mute" style="text-align:center">Boshlovchi o‘yinni boshlashini kuting…</p>'}
-  <button class="btn" style="margin-top:12px;background:var(--line);color:var(--ink);box-shadow:none" data-a="leave">Chiqish</button></div>`;
+  const r = R && R.room; if (!r) return;
+  if (r.status === 'play') { duel.draw(root, r, ctx()); return wireExit(); }
+  const pl = Object.values(r.players || {}), host = r.host === me.id, full = pl.length >= 8;
+  root.innerHTML = `<div class="game-page game-lobby">
+    <section class="game-lobby-hero"><button class="game-back" data-a="leave">← Chiqish</button><div class="game-lobby-kicker">DO‘STLAR XONASI</div><h1>Jamoa yig‘ilmoqda</h1><p>Do‘stlaringiz qo‘shilishini kuting va duelni boshlang.</p>
+      <div class="game-room-code-label">XONA KODI</div><div class="game-room-code">${esc(R.code)}</div>
+      ${R.local ? '<span class="game-local-label">🤖 Bot bilan mahalliy o‘yin</span>' : '<button class="game-share-btn" data-a="share">📨 TAKLIF HAVOLASINI YUBORISH</button>'}
+    </section>
+    <section class="game-players-panel"><div class="game-section-head"><div><span class="game-kicker">LOBBY</span><h2>O‘yinchilar</h2></div><span class="game-count">${pl.length}/8</span></div>
+      <div class="game-player-list">${pl.map((p,i) => `<div class="game-player"><div class="game-player-avatar">${esc((p.name||'?').slice(0,1).toUpperCase())}</div><div class="game-player-name"><b>${esc(p.name)}</b><small>${p.id===r.host?'Xona boshlovchisi':'Tayyor'}</small></div>${p.id===r.host?'<span class="game-crown">👑</span>':'<span class="game-ready">●</span>'}</div>`).join('')}</div>
+      <p class="game-hint">${host ? (pl.length<2 && !R.local ? 'Kamida bitta do‘stingiz qo‘shilishini kuting.' : full ? 'Xona to‘ldi. O‘yinni boshlashingiz mumkin!' : 'Hamma tayyor bo‘lsa, boshlash tugmasini bosing.') : 'Xona boshlovchisi o‘yinni boshlashini kuting…'}</p>
+    </section>
+    ${host ? `<button class="btn game-start-btn" data-a="start" ${pl.length<2?'disabled':''}>⚔️ DUELNI BOSHLASH</button>` : '<div class="game-waiting"><span class="game-pulse"></span> Boshlovchini kutyapmiz…</div>'}
+    <button class="game-leave-btn" data-a="leave">XONADAN CHIQISH</button>
+  </div>`;
   root.onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; hap(); const a = b.dataset.a;
-    if (a === 'start') net.patch(R.code, {status: 'play', t0: Math.round(net.now() + 4000)});
+    if (a === 'start') { if (pl.length < 2) return toast('Do‘stingiz qo‘shilishini kuting.'); net.patch(R.code, {status: 'play', t0: Math.round(net.now() + 4000)}); }
     if (a === 'leave') leave();
-    if (a === 'share') { const url = location.origin + location.pathname + '?room=' + R.code, text = `Men bilan So‘z duyelida o‘yna! Kod: ${R.code}`;
+    if (a === 'share') { const url = location.origin + location.pathname + '?room=' + R.code, text = `Men bilan DeutschPower’da So‘z duelini o‘yna! Xona kodi: ${R.code}`;
       if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text));
-      else if (navigator.share) navigator.share({title: 'DeutschPower', text, url}).catch(() => {}); else { try { navigator.clipboard.writeText(text + ' ' + url); toast('Havola nusxalandi'); } catch (er) {} } } };
+      else if (navigator.share) navigator.share({title: 'DeutschPower — So‘z dueli', text, url}).catch(() => {});
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(()=>toast('Taklif havolasi nusxalandi')).catch(()=>toast('Havolani qo‘lda nusxalang'));
+      else toast(url);
+    }
+  };
 }
-function wireExit() { root.addEventListener('click', e => { if (e.target.closest('[data-exit]')) { if (R) { try { R.un(); } catch (er) {} R = null; } clearInterval(tmr); hub(); } }); }
+
+function wireExit() { if (root.dataset.exitWired) return; root.dataset.exitWired = '1'; root.addEventListener('click', e => { if (e.target.closest('[data-exit]')) { if (R) { try { R.un(); } catch (er) {} R = null; } clearInterval(tmr); hub(); } }); }
