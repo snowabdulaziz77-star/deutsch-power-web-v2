@@ -2316,6 +2316,20 @@
       "Fahrräder sollen nicht auf dem Bürgersteig fahren.",
       "Stadt",
       "Ko‘plik: die Bürgersteige"
+    ],
+    [
+      "der Notausgang",
+      "Favqulodda chiqish joyi",
+      "Im Notfall benutzen Sie bitte den Notausgang.",
+      "Sicherheit",
+      "Ko‘plik: die Notausgänge"
+    ],
+    [
+      "die Notrufnummer",
+      "Shoshilinch yordam raqami",
+      "Die Notrufnummer sollte jeder kennen.",
+      "Sicherheit",
+      "Ko‘plik: die Notrufnummern"
     ]
   ],
   "B1": [
@@ -2730,6 +2744,76 @@
       "Wir suchen gemeinsam nach einer Lösung.",
       "Probleme",
       "Ko‘plik: die Lösungen"
+    ],
+    [
+      "der Fortschritt",
+      "Taraqqiyot",
+      "Der Fortschritt ist deutlich zu erkennen.",
+      "Gesellschaft",
+      "Ko‘plik: die Fortschritte"
+    ],
+    [
+      "der Rückschritt",
+      "Orqaga ketish",
+      "Diese Entscheidung wäre ein Rückschritt.",
+      "Gesellschaft",
+      "Ko‘plik: die Rückschritte"
+    ],
+    [
+      "die Stimmung",
+      "Kayfiyat",
+      "Die Stimmung im Team ist positiv.",
+      "Kontakte",
+      "Ko‘plik: die Stimmungen"
+    ],
+    [
+      "die Behauptung",
+      "Da’vo",
+      "Für diese Behauptung fehlen Beweise.",
+      "Kommunikation",
+      "Ko‘plik: die Behauptungen"
+    ],
+    [
+      "die Bestätigung",
+      "Tasdiq",
+      "Ich warte noch auf eine Bestätigung.",
+      "Kommunikation",
+      "Ko‘plik: die Bestätigungen"
+    ],
+    [
+      "die Rücksicht",
+      "E’tibor, hurmat",
+      "Wir sollten mehr Rücksicht aufeinander nehmen.",
+      "Kontakte",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Absicht",
+      "Niyat",
+      "Das war nicht meine Absicht.",
+      "Kommunikation",
+      "Ko‘plik: die Absichten"
+    ],
+    [
+      "der Beitrag",
+      "Hissa",
+      "Jeder kann einen Beitrag leisten.",
+      "Gesellschaft",
+      "Ko‘plik: die Beiträge"
+    ],
+    [
+      "die Veränderung",
+      "O‘zgarish",
+      "Die Veränderung braucht Zeit.",
+      "Alltag",
+      "Ko‘plik: die Veränderungen"
+    ],
+    [
+      "die Vielfalt",
+      "Xilma-xillik",
+      "Die Vielfalt der Kulturen bereichert die Stadt.",
+      "Gesellschaft",
+      "Ko‘plik: Plural"
     ]
   ],
   "B2": [
@@ -3249,6 +3333,13 @@
       "Die Vereinbarung wurde schriftlich festgehalten.",
       "Arbeit",
       "Ko‘plik: die Vereinbarungen"
+    ],
+    [
+      "die Belastbarkeit",
+      "Chidamlilik, ishonchlilik",
+      "Die Belastbarkeit der Ergebnisse muss geprüft werden.",
+      "Forschung",
+      "Ko‘plik: Plural"
     ]
   ],
   "C1": [
@@ -3566,6 +3657,118 @@
       "Ziddiyatlilik",
       "Die Widersprüchlichkeit der Aussagen fällt auf.",
       "Analyse",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Unschärfe",
+      "Noaniqlik, aniqlik yetishmasligi",
+      "Die begriffliche Unschärfe führt zu Missverständnissen.",
+      "Sprache",
+      "Ko‘plik: die Unschärfen"
+    ],
+    [
+      "die Angemessenheit",
+      "Munosiblik, o‘rinlilik",
+      "Die Angemessenheit der Reaktion ist umstritten.",
+      "Analyse",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Zumutbarkeit",
+      "Qabul qilish mumkinligi",
+      "Die Zumutbarkeit der Anforderungen ist zu prüfen.",
+      "Recht",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Befangenheit",
+      "Xolis bo‘lmaslik",
+      "Die Befangenheit der Gutachterin wurde thematisiert.",
+      "Recht",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Voreingenommenheit",
+      "Oldindan shakllangan tarafkashlik",
+      "Voreingenommenheit kann die Bewertung verzerren.",
+      "Analyse",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Selbstverständlichkeit",
+      "O‘z-o‘zidan ayonlik",
+      "Gleichberechtigung darf keine Selbstverständlichkeit nur auf dem Papier sein.",
+      "Gesellschaft",
+      "Ko‘plik: die Selbstverständlichkeiten"
+    ],
+    [
+      "die Unumgänglichkeit",
+      "Muqarrarlik",
+      "Die Unumgänglichkeit der Reform wird betont.",
+      "Politik",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Verlässlichkeit",
+      "Ishonchlilik",
+      "Die Verlässlichkeit der Daten ist entscheidend.",
+      "Wissenschaft",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Deutungshoheit",
+      "Talqin ustidan ustunlik",
+      "Keine Gruppe sollte allein die Deutungshoheit besitzen.",
+      "Gesellschaft",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Handlungsfähigkeit",
+      "Harakat qilish salohiyati",
+      "Die Handlungsfähigkeit der Institution muss erhalten bleiben.",
+      "Politik",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Wechselhaftigkeit",
+      "O‘zgaruvchanlik",
+      "Die Wechselhaftigkeit der Lage erschwert die Planung.",
+      "Analyse",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Unbeständigkeit",
+      "Beqarorlik",
+      "Die Unbeständigkeit der Rahmenbedingungen ist problematisch.",
+      "Politik",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Folgerichtigkeit",
+      "Mantiqiy izchillik",
+      "Die Folgerichtigkeit der Argumentation überzeugt.",
+      "Wissenschaft",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Nachvollziehbarkeit",
+      "Tushunarlilik, kuzatib borish mumkinligi",
+      "Die Nachvollziehbarkeit der Methode ist wichtig.",
+      "Wissenschaft",
+      "Ko‘plik: Plural"
+    ],
+    [
+      "die Auslegung",
+      "Talqin",
+      "Die rechtliche Auslegung bleibt umstritten.",
+      "Recht",
+      "Ko‘plik: die Auslegungen"
+    ],
+    [
+      "die Verallgemeinerungsfähigkeit",
+      "Umumlashtirish imkoniyati",
+      "Die Verallgemeinerungsfähigkeit der Studie ist begrenzt.",
+      "Wissenschaft",
       "Ko‘plik: Plural"
     ]
   ]
