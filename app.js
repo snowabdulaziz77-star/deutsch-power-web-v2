@@ -1,5 +1,5 @@
 import {S} from './store.js';
-import {ready} from './data.js?v=2';
+import {ready} from './data.js?v=3';
 import {render as home} from './home.js?v=2';
 import {render as learn} from './learn.js?v=4';
 import {render as game} from './game.js';
