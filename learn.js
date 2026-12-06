@@ -1,4 +1,4 @@
-import {S, save, words, addXp, bump, due, dueList, mistake, reviewAns, markStep, stepDone} from './store.js';
+import {S, save, words, addXp, bump, due, dueList, mistake, reviewAns, markStep, stepDone} from './store.js?v=2';
 import {V} from './data.js?v=3';
 import {esc, mascot, speak, hap, confetti} from './ui.js';
 

@@ -1,4 +1,4 @@
-import {S, today, dxp, due, rank, week, words, save, RANKS} from './store.js';
+import {S, today, dxp, due, rank, week, words, save, RANKS} from './store.js?v=2';
 import {esc, mascot, speak, hap, toast} from './ui.js';
 
 const ROUTE = [

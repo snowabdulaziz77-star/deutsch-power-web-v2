@@ -1,5 +1,5 @@
 // DeutschPower — premium learner profile
-import {S, save, RANKS, rank, due, dateAt, week} from './store.js';
+import {S, save, RANKS, rank, due, dateAt, week} from './store.js?v=2';
 import {V} from './data.js?v=3';
 import {esc, mascot, hap, toast, confetti} from './ui.js';
 

@@ -1,5 +1,5 @@
 
-import { S, dxp, due, rank, week } from './store.js';
+import { S, dxp, due, rank, week } from './store.js?v=2';
 
 export function render(el) {
   const user = window.Telegram?.WebApp?.initDataUnsafe?.user || {};
