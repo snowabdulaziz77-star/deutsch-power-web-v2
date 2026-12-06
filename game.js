@@ -182,4 +182,4 @@ function view() {
   };
 }
 
-function wireExit() { root.addEventListener('click', e => { if (e.target.closest('[data-exit]')) { if (R) { try { R.un(); } catch (er) {} R = null; } clearInterval(tmr); hub(); } }); }
+function wireExit() { if (root.dataset.exitWired) return; root.dataset.exitWired = '1'; root.addEventListener('click', e => { if (e.target.closest('[data-exit]')) { if (R) { try { R.un(); } catch (er) {} R = null; } clearInterval(tmr); hub(); } }); }
