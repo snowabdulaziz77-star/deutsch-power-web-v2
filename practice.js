@@ -339,7 +339,7 @@ function quiz(el) {
   const secondsLeft = active === 'exam' ? Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000)) : 900;
   const timeText = String(Math.floor(secondsLeft / 60)).padStart(2, '0') + ':' + String(secondsLeft % 60).padStart(2, '0');
   el.innerHTML = `<div class="pop">
-    <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">${active==='exam' ? set.title.slice(0,2) : active.startsWith('b2_') ? 'B2' : active.startsWith('b1_') ? 'B1' : active.startsWith('a2_') ? 'A2' : 'A1'} · ${set.title}</span></div>
+    <div class="row" style="margin-bottom:12px"><button class="btn sm" data-back>← Orqaga</button><span class="grow"></span><span class="pill">${active==='exam' ? set.title.slice(0,2) : active.startsWith('b2_') ? 'B2' : active.startsWith('b1_') ? 'B1' : active.startsWith('a2_') ? 'A2' : active.startsWith('c1_') ? 'C1' : 'A1'} · ${set.title}</span></div>
     ${passage ? `<div class="card" style="white-space:pre-line;line-height:1.6;margin-bottom:14px"><b>Matn</b><p>${esc(passage)}</p></div>` : ''}
     <div class="row"><b class="grow">Savol ${index+1}/${set.questions.length}</b><span class="mute">${active === 'exam' ? '<b data-exam-time>${timeText}</b> · ' : ''}${progress}%</span></div>
     <div class="bar" style="margin:8px 0 18px"><i style="width:${progress}%"></i></div>
