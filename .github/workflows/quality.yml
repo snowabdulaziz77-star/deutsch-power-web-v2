@@ -39,6 +39,8 @@ jobs:
         run: node --check words-extra.js
       - name: Validate vocabulary JSON
         run: node -e "JSON.parse(require('fs').readFileSync('vocab.json','utf8'))"
+      - name: Validate Realtime Database rules JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('database.rules.json','utf8'))"
       - name: Syntax profile.js
         run: node --check profile.js
       - name: Syntax store.js
