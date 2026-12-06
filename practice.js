@@ -2,7 +2,7 @@
 import {S, addXp, bump} from './store.js?v=2';
 import {esc, hap, confetti, speak, toast} from './ui.js';
 import {V} from './data.js?v=3';
-import {COURSE} from './course-content.js';
+import {COURSE} from './course-content.js?v=2';
 
 const SETS = {
   grammar: {
