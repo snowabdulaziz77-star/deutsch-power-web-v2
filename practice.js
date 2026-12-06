@@ -1,6 +1,8 @@
 // DeutschPower — ko‘p darajali mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
 import {S, addXp, bump} from './store.js';
 import {esc, hap, confetti, speak} from './ui.js';
+import {V} from './data.js';
+import {COURSE} from './course-content.js';
 
 const SETS = {
   grammar: {
@@ -260,8 +262,11 @@ const SETS = {
     ]
   },
 };
+Object.assign(SETS, COURSE);
 
 let active = '';
+let taskIndex = 0;
+let modelShown = false;
 let index = 0;
 let answers = [];
 let finished = false;
@@ -271,34 +276,52 @@ const shuffle = list => { const copy=list.slice(); for(let i=copy.length-1;i>0;i
 function clearExamTimer(){if(examTimer)clearInterval(examTimer);examTimer=null;examDeadline=0;}
 function startExam(el, level = 'A1'){
   clearExamTimer();
-  const ids = level === 'A1' ? ['grammar','vocabulary','reading','listening','everyday']
-    : level === 'B2' ? ['b2_grammar','b2_vocabulary','b2_reading']
-    : [`${level.toLowerCase()}_grammar`,`${level.toLowerCase()}_vocabulary`,`${level.toLowerCase()}_reading`,`${level.toLowerCase()}_listening`];
-  const pool = ids.flatMap(id => { const set=SETS[id]; return set.questions.map(q=>set.passage?[...q,set.passage,'reading']:q.slice()); });
-  const duration=level==='A1'?15:12, count=level==='A1'?20:15;
-  SETS.exam={title:`${level} sinov imtihoni`,icon:'🧪',intro:`${count} ta aralash savol · ${duration} daqiqa`,questions:shuffle(pool).slice(0,count)};
+  const prefix=level.toLowerCase()+'_';
+  const ids=level==='A1'?['grammar','vocabulary','reading','listening','everyday','a1_vocab_plus']:Object.keys(SETS).filter(id=>id.startsWith(prefix)&&Array.isArray(SETS[id].questions));
+  const pool=ids.flatMap(id=>{const set=SETS[id];return set&&set.questions?set.questions.map(q=>set.passage?[...q,set.passage,'reading']:q.slice()):[];});
+  const duration={A1:20,A2:25,B1:30,B2:35,C1:40}[level]||25;
+  const count={A1:25,A2:30,B1:35,B2:40,C1:45}[level]||30;
+  if(pool.length<count){toast('Bu darajadagi imtihon savollari hali yetarli emas.');return;}
+  SETS.exam={title:level+' sinov imtihoni',icon:'🧪',intro:count+' ta aralash savol · '+duration+' daqiqa',questions:shuffle(pool).slice(0,count)};
   active='exam';index=0;answers=[];finished=false;delete result.awarded;
   examDeadline=Date.now()+duration*60*1000;
   examTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((examDeadline-Date.now())/1000));const label=el.querySelector('[data-exam-time]');if(label)label.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){clearExamTimer();finished=true;quiz(el);}},500);
   quiz(el);
 }
-
+function buildVocabularySets(){
+  for(const level of ['A1','A2','B1','B2','C1']){
+    const list=V[level]||[];if(list.length<4)continue;
+    const id=level==='A1'?'vocabulary':level.toLowerCase()+'_vocabulary';
+    const set=SETS[id];if(!set||set.vocabBuilt)continue;
+    const pool=shuffle(list.filter(w=>w&&w[0]&&w[1]));
+    const questions=pool.slice(0,Math.min(45,pool.length)).map(w=>{
+      const distractors=shuffle(pool.filter(x=>x[0]!==w[0]&&x[1]!==w[1])).slice(0,3).map(x=>x[1]);
+      const opts=shuffle([w[1],...distractors]);
+      return [w[0],opts,opts.indexOf(w[1]),w[0]+' — '+w[1]+'.'];
+    });
+    set.questions.push(...questions);set.vocabBuilt=true;
+  }
+  const a1=SETS.vocabulary;
+  if(a1&&!SETS.a1_vocab_plus){SETS.a1_vocab_plus={title:'A1 · Qo‘shimcha lug‘at',icon:'🔤',intro:'A1 lug‘atidagi qo‘shimcha so‘zlarni mustahkamlang.',questions:a1.questions.slice(35)};a1.questions=a1.questions.slice(0,35);}
+}
 export function render(el) {
   if(active)return quiz(el);
+  buildVocabularySets();
   const levels=[
-    {id:'A1',name:'Boshlang‘ich',tag:'STARTER',desc:'Kundalik so‘zlar va sodda gaplar',sets:['grammar','vocabulary','reading','listening','everyday'],exam:20},
-    {id:'A2',name:'Asosiy',tag:'ELEMENTARY',desc:'O‘tgan zamon, sayohat va kundalik vaziyatlar',sets:['a2_grammar','a2_vocabulary','a2_reading','a2_listening'],exam:15},
-    {id:'B1',name:'O‘rta',tag:'INTERMEDIATE',desc:'Fikr bildirish, ish va ta’lim mavzulari',sets:['b1_grammar','b1_vocabulary','b1_reading','b1_listening'],exam:15},
-    {id:'B2',name:'Yuqori',tag:'UPPER-INTERMEDIATE',desc:'Murakkab grammatika va akademik matnlar',sets:['b2_grammar','b2_vocabulary','b2_reading'],exam:15}
+    {id:'A1',name:'Boshlang‘ich',tag:'STARTER',desc:'Kundalik muloqot, sodda gaplar va asosiy grammatika',sets:['grammar','vocabulary','a1_vocab_plus','reading','listening','everyday','a1_speaking','a1_writing'],exam:25},
+    {id:'A2',name:'Asosiy',tag:'ELEMENTARY',desc:'Mustaqil kundalik muloqot, sayohat va tajribalar',sets:['a2_grammar','a2_vocabulary','a2_reading','a2_listening','a2_speaking','a2_writing'],exam:30},
+    {id:'B1',name:'O‘rta',tag:'INTERMEDIATE',desc:'Fikr bildirish, sabab keltirish, ish va ta’lim',sets:['b1_grammar','b1_vocabulary','b1_reading','b1_listening','b1_speaking','b1_writing'],exam:35},
+    {id:'B2',name:'Yuqori',tag:'UPPER-INTERMEDIATE',desc:'Murakkab matnlar, munozara va akademik til',sets:['b2_grammar','b2_vocabulary','b2_reading','b2_listening','b2_speaking','b2_writing'],exam:40},
+    {id:'C1',name:'Ilg‘or',tag:'ADVANCED',desc:'Akademik fikrlash, nozik ma’nolar va ravon nutq',sets:['c1_grammar','c1_vocabulary','c1_reading','c1_listening','c1_speaking','c1_writing'],exam:45}
   ];
-  const total=Object.entries(SETS).filter(([id])=>id!=='exam').reduce((n,[,s])=>n+s.questions.length,0);
+  const total=Object.entries(SETS).filter(([id])=>id!=='exam').reduce((n,[,set])=>n+(set.questions?.length||0)+(set.tasks?.length||0),0);
   el.innerHTML=`<div class="pop practice-page">
-    <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>Bilimingni sinab ko‘r</h1><p>Darajangni tanla, mashq qil va har kuni bir qadam oldinga yur.</p><div class="practice-total"><span>🧠</span><b>${total}+</b><small>ta mashq savoli</small></div></div>
+    <div class="practice-head"><div class="practice-kicker">DEUTSCHPOWER ACADEMY</div><h1>A1 dan C1 gacha o‘rgan</h1><p>Har bir darajada grammatika, lug‘at, Lesen, Hören, Sprechen va Schreiben mashqlari.</p><div class="practice-total"><span>🧠</span><b>${total}+</b><small>ta savol va topshiriq</small></div></div>
     <div class="practice-levels">
-    ${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+s.questions.length,0);return `<section class="practice-level level-${level.id.toLowerCase()}">
+    ${levels.map((level,i)=>{const sets=level.sets.map(id=>SETS[id]).filter(Boolean);const count=sets.reduce((n,s)=>n+(s.questions?.length||0)+(s.tasks?.length||0),0);return `<section class="practice-level level-${level.id.toLowerCase()}">
       <div class="practice-level-top"><div><span class="practice-tag">${level.tag}</span><h2>${level.id} · ${level.name}</h2><p>${level.desc}</p></div><div class="practice-level-icon">${['🌱','🌿','🚀','👑'][i]}</div></div>
       <div class="practice-level-meta"><b>${count} ta savol</b><span>${sets.length} yo‘nalish</span></div>
-      <div class="practice-set-grid">${level.sets.map(id=>{const item=SETS[id];return item?`<button class="practice-set" data-set="${id}"><span class="practice-set-icon">${item.icon}</span><span><b>${item.title.replace(level.id+' · ','')}</b><small>${item.questions.length} ta savol</small></span><i>›</i></button>`:''}).join('')}</div>
+      <div class="practice-set-grid">${level.sets.map(id=>{const item=SETS[id];return item?`<button class="practice-set" data-set="${id}"><span class="practice-set-icon">${item.icon}</span><span><b>${item.title.replace(level.id+' · ','')}</b><small>${item.questions?.length||item.tasks?.length||0} ta ${item.tasks?'topshiriq':'savol'}</small></span><i>›</i></button>`:''}).join('')}</div>
       <button class="practice-exam" data-exam="${level.id}">🧪 ${level.id} sinov imtihoni <span>· ${level.exam} savol</span><b>→</b></button>
     </section>`}).join('')}
     </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
@@ -307,6 +330,7 @@ export function render(el) {
 }
 function quiz(el) {
   const set = SETS[active];
+  if(set&&set.tasks)return renderTask(el,set);
   if (finished) return result(el);
   const q = set.questions[index];
   const progress = Math.round(index / set.questions.length * 100);
@@ -326,7 +350,7 @@ function quiz(el) {
     </div>
   </div>`;
   el.onclick = e => {
-    if (e.target.closest('[data-back]')) { clearExamTimer(); active=''; render(el); return; }
+    if (e.target.closest('[data-back]')) { clearExamTimer(); active=''; taskIndex=0; modelShown=false; render(el); return; }
     if (e.target.closest('[data-speak]')) { speak(audioText); return; }
     if (e.target.closest('[data-next]')) { index++; if(index>=set.questions.length) finished=true; quiz(el); return; }
     const b=e.target.closest('[data-answer]');
@@ -342,11 +366,26 @@ function quiz(el) {
   
 }
 
+
+function renderTask(el,set){
+  const item=set.tasks[taskIndex];
+  if(!item){
+    el.innerHTML='<div class="pop card course-task-done"><div style="font-size:48px">🎉</div><h2>'+esc(set.title)+' yakunlandi!</h2><p class="mute">Topshiriqlarni ovoz chiqarib yoki yozma ravishda bajarib ko‘rding.</p><button class="btn" data-task-done>MENYUGA QAYTISH</button></div>';
+    el.onclick=e=>{if(e.target.closest('[data-task-done]')){active='';taskIndex=0;render(el);}};return;
+  }
+  el.innerHTML='<div class="pop course-task-page"><div class="row" style="margin-bottom:14px"><button class="btn sm" data-task-back>← Orqaga</button><span class="grow"></span><span class="pill">'+esc(set.title)+'</span></div><div class="course-task-progress"><i style="width:'+((taskIndex+1)/set.tasks.length*100)+'%"></i></div><span class="practice-tag">TOPSHIRIQ '+(taskIndex+1)+'/'+set.tasks.length+'</span><section class="card course-task-card"><span class="course-task-icon">'+set.icon+'</span><h2>'+esc(item.title)+'</h2><p>'+esc(item.prompt)+'</p><h3>Reja</h3><ul>'+item.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Foydali iboralar</h3><div class="course-phrase-list">'+item.phrases.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><button class="btn course-model-button" data-model>'+(modelShown?'Namunani yashirish':'Namunaviy javobni ko‘rish')+'</button>'+(modelShown?'<div class="course-model-answer"><b>Namunaviy javob</b><p>'+esc(item.sample)+'</p></div>':'')+'</section><div class="row"><button class="btn" data-task-next>'+(taskIndex===set.tasks.length-1?'YAKUNLASH':'KEYINGI TOPSHIRIQ →')+'</button></div><p class="practice-note">Avval o‘zing mustaqil javob ber. Keyin namunani ko‘rib, farqlarni tekshir.</p></div>';
+  el.onclick=e=>{
+    if(e.target.closest('[data-task-back]')){active='';taskIndex=0;modelShown=false;render(el);}
+    else if(e.target.closest('[data-model]')){modelShown=!modelShown;renderTask(el,set);}
+    else if(e.target.closest('[data-task-next]')){taskIndex++;modelShown=false;renderTask(el,set);}
+  };
+}
+
 function result(el) {
   clearExamTimer();
   const set=SETS[active], correct=answers.filter(a=>a.correct).length, total=set.questions.length, pct=Math.round(correct/total*100);
   if(!result.awarded){ result.awarded=true; if(pct>=60){addXp(20, 'lesson_step');bump('quiz');} if(pct===100)confetti(); }
   el.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:48px">${pct>=80?'🏆':pct>=60?'👏':'💪'}</div><h2>${set.title} tugadi!</h2><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px 0">${correct}/${total}</div><b>${pct}% natija</b><p class="mute">${pct>=60?'Yaxshi natija! 20 XP qo‘shildi.':'Yana mashq qiling. 60% dan boshlab XP beriladi.'}</p></div>
   <button class="btn" data-retry>QAYTA ISHLASH</button><button class="btn" data-home style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">MASHQLAR MENYUSI</button></div>`;
-  el.onclick=e=>{if(e.target.closest('[data-retry]')){delete result.awarded;if(active==='exam'){startExam(el,set.title.slice(0,2));return;}index=0;answers=[];finished=false;quiz(el);} if(e.target.closest('[data-home]')){clearExamTimer();active='';delete result.awarded;render(el);}};
+  el.onclick=e=>{if(e.target.closest('[data-retry]')){delete result.awarded;if(active==='exam'){startExam(el,set.title.slice(0,2));return;}index=0;answers=[];finished=false;quiz(el);} if(e.target.closest('[data-home]')){clearExamTimer();active='';taskIndex=0;modelShown=false;delete result.awarded;render(el);}};
 }
