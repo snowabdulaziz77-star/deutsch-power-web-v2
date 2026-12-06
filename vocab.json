@@ -2175,7 +2175,7 @@
       "Qo‘shimcha xarajatlar",
       "Die Nebenkosten sind im Preis nicht enthalten.",
       "Wohnen",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Heizung",
@@ -2666,7 +2666,7 @@
       "Ovqatlanish",
       "Eine ausgewogene Ernährung ist wichtig.",
       "Gesundheit",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Gewohnheit",
@@ -2715,7 +2715,7 @@
       "Teng huquqlilik",
       "Gleichberechtigung ist ein wichtiges Ziel.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Sicherheit",
@@ -2785,7 +2785,7 @@
       "E’tibor, hurmat",
       "Wir sollten mehr Rücksicht aufeinander nehmen.",
       "Kontakte",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Absicht",
@@ -2813,7 +2813,7 @@
       "Xilma-xillik",
       "Die Vielfalt der Kulturen bereichert die Stadt.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ]
   ],
   "B2": [
@@ -3101,7 +3101,7 @@
       "Samaradorlik",
       "Die Wirksamkeit der Maßnahme wird geprüft.",
       "Forschung",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Erkenntnis",
@@ -3171,28 +3171,28 @@
       "Mavjudlik",
       "Die Verfügbarkeit der Daten ist entscheidend.",
       "Technik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Zugänglichkeit",
       "Foydalanish imkoniyati",
       "Die Zugänglichkeit der Angebote muss verbessert werden.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Gleichberechtigung",
       "Teng huquqlilik",
       "Gleichberechtigung betrifft alle Lebensbereiche.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Chancengleichheit",
       "Imkoniyatlar tengligi",
       "Bildung kann Chancengleichheit fördern.",
       "Bildung",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Konsequenz",
@@ -3220,7 +3220,7 @@
       "Mos kelish, uyg‘unlik",
       "Die Vereinbarkeit von Beruf und Familie ist wichtig.",
       "Arbeit",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "der Fachkräftemangel",
@@ -3234,14 +3234,14 @@
       "O‘zgarish",
       "Der gesellschaftliche Wandel ist deutlich sichtbar.",
       "Gesellschaft",
-      "Ko‘plik: die Wandel"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Digitalisierung",
       "Raqamlashtirish",
       "Die Digitalisierung verändert die Arbeitswelt.",
       "Technik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Infrastruktur",
@@ -3262,42 +3262,42 @@
       "Foyda",
       "Der Nutzen der Maßnahme ist erkennbar.",
       "Wirtschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Effizienz",
       "Samaradorlik",
       "Effizienz spart Zeit und Ressourcen.",
       "Arbeit",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Qualitätssicherung",
       "Sifat nazorati",
       "Qualitätssicherung gehört zum Prozess.",
       "Arbeit",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Transparenz",
       "Shaffoflik",
       "Transparenz schafft Vertrauen.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Glaubwürdigkeit",
       "Ishonchlilik",
       "Die Glaubwürdigkeit der Quelle ist entscheidend.",
       "Medien",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Zuverlässigkeit",
       "Ishonchlilik",
       "Zuverlässigkeit ist in diesem Beruf wichtig.",
       "Arbeit",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Abhängigkeit",
@@ -3339,7 +3339,7 @@
       "Chidamlilik, ishonchlilik",
       "Die Belastbarkeit der Ergebnisse muss geprüft werden.",
       "Forschung",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ]
   ],
   "C1": [
@@ -3405,7 +3405,7 @@
       "Izchillik, mantiqiy bog‘liqlik",
       "Die Kohärenz der Argumentation überzeugt.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Implikation",
@@ -3433,14 +3433,14 @@
       "Daliliy asos",
       "Für diese Behauptung fehlt ausreichende Evidenz.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Plausibilität",
       "Ishonarli ko‘rinish",
       "Die Plausibilität der Erklärung ist begrenzt.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Relativierung",
@@ -3454,7 +3454,7 @@
       "Mutanosiblik",
       "Die Verhältnismäßigkeit der Maßnahme wird geprüft.",
       "Recht",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Unzulänglichkeit",
@@ -3475,28 +3475,28 @@
       "Qiyinchilikka bardoshlilik",
       "Resilienz hilft Institutionen in Krisen.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Legitimität",
       "Qonuniylik, asoslanganlik",
       "Die Legitimität der Entscheidung wird diskutiert.",
       "Politik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Integrität",
       "Yaxlitlik, halollik",
       "Wissenschaftliche Integrität ist unverzichtbar.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Relevanz",
       "Dolzarblik",
       "Die Relevanz der Fragestellung ist offensichtlich.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Differenzierung",
@@ -3510,7 +3510,7 @@
       "Mos kelmaslik",
       "Die Unvereinbarkeit der Ziele wurde festgestellt.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Zielsetzung",
@@ -3538,7 +3538,7 @@
       "Mavjud ilmiy bilimlar holati",
       "Die Erkenntnislage bleibt uneinheitlich.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Abwägung",
@@ -3559,7 +3559,7 @@
       "Asoslilik, barqarorlik",
       "Die Tragfähigkeit des Arguments ist fraglich.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Verallgemeinerung",
@@ -3573,7 +3573,7 @@
       "Sabab-oqibat munosabati",
       "Korrelation beweist keine Kausalität.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Korrelation",
@@ -3587,7 +3587,7 @@
       "Dalillarning asoslanganligi",
       "Die Stichhaltigkeit des Einwands überzeugt nicht.",
       "Debatte",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Untermauerung",
@@ -3643,21 +3643,21 @@
       "Majburiy kuchga egalik",
       "Die Verbindlichkeit der Vereinbarung ist unklar.",
       "Recht",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Vielschichtigkeit",
       "Ko‘p qirralilik",
       "Die Vielschichtigkeit des Problems wird oft unterschätzt.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Widersprüchlichkeit",
       "Ziddiyatlilik",
       "Die Widersprüchlichkeit der Aussagen fällt auf.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Unschärfe",
@@ -3671,28 +3671,28 @@
       "Munosiblik, o‘rinlilik",
       "Die Angemessenheit der Reaktion ist umstritten.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Zumutbarkeit",
       "Qabul qilish mumkinligi",
       "Die Zumutbarkeit der Anforderungen ist zu prüfen.",
       "Recht",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Befangenheit",
       "Xolis bo‘lmaslik",
       "Die Befangenheit der Gutachterin wurde thematisiert.",
       "Recht",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Voreingenommenheit",
       "Oldindan shakllangan tarafkashlik",
       "Voreingenommenheit kann die Bewertung verzerren.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Selbstverständlichkeit",
@@ -3706,56 +3706,56 @@
       "Muqarrarlik",
       "Die Unumgänglichkeit der Reform wird betont.",
       "Politik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Verlässlichkeit",
       "Ishonchlilik",
       "Die Verlässlichkeit der Daten ist entscheidend.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Deutungshoheit",
       "Talqin ustidan ustunlik",
       "Keine Gruppe sollte allein die Deutungshoheit besitzen.",
       "Gesellschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Handlungsfähigkeit",
       "Harakat qilish salohiyati",
       "Die Handlungsfähigkeit der Institution muss erhalten bleiben.",
       "Politik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Wechselhaftigkeit",
       "O‘zgaruvchanlik",
       "Die Wechselhaftigkeit der Lage erschwert die Planung.",
       "Analyse",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Unbeständigkeit",
       "Beqarorlik",
       "Die Unbeständigkeit der Rahmenbedingungen ist problematisch.",
       "Politik",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Folgerichtigkeit",
       "Mantiqiy izchillik",
       "Die Folgerichtigkeit der Argumentation überzeugt.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Nachvollziehbarkeit",
       "Tushunarlilik, kuzatib borish mumkinligi",
       "Die Nachvollziehbarkeit der Methode ist wichtig.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ],
     [
       "die Auslegung",
@@ -3769,7 +3769,7 @@
       "Umumlashtirish imkoniyati",
       "Die Verallgemeinerungsfähigkeit der Studie ist begrenzt.",
       "Wissenschaft",
-      "Ko‘plik: Plural"
+      "Ko‘plik: odatda ishlatilmaydi"
     ]
   ]
 }
