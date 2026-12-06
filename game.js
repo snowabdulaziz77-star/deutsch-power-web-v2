@@ -41,7 +41,7 @@ function hub() {
         <div class="game-online-icon">⚔️</div><div class="game-online-copy"><b>So‘z dueli</b><p>1–8 o‘yinchi · Bir xil savollar · Jonli reyting</p></div>
         ${net.online ? '<div class="game-online-check">● Tayyor</div>' : ''}
         <button class="btn game-create-btn" data-a="create" ${net.online?'':'disabled'}>➕ XONA YARATISH</button>
-        <div class="game-join-row"><input class="date" id="rc" maxlength="4" placeholder="4 HARFLI XONA KODI" aria-label="Xona kodi" ${net.online?'':'disabled'}><button class="btn game-join-btn" data-a="join" ${net.online?'':'disabled'}>KIRISH</button></div>
+        <div class="game-join-row"><input class="date" id="rc" maxlength="6" placeholder="6 HARFLI XONA KODI" aria-label="Xona kodi" ${net.online?'':'disabled'}><button class="btn game-join-btn" data-a="join" ${net.online?'':'disabled'}>KIRISH</button></div>
         ${net.online ? '<p class="game-hint">Xona yarating va havolani do‘stingizga yuboring. U kirgach, o‘yinni boshlang.</p>' : '<div class="game-config-note"><b>🌐 Do‘stlar rejimi hali ulanmagan</b><p>Firebase loyihasi sozlamalari `firebase-config.js` faylida bo‘sh. Ulangandan keyin xona yaratish, kod orqali qo‘shilish va jonli o‘yin ishlaydi.</p></div>'}
       </div>
       <button class="game-bot-card" data-a="solo-duel"><span class="game-bot-avatar">🥨</span><span><b>Brezel bilan mashq</b><small>Internet talab qilmaydi · 10 savolli duel</small></span><span class="game-arrow">›</span></button>
@@ -59,7 +59,7 @@ function hub() {
     try {
       if (b.dataset.a === 'create') await createRoom(false);
       else if (b.dataset.a === 'solo-duel') await createRoom(true);
-      else { const c = document.getElementById('rc').value.trim().toUpperCase(); if (c.length === 4) await joinRoom(c); else toast('4 harfli kodni yozing'); }
+      else { const c = document.getElementById('rc').value.trim().toUpperCase(); if (c.length === 6) await joinRoom(c); else toast('6 harfli kodni yozing'); }
     } catch (er) { toast(er.message || 'Xatolik yuz berdi'); }
   };
 }
