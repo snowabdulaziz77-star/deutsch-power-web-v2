@@ -85,5 +85,13 @@ export async function patch(c, obj) {
     return;
   }
   const {D, db} = await init();
-  await D.update(D.ref(db, 'rooms/' + c), obj);
+  // Write each permitted leaf separately so RTDB evaluates the scoped child rules.
+  // Apply t0 before status: the status rule only allows lobby -> play.
+  const entries = Object.entries(obj).sort(([a], [b]) => {
+    const rank = k => k === 't0' ? 0 : k === 'status' ? 2 : 1;
+    return rank(a) - rank(b);
+  });
+  for (const [path, value] of entries) {
+    await D.set(D.ref(db, 'rooms/' + c + '/' + path), value);
+  }
 }
