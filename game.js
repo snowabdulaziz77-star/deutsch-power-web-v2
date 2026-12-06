@@ -1,4 +1,4 @@
-// DeutschPower — O'yin markazi: multiplayer duel + 6 ta solo mini-o'yin.
+// O'yin 1: So'z duyeli. Hamma o'yinchi bir xil savollarni (seed bo'yicha) bir vaqtda (server vaqti) ko'radi.
 import {S, save, addXp, bump, mistake} from './store.js';
 import {V} from './data.js';
 import * as net from './net.js';
@@ -18,10 +18,11 @@ const uid = (() => { const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
 const me = {id: uid, name: ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || 'O‘yinchi').slice(0, 14)};
 let R = null, root = null, tmr = null, urlRoom = new URLSearchParams(location.search).get('room');
 let soloGame = null;
-const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; };
+const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; };
 const words = () => { const a = V[S.level] || V.A1 || []; return a.filter(w => Array.isArray(w) && w[0] && w[1]); };
 const clean = s => String(s || '').toLocaleLowerCase('de-DE').replace(/^(der|die|das)\s+/i,'').trim();
 const article = s => ((/^(der|die|das)\s+/i.exec(s || '') || [,''])[1]).toLowerCase();
+
 const pick = (a, n=4) => shuffle(a).slice(0,n);
 
 export function render(el) { root = el; if (urlRoom) { const c = urlRoom; urlRoom = null; return joinRoom(c); } if (soloGame) return drawSolo(); R ? view() : hub(); }
@@ -142,11 +143,12 @@ function soloResult() {
 async function createRoom(solo) {
   if (!solo && !net.online) throw new Error('Do‘stlar rejimi uchun Firebase sozlamasini ulash kerak.');
   net.setLocal(solo); duel.reset();
+  if (!solo) me.id = await net.identity();
   const room = {game: 'duel', level: S.level, status: 'lobby', host: me.id, ...duel.init(), players: {[me.id]: me}};
   if (solo) room.players.bot = {id: 'bot', name: 'Brezel 🥨'};
   const code = await net.create(room); enter(code, solo);
 }
-async function joinRoom(code) { if (!net.online) throw new Error('Do‘stlar rejimi hali sozlanmagan.'); net.setLocal(false); duel.reset(); await net.join(code, me); enter(code, false); }
+async function joinRoom(code) { if (!net.online) throw new Error('Do‘stlar rejimi hali sozlanmagan.'); net.setLocal(false); duel.reset(); me.id = await net.identity(); await net.join(code, me); enter(code, false); }
 function enter(code, local) {
   R = {code, local, room: null};
   R.un = net.watch(code, r => { R.room = r; if (!r) { leave(); toast('Xona yopildi'); } else view(); });
