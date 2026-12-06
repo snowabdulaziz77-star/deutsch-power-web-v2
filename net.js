@@ -2,24 +2,32 @@
 import {FB} from './firebase-config.js';
 export const online = !!(FB && FB.apiKey && FB.authDomain && FB.databaseURL && FB.projectId && FB.appId);
 const V_ = '10.12.2', L = {}, subs = {};
-let fb = null, off = 0, local = false;
+let fb = null, initTask = null, off = 0, local = false;
 export const setLocal = l => { local = !!l || !online; return local; };
 export const now = () => Date.now() + off;
 
 async function init() {
   if (fb) return fb;
+  if (initTask) return initTask;
   if (!online) throw new Error('Firebase sozlamalari to‘liq emas.');
-  const [A, D, AU] = await Promise.all([
-    import(`https://www.gstatic.com/firebasejs/${V_}/firebase-app.js`),
-    import(`https://www.gstatic.com/firebasejs/${V_}/firebase-database.js`),
-    import(`https://www.gstatic.com/firebasejs/${V_}/firebase-auth.js`)
-  ]);
-  const app = A.initializeApp(FB);
-  const auth = AU.getAuth(app);
-  if (!auth.currentUser) await AU.signInAnonymously(auth);
-  const db = D.getDatabase(app);
-  D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { off = s.val() || 0; });
-  return fb = {D, db, auth};
+  initTask = (async () => {
+    const [A, D, AU] = await Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${V_}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${V_}/firebase-database.js`),
+      import(`https://www.gstatic.com/firebasejs/${V_}/firebase-auth.js`)
+    ]);
+    // Authentication urinishidan keyin xato bo‘lsa ham Firebase app qayta yaratilmasin.
+    const app = A.getApps().length ? A.getApp() : A.initializeApp(FB);
+    const auth = AU.getAuth(app);
+    if (!auth.currentUser) await AU.signInAnonymously(auth);
+    const db = D.getDatabase(app);
+    D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { off = s.val() || 0; });
+    return fb = {D, db, auth};
+  })().catch(error => {
+    initTask = null;
+    throw error;
+  });
+  return initTask;
 }
 export async function identity() {
   const {auth} = await init();
