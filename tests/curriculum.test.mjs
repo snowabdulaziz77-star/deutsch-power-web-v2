@@ -26,7 +26,7 @@ for (const level of ['a2', 'b1', 'b2', 'c1']) {
     test(`${level.toUpperCase()} ${skill} question bank is valid`, () => {
       const set = COURSE[`${level}_${skill}`];
       assert.ok(set, `Missing ${level}_${skill}`);
-      assert.ok(Array.isArray(set.questions) && set.questions.length >= 6, `${level}_${skill} needs at least six questions`);
+      assert.ok(Array.isArray(set.questions) && set.questions.length >= 10, `${level}_${skill} needs at least ten questions`);
       for (const [index, question] of set.questions.entries()) {
         assert.ok(Array.isArray(question) && question.length >= 4, `${level}_${skill} question ${index + 1}: invalid shape`);
         assert.ok(typeof question[0] === 'string' && question[0].trim(), `${level}_${skill} question ${index + 1}: prompt missing`);
