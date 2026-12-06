@@ -37,3 +37,17 @@ for (const level of ['a2', 'b1', 'b2', 'c1']) {
     });
   }
 }
+
+import {readFileSync} from 'node:fs';
+const vocabulary = JSON.parse(readFileSync(new URL('../vocab.json', import.meta.url), 'utf8'));
+const minimumWords = {A2:100, B1:80, B2:90, C1:60};
+
+for (const [level, minimum] of Object.entries(minimumWords)) {
+  test(`${level} vocabulary contains at least ${minimum} entries with examples`, () => {
+    assert.ok(Array.isArray(vocabulary[level]) && vocabulary[level].length >= minimum);
+    for (const [index, word] of vocabulary[level].entries()) {
+      assert.ok(Array.isArray(word) && word.length >= 3, `${level} word ${index + 1}: invalid entry`);
+      assert.ok(word[0]?.trim() && word[1]?.trim() && word[2]?.trim(), `${level} word ${index + 1}: missing word, translation, or example`);
+    }
+  });
+}
