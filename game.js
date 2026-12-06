@@ -140,6 +140,7 @@ function soloResult() {
 }
 
 async function createRoom(solo) {
+  if (!solo && !net.online) throw new Error('Do‘stlar rejimi uchun Firebase sozlamasini ulash kerak.');
   net.setLocal(solo); duel.reset();
   const room = {game: 'duel', level: S.level, status: 'lobby', host: me.id, ...duel.init(), players: {[me.id]: me}};
   if (solo) room.players.bot = {id: 'bot', name: 'Brezel 🥨'};
