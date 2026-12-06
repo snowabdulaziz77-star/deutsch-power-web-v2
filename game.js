@@ -1,6 +1,6 @@
 // O'yin 1: So'z duyeli. Hamma o'yinchi bir xil savollarni (seed bo'yicha) bir vaqtda (server vaqti) ko'radi.
 import {S, save, addXp, bump, mistake} from './store.js';
-import {V} from './data.js';
+import {V} from './data.js?v=3';
 import * as net from './net.js';
 import {duel} from './duel.js';
 import {esc, hap, toast, speak, confetti} from './ui.js';

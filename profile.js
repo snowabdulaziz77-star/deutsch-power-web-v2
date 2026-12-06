@@ -1,6 +1,6 @@
 // DeutschPower — premium learner profile
 import {S, save, RANKS, rank, due, dateAt, week} from './store.js';
-import {V} from './data.js';
+import {V} from './data.js?v=3';
 import {esc, mascot, hap, toast, confetti} from './ui.js';
 
 const tg = window.Telegram?.WebApp;
