@@ -6,7 +6,7 @@ import {render as game} from './game.js';
 import {render as vocab} from './vocab.js';
 import {render as profile} from './profile.js';
 import {render as leaderboard} from './leaderboard.js';
-import {render as practice} from './practice.js?v=2';
+import {render as practice} from './practice.js?v=3';
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 if(S.theme)document.documentElement.dataset.theme=S.theme;else if(tg&&tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;

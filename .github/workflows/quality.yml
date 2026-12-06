@@ -47,5 +47,7 @@ jobs:
         run: node --check worker.js
       - name: Test backend core
         run: npm run test:core
+      - name: Test course content
+        run: node --test tests/curriculum.test.mjs
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
