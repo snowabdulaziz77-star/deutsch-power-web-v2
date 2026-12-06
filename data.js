@@ -1,9 +1,9 @@
 // So'zlar bazasi: vocab.json + words-extra.js. Har so'z: [nemischa, o'zbekcha, misol, mavzu]
-import {X} from './words-extra.js';
+import {X} from './words-extra.js?v=2';
 export let V = {A1: [['das Wasser','Suv','Ich trinke Wasser.'],['das Brot','Non','Das Brot ist frisch.'],['das Haus','Uy','Das Haus ist groß.']]};
 function merge() {
-  for (const line of X.trim().split('\n')) {
-    const [lv, th, items] = line.split('|'); V[lv] = V[lv] || [];
+  for (const raw of X.trim().split('\n')) {\n    const line = raw.trim();\n    if (!line || line.startsWith('//') || line.startsWith('#')) continue;
+    const [lv, th, items] = line.split('|');\n    if (!lv || !th || !items) continue;\n    V[lv] = V[lv] || [];
     const have = new Set(V[lv].map(w => w[0]));
     items.split(';').forEach(p => { const i = p.indexOf('='), de = p.slice(0, i).trim(), uz = p.slice(i + 1).trim(); if (de && uz && !have.has(de)) { V[lv].push([de, uz, '', th]); have.add(de); } });
   }
