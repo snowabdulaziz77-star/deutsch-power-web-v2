@@ -1,6 +1,6 @@
 // Lug'at: qidiruv, mavzu va holat filtrlari, saqlash (⭐), talaffuz, takrorlashga qo'shish
 import {S, save, mistake} from './store.js';
-import {V} from './data.js';
+import {V} from './data.js?v=2';
 import {esc, speak, hap, toast} from './ui.js';
 
 const art = de => { const m = /^(der|die|das) (.*)/i.exec(de); return m ? `<span class="art-${m[1].toLowerCase()}">${esc(m[1])}</span> ${esc(m[2])}` : esc(de); };
