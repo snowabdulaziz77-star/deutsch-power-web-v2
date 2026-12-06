@@ -1,5 +1,5 @@
 // DeutschPower — ko‘p darajali mashqlar markazi (telc uslubidagi mustaqil mashqlar; rasmiy telc materiali emas).
-import {S, addXp, bump} from './store.js';
+import {S, addXp, bump} from './store.js?v=2';
 import {esc, hap, confetti, speak, toast} from './ui.js';
 import {V} from './data.js?v=3';
 import {COURSE} from './course-content.js';
