@@ -326,7 +326,7 @@ export function render(el) {
     </section>`}).join('')}
     </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
   </div>`;
-  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;taskIndex=0;modelShown=false;answers=[];finished=false;quiz(el);};
+  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;taskIndex=0;modelShown=false;answers=[];finished=false;delete result.awarded;quiz(el);};
 }
 function quiz(el) {
   const set = SETS[active];
