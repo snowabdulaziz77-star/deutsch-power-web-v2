@@ -48,7 +48,23 @@ function session(el){
 }
 function answer(el,ok){
  const c=M.q[M.i];hap(ok?'ok':'');
- if(ok){if(c.tried===0)M.first++;M.done++;const x=M.rev?5:3;M.xp+=x;if(addXp(x,M.rev?'review_word':'learn_word').first)M.streak=true;bump(M.rev?'rev':'words');if(M.rev)reviewAns(c.w[0],true);}
+ if(ok){
+  if(c.tried===0)M.first++;
+  M.done++;
+  const x=M.rev?5:3;
+  M.xp+=x;
+  if(addXp(x,M.rev?'review_word':'learn_word').first)M.streak=true;
+  if(M.rev){
+   bump('rev');
+   reviewAns(c.w[0],true);
+  }else{
+   S.known=S.known||{};
+   const isNew=!S.known[c.w[0]];
+   S.known[c.w[0]]=1;
+   save();
+   if(isNew)bump('words');
+  }
+ }
  else{c.tried++;if(M.rev)reviewAns(c.w[0],false);else mistake(c.w);if(c.tried<2)M.q.push(c);else M.done++;}
  M.i++;M.flip=false;session(el);
 }
