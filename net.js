@@ -26,40 +26,56 @@ export async function identity() {
   if (!auth.currentUser) throw new Error('Anonim hisobga kirib bo‘lmadi.');
   return auth.currentUser.uid;
 }
-const setPath = (o, p, v) => { const k = p.split('/'); let c = o; k.slice(0, -1).forEach(x => c = c[x] = c[x] || {}); v === null ? delete c[k.pop()] : c[k[k.length - 1]] = v; };
-const newCode = () => Array.from({length: 4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random() * 23 | 0]).join('');
+const setPath = (o, p, v) => {
+  const k = p.split('/'); let c = o;
+  k.slice(0, -1).forEach(x => c = c[x] = c[x] || {});
+  const last = k[k.length - 1];
+  if (v === null) delete c[last]; else c[last] = v;
+};
+const newCode = () => Array.from({length: 6}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random() * 23 | 0]).join('');
+
 export async function create(room) {
   if (local) { const c = newCode(); L[c] = room; return c; }
   const {D, db} = await init();
-  for (let i = 0; i < 6; i++) { const c = newCode(), r = D.ref(db, 'rooms/' + c); if (!(await D.get(r)).exists()) { await D.set(r, room); return c; } }
-  throw new Error('Xona yaratib bo‘lmadi');
+  for (let i = 0; i < 8; i++) {
+    const c = newCode(), r = D.ref(db, 'rooms/' + c);
+    const result = await D.runTransaction(r, current => current === null ? room : undefined);
+    if (result.committed) return c;
+  }
+  throw new Error('Xona yaratib bo‘lmadi. Qayta urinib ko‘ring.');
 }
+
 export async function join(c, me) {
   if (local) return;
   const {D, db} = await init(), roomRef = D.ref(db, 'rooms/' + c);
-  const result = await D.runTransaction(roomRef, room => {
-    if (!room || room.status !== 'lobby') return;
-    room.players = room.players || {};
-    if (room.players[me.id]) return room;
-    if (Object.keys(room.players).length >= 8) return;
-    room.players[me.id] = me;
-    return room;
-  });
-  if (!result.committed) {
-    const latest = await D.get(roomRef), room = latest.val();
-    if (!room) throw new Error('Bunday xona topilmadi.');
-    if (room.status !== 'lobby') throw new Error('O‘yin allaqachon boshlangan.');
-    if (Object.keys(room.players || {}).length >= 8) throw new Error('Xona to‘la (8/8).');
-    throw new Error('Xonaga qo‘shilib bo‘lmadi. Qayta urinib ko‘ring.');
+  const snap = await D.get(roomRef), room = snap.val();
+  if (!room) throw new Error('Bunday xona topilmadi.');
+  if (room.status !== 'lobby') throw new Error('O‘yin allaqachon boshlangan.');
+  if (room.players && room.players[me.id]) return;
+  if (Object.keys(room.players || {}).length >= 8) throw new Error('Xona to‘la (8/8).');
+  try {
+    await D.set(D.ref(db, 'rooms/' + c + '/players/' + me.id), me);
+  } catch (e) {
+    if (String(e && e.code).includes('PERMISSION')) throw new Error('Xonaga qo‘shilish ruxsati berilmadi. Xona yopilgan yoki to‘lgan bo‘lishi mumkin.');
+    throw e;
   }
 }
+
 export function watch(c, cb) {
   if (local) { subs[c] = cb; cb(L[c]); return () => { delete subs[c]; }; }
   let un = () => {}, dead = false;
-  init().then(({D, db}) => { if (!dead) un = D.onValue(D.ref(db, 'rooms/' + c), s => cb(s.val())); }).catch(() => cb(null));
+  init().then(({D, db}) => {
+    if (!dead) un = D.onValue(D.ref(db, 'rooms/' + c), s => cb(s.val()));
+  }).catch(() => cb(null));
   return () => { dead = true; un(); };
 }
+
 export async function patch(c, obj) {
-  if (local) { for (const k in obj) setPath(L[c], k, obj[k]); subs[c] && subs[c](L[c]); return; }
-  const {D, db} = await init(); await D.update(D.ref(db, 'rooms/' + c), obj);
+  if (local) {
+    for (const k in obj) setPath(L[c], k, obj[k]);
+    subs[c] && subs[c](L[c]);
+    return;
+  }
+  const {D, db} = await init();
+  await D.update(D.ref(db, 'rooms/' + c), obj);
 }
