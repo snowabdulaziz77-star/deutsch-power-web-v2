@@ -264,6 +264,15 @@ const SETS = {
 };
 Object.assign(SETS, COURSE);
 
+const GRAMMAR_GUIDES = {
+  grammar: {level:'A1',title:'Asosiy gap tuzilishi',intro:'Nemis tilida sodda gap tuzish, fe’lni shaxsga moslash va artikl tanlashni o‘rganing.',topics:['sein va haben fe’llari','Präsens: fe’lning shaxsga mos shakli','der, die, das artikllari','Nominativ va Akkusativ','Modal fe’llar: können, müssen, dürfen','Ajraladigan fe’llar va vaqt predloglari'],example:'Ich lerne Deutsch. / Ich habe einen Bruder. / Der Bus fährt um acht Uhr.',tip:'Oddiy darak gapda tuslangan fe’l odatda ikkinchi o‘rinda turadi.'},
+  a2_grammar: {level:'A2',title:'Gaplarni bog‘lash va o‘tgan zamon',intro:'Perfekt, Dativ, taqqoslash va ergash gaplarda fe’l tartibini mustahkamlang.',topics:['Perfekt: haben yoki sein + Partizip II','Dativ va Akkusativ fe’llari','Komparativ va Superlativ','weil, dass va wenn ergash gaplari','zu + Infinitiv','Wechselpräpositionen va vaqt ifodalari'],example:'Ich bin nach Hause gegangen, weil ich müde war. / Ich helfe meinem Bruder.',tip:'weil, dass va wenn bilan kelgan ergash gapda tuslangan fe’l oxiriga o‘tadi.'},
+  b1_grammar: {level:'B1',title:'Murakkab gaplar va Konjunktiv II',intro:'Passiv, nisbiy gaplar, bilvosita savollar va bog‘lovchilarni to‘g‘ri qo‘llang.',topics:['Konjunktiv II: würde, hätte, wäre','Passiv Präsens va Präteritum','Relativsätze va relativ olmoshlar','ob bilan bilvosita savollar','obwohl, während, damit, da','zu-Infinitiv va fe’l predloglari'],example:'Wenn ich mehr Zeit hätte, würde ich mehr lesen. / Das ist der Mann, der hier arbeitet.',tip:'Relativ olmoshni tanlashda uning jinsi va sonidan tashqari, nisbiy gap ichidagi kelishigini ham tekshiring.'},
+  b2_grammar: {level:'B2',title:'Murakkab sintaksis va rasmiy uslub',intro:'Nominalizatsiya, kengaytirilgan passiv, Konjunktiv va murakkab bog‘lanishlarni mashq qiling.',topics:['Nominalisierung va Funktionsverbgefüge','Passiv va Passiversatzformen','Konjunktiv I: bilvosita nutq','Plusquamperfekt va zamonlar ketma-ketligi','Genitiv predloglari','je … desto …, sofern, indem, wohingegen'],example:'Die Ergebnisse müssen bis Freitag veröffentlicht werden. / Je konsequenter man übt, desto sicherer wird man.',tip:'B2 matnlarida faqat grammatik jihatdan to‘g‘ri gap emas, balki uslubga mos va aniq bog‘langan gap ham muhim.'},
+  c1_grammar: {level:'C1',title:'Akademik grammatika va uslub',intro:'Nozik ma’no farqlari, murakkab sintaksis va rasmiy-akademik ifodalarni o‘zlashtiring.',topics:['Konjunktiv I va bilvosita bayon','Nominal uslub va ixchamlashtirish','Murakkab Partizipialattribute','Kengaytirilgan infinitiv konstruksiyalari','Genitiv boshqaruvi va murakkab predloglar','insofern … als, ungeachtet, vorbehaltlich kabi bog‘lovchi birliklar'],example:'Die Befunde legen nahe, dass weitere Untersuchungen erforderlich seien. / Die Maßnahme ist vorbehaltlich einer Prüfung umzusetzen.',tip:'C1 da grammatik shakl bilan birga registr, aniqlik va fikrning ehtiyotkor ifodalanishiga e’tibor bering.'}
+};
+
+
 let active = '';
 let taskIndex = 0;
 let modelShown = false;
@@ -304,6 +313,32 @@ function buildVocabularySets(){
   const a1=SETS.vocabulary;
   if(a1&&!SETS.a1_vocab_plus){SETS.a1_vocab_plus={title:'A1 · Qo‘shimcha lug‘at',icon:'🔤',intro:'A1 lug‘atidagi qo‘shimcha so‘zlarni mustahkamlang.',questions:a1.questions.slice(35)};a1.questions=a1.questions.slice(0,35);}
 }
+
+function renderGrammarGuide(el) {
+  const guide=GRAMMAR_GUIDES[active];
+  const set=SETS[active];
+  if(!guide||!set){quiz(el);return;}
+  el.innerHTML=`<div class="pop">
+    <div class="row" style="margin-bottom:14px"><button class="btn sm" data-guide-back>← Mashqlar</button><span class="grow"></span><span class="pill">${guide.level} · GRAMMATIK</span></div>
+    <section class="card" style="border:1px solid var(--line);padding:18px">
+      <div style="font-size:34px;margin-bottom:8px">🧩</div>
+      <span class="practice-tag">GRAMMATIK AKADEMIYASI · ${guide.level}</span>
+      <h2 style="margin:8px 0 6px">${guide.title}</h2>
+      <p class="mute" style="line-height:1.6">${guide.intro}</p>
+      <h3 style="margin:18px 0 8px">O‘rganiladigan mavzular</h3>
+      <ul style="padding-left:20px;line-height:1.9">${guide.topics.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+      <h3 style="margin:18px 0 8px">Misollar</h3>
+      <div style="background:var(--soft,rgba(120,120,120,.08));border-radius:12px;padding:12px;line-height:1.8">${esc(guide.example)}</div>
+      <p style="margin:14px 0 0;line-height:1.6"><b>💡 Eslab qol:</b> ${esc(guide.tip)}</p>
+    </section>
+    <div class="row" style="align-items:center;margin-top:12px"><span class="mute grow">${set.questions?.length||0} ta savol · har javobdan keyin izoh</span><button class="btn" data-guide-start>BOSHLASH →</button></div>
+  </div>`;
+  el.onclick=e=>{
+    if(e.target.closest('[data-guide-back]')){active='';render(el);}
+    else if(e.target.closest('[data-guide-start]')){index=0;answers=[];finished=false;quiz(el);}
+  };
+}
+
 export function render(el) {
   if(active)return quiz(el);
   buildVocabularySets();
@@ -326,7 +361,7 @@ export function render(el) {
     </section>`}).join('')}
     </div><p class="practice-note">Eslatma: bu mustaqil o‘quv mashqlari, rasmiy Goethe yoki telc imtihoni emas.</p>
   </div>`;
-  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;taskIndex=0;modelShown=false;answers=[];finished=false;delete result.awarded;quiz(el);};
+  el.onclick=e=>{const exam=e.target.closest('[data-exam]');if(exam){startExam(el,exam.dataset.exam);return;}const btn=e.target.closest('[data-set]');if(!btn)return;active=btn.dataset.set;index=0;taskIndex=0;modelShown=false;answers=[];finished=false;delete result.awarded;if(GRAMMAR_GUIDES[active]){renderGrammarGuide(el);return;}quiz(el);};
 }
 function quiz(el) {
   const set = SETS[active];
