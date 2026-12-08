@@ -391,7 +391,7 @@ function quiz(el) {
     const b=e.target.closest('[data-answer]');
     if (!b || b.disabled) return;
     const selected=Number(b.dataset.answer), correct=selected===q[2];
-    answers.push({selected,correct});
+    answers.push({selected,correct,question:q,questionIndex:index});
     el.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true; if(Number(x.dataset.answer)===q[2])x.classList.add('right'); else if(x===b)x.classList.add('wrong');});
     const feedback=el.querySelector('#feedback');
     feedback.innerHTML=(correct?'✅ To‘g‘ri! ':'❌ To‘g‘ri javob: '+esc(q[1][q[2]])+'. ')+esc(q[3]);
@@ -420,7 +420,16 @@ function result(el) {
   clearExamTimer();
   const set=SETS[active], correct=answers.filter(a=>a.correct).length, total=set.questions.length, pct=Math.round(correct/total*100);
   if(!result.awarded){ result.awarded=true; if(pct>=60){addXp(20, 'lesson_step');bump('quiz');} if(pct===100)confetti(); }
+  const mistakes=answers.filter(a=>!a.correct);
+  const review=mistakes.length?mistakes.map((a,i)=>`<article class="card" style="margin-top:10px;text-align:left">
+    <span class="practice-tag">XATO ${i+1} · SAVOL ${a.questionIndex+1}</span>
+    <h3 style="margin:8px 0">${esc(a.question[0])}</h3>
+    <p style="margin:6px 0;color:var(--danger,#d9534f)">Sizning javobingiz: ${esc(a.question[1][a.selected])}</p>
+    <p style="margin:6px 0;color:var(--success,#24965b)">To‘g‘ri javob: <b>${esc(a.question[1][a.question[2]])}</b></p>
+    <p class="mute" style="margin:8px 0 0">${esc(a.question[3])}</p>
+  </article>`).join(''):'<div class="card" style="margin-top:12px;text-align:center"><b>🎉 Barcha savollarga to‘g‘ri javob berdingiz!</b></div>';
   el.innerHTML=`<div class="pop"><div class="card" style="text-align:center"><div style="font-size:48px">${pct>=80?'🏆':pct>=60?'👏':'💪'}</div><h2>${set.title} tugadi!</h2><div style="font-size:34px;font-weight:900;color:var(--pri);margin:12px 0">${correct}/${total}</div><b>${pct}% natija</b><p class="mute">${pct>=60?'Yaxshi natija! 20 XP qo‘shildi.':'Yana mashq qiling. 60% dan boshlab XP beriladi.'}</p></div>
+  <section style="margin:16px 0"><h3>📚 Xatolar ustida ishlash · ${mistakes.length}</h3><p class="mute">Noto‘g‘ri javoblaringiz, to‘g‘ri variant va qisqa izohlar.</p>${review}</section>
   <button class="btn" data-retry>QAYTA ISHLASH</button><button class="btn" data-home style="margin-top:10px;background:var(--line);color:var(--ink);box-shadow:none">MASHQLAR MENYUSI</button></div>`;
   el.onclick=e=>{if(e.target.closest('[data-retry]')){delete result.awarded;if(active==='exam'){startExam(el,set.title.slice(0,2));return;}index=0;answers=[];finished=false;quiz(el);} if(e.target.closest('[data-home]')){clearExamTimer();active='';taskIndex=0;modelShown=false;delete result.awarded;render(el);}};
 }
