@@ -51,3 +51,30 @@ for (const [level, minimum] of Object.entries(minimumWords)) {
     }
   });
 }
+
+for (const level of ['a2', 'b1', 'b2', 'c1']) {
+  test(`${level.toUpperCase()} reading and listening materials include usable source content`, () => {
+    const reading = COURSE[`${level}_reading`];
+    const listening = COURSE[`${level}_listening`];
+    assert.ok(reading?.passage?.trim(), `${level}_reading needs a reading passage`);
+    assert.ok(reading.passage.trim().length >= 250, `${level}_reading passage is too short`);
+    assert.ok(Array.isArray(reading.questions) && reading.questions.length >= 10);
+    assert.ok(Array.isArray(listening?.questions) && listening.questions.length >= 10);
+    for (const [index, question] of listening.questions.entries()) {
+      assert.ok(typeof question[4] === 'string' && question[4].trim(), `${level}_listening question ${index + 1}: listening script missing`);
+    }
+  });
+}
+
+for (const level of ['a2', 'b1', 'b2', 'c1']) {
+  for (const skill of ['grammar', 'reading', 'listening']) {
+    test(`${level.toUpperCase()} ${skill} questions have distinct answer options`, () => {
+      const set = COURSE[`${level}_${skill}`];
+      for (const [index, question] of set.questions.entries()) {
+        const normalized = question[1].map(option => option.trim().toLocaleLowerCase());
+        assert.equal(new Set(normalized).size, normalized.length, `${level}_${skill} question ${index + 1}: duplicate options`);
+        assert.ok(question[1][question[2]]?.trim(), `${level}_${skill} question ${index + 1}: correct answer is empty`);
+      }
+    });
+  }
+}
